@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T13:23:11.742Z",
+ "updatedAt": "2026-11-30T15:25:46.304Z",
  "regions": {
   "ISTANBUL": "İstanbul",
   "ANKARA": "Ankara",
@@ -15,103 +15,42 @@
  "events": {
   "ISTANBUL": [
    {
-    "id": "event:5DP96",
+    "id": "event:5W9AC",
     "kind": "event",
-    "title": "Grup Abdal",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/grupabdal_19201080gg.avif",
-    "venue": "Türkan Saylan KM",
-    "city": "İstanbul",
-    "when": "2026-11-29T16:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5DP96/TURKIYE/tr",
-    "meta": "Konser · Türk sanat ve halk müziği",
-    "note": "29 Kasım'da Türkan Saylan Kültür Merkezi'nde sizlerle.."
+    "title": "Lumera Trio Sezen Aksu Şarkıları",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5W963-lumerabu26.avif",
+    "venue": "Edirne Belediyesi AKM",
+    "city": "Edirne",
+    "when": "2026-12-03T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5W9AC/TURKIYE/tr",
+    "meta": "Konser · Pop",
+    "note": "Mum Işığında Unutulmaz Şarkılar Sezen Aksu’nun hafızalara kazınan şarkıları, LUMERA yorumuyla yeniden hayat buluyor.",
+    "about": "Mum Işığında Unutulmaz Şarkılar Sezen Aksu’nun hafızalara kazınan şarkıları, LUMERA yorumuyla yeniden hayat buluyor. Klarnet, gitar ve çellonun zarif uyumu; yüzlerce mum ışığının sıcak atmosferiyle buluşuyor. Gülümse, Firuze, Tükeneceğiz, Kutlama, Seni Kimler Aldı, Keskin Bıçak ve daha birçok unutulmaz Sezen Aksu şarkısı… Duygusu yüksek, sıcak ve unutulmaz bir müzik gecesi için yerinizi alın. LUMERA – SEZEN AKSU ŞARKILARI Mum ışığında unutulmaz bir müzik gecesi."
    },
    {
-    "id": "event:5EF95",
+    "id": "event:5BBZD",
     "kind": "event",
     "title": "Kürk Mantolu Madonna",
     "image": "https://www.biletix.com/static/images/live/event/eventimages/5EFAE-BU27.avif",
-    "venue": "BBS Sahne",
+    "venue": "Bakırköy Butik Sahne",
     "city": "İstanbul",
-    "when": "2026-11-29T17:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5EF95/TURKIYE/tr",
-    "meta": "Tiyatro"
-   },
-   {
-    "id": "event:5EFAR",
-    "kind": "event",
-    "title": "Keloğlan",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5EFAR-BU27.avif",
-    "venue": "Bakırköy Oda Tiyatrosu",
-    "city": "İstanbul",
-    "when": "2026-12-01T14:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5EFAR/TURKIYE/tr",
-    "meta": "Çocuk tiyatrosu"
-   },
-   {
-    "id": "event:5IW76",
-    "kind": "event",
-    "title": "Tarihi Haliç'te Kano Deneyimi",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5IW76-BU27.avif",
-    "venue": "Heyamola Rowing Club",
-    "city": "İstanbul",
-    "when": "2026-11-29T15:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5IW76/TURKIYE/tr",
-    "meta": "Spor",
-    "note": "Seanslar: PAZARTESİ HARİÇ HAFTA İÇİ - HAFTA SONU HER GÜN SABAH SAAT: 6:30’dan AKŞAM SAAT:18:30’a Kadar HER SAAT BAŞI Tarihi Haliç’te Kano Deneyimi: Doğa ve…",
-    "about": "Seanslar: PAZARTESİ HARİÇ HAFTA İÇİ - HAFTA SONU HER GÜN SABAH SAAT: 6:30’dan AKŞAM SAAT:18:30’a Kadar HER SAAT BAŞI Tarihi Haliç’te Kano Deneyimi: Doğa ve Tarihi Yarımada Rotaları İstanbul’un tarihi kalbi olan Haliç’te (Altın Boynuz) unutulmaz bir yolculuğa çıkın ve şehri kalabalıklardan uzak, su seviyesinden tamamen farklı bir perspektifle keşfedin. Bu özel kano turu, hem şehri keşfetmek isteyen gezginler hem de İstanbul'u yeniden deneyimlemek isteyenler için tasarlanmış güvenli ve büyüleyici bir aktivitedir. Önceden kürek çekme veya kano deneyiminizin olmasına gerek yok."
-   },
-   {
-    "id": "event:5Q640",
-    "kind": "event",
-    "title": "İstanbul Diyalog Müzesi | Karanlık Deneyimi",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/tamamenkaranlik-26su.avif",
-    "venue": "İstanbul Diyalog Müzesi",
-    "city": "İstanbul",
-    "when": "2026-11-30T07:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5Q640/TURKIYE/tr",
-    "meta": "Müze",
-    "note": "Etkinliğe Dair Uyarı: Etkinlik başlamadan 15 dakika önce mekânda bulunmanız gerekmektedir. Etkinliğe geç kalmanız halinde biletleriniz geçersiz sayılacaktır.",
-    "about": "Etkinliğe Dair Uyarı: Etkinlik başlamadan 15 dakika önce mekânda bulunmanız gerekmektedir. Etkinliğe geç kalmanız halinde biletleriniz geçersiz sayılacaktır. İstanbul Diyalog Müzesi’nin Karanlık Deneyimi, katılımcıları İstanbul’un sembolü haline gelmiş kentsel mekânları bir kez de tamamen karanlıkta keşfetmeye davet ediyor. Vapura binme, parkta dolaşma, trafikte karşıdan karşıya geçme, Beyoğlu tramvayına binme ve semt pazarını gezme gibi farklı bölümlerden oluşan deneyim, görme engelli rehberler eşliğinde gerçekleştiriliyor. Katılımcılar görme duyusunu kullanmadan çevrelerini keşfederken diğer duyularına dayalı yeni algılama biçimleriyle tanışıyor."
-   },
-   {
-    "id": "event:5W938",
-    "kind": "event",
-    "title": "Ogün Sanlısoy",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5W935-ogunbu26.avif",
-    "venue": "IF Performance Hall Beşiktaş",
-    "city": "İstanbul",
-    "when": "2026-12-02T18:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5W938/TURKIYE/tr",
-    "meta": "Konser · Rock",
-    "note": "Türkiye Turnesi Türk Rock Müziğinin Güçlü Sesi Ogün Sanlısoy Türkiye’yi Sallıyor! Türk rock müziğinin kendine özgü sesi, güçlü sahne enerjisi ve yıllara meydan…",
-    "about": "Türkiye Turnesi Türk Rock Müziğinin Güçlü Sesi Ogün Sanlısoy Türkiye’yi Sallıyor! Türk rock müziğinin kendine özgü sesi, güçlü sahne enerjisi ve yıllara meydan okuyan şarkılarıyla Ogün Sanlısoy, Kınay Entertainment organizasyonu ile Türkiye turnesi kapsamında müzikseverlerle buluşuyor. Pentagram ile başlayan müzik yolculuğundan solo kariyerine uzanan süreçte; güçlü vokali, etkileyici besteleri ve sahnedeki enerjisiyle kendine özel bir yer edinen Ogün Sanlısoy, unutulmaz şarkılarını Türkiye’nin farklı şehirlerinde sevenleriyle paylaşacak."
-   },
-   {
-    "id": "event:5PJ8E",
-    "kind": "event",
-    "title": "Bir Delinin Hatıra Defteri",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/bir-deli-new-bu.avif",
-    "venue": "Cafe Theatre Koşuyolu",
-    "city": "İstanbul",
-    "when": "2026-11-29T15:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5PJ8E/TURKIYE/tr",
+    "when": "2026-11-30T15:40:00Z",
+    "url": "https://www.biletix.com/etkinlik/5BBZD/TURKIYE/tr",
     "meta": "Tiyatro",
-    "note": "Bir şizofrenin iç dünyasının anlatıldığı \"Bir Delinin Hatıra Defteri\" oyununu bir de Metin Zakoğlu yorumuyla izlemek için sizde yerinizi alın.",
-    "about": "Bir şizofrenin iç dünyasının anlatıldığı \"Bir Delinin Hatıra Defteri\" oyununu bir de Metin Zakoğlu yorumuyla izlemek için sizde yerinizi alın. Bir Delinin Hatıra Defteri - (Gogol Hırsız) \"Gogol Hırsız\" diye başlıyor Metin Zakoğlu'nun \"Bir Delinin Hatıra Defteri\" anlatımı, sonra işler karışıyor. Zakoğlu bana ait ama çalınmış dediği hikayelerinin kahramanları yapıyor aniden seyircileri, köşede bir yerlerde duran adamı bölüm başkanı, önünde oturan kızı sevgilisi Sofya, kenarlardan şaşkın şaşkın bakan başka bir kadını hizmetçisi Mavra olarak görmeye başlıyor."
+    "note": "Bakırköy Butik Sahne'de sizleri bekliyor."
    },
    {
-    "id": "event:57Q9H",
+    "id": "event:5D238",
     "kind": "event",
-    "title": "Shrek Karlar Ülkesi Meyve Festivalinde",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/shrek27Q10.png",
-    "venue": "Kafa Sahne",
-    "city": "Bursa",
-    "when": "2026-12-05T10:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/57Q9H/TURKIYE/tr",
-    "meta": "Çocuk tiyatrosu",
-    "note": "\"Shrek Karlar Ülkesi Meyve Festivalinde\" oyunu minik izleyicilerle buluşuyor.” \"Shrek ile yepyeni bir maceraya atılıyoruz.",
-    "about": "\"Shrek Karlar Ülkesi Meyve Festivalinde\" oyunu minik izleyicilerle buluşuyor.” \"Shrek ile yepyeni bir maceraya atılıyoruz. Karlar Ülkesinde her yıl düzenlenen geleneksel meyve festivali bu sene daha eğlenceli geçecek. Meyve festivaline katılmak için binlerce kilometre uzaktan gelen Shrek ve Olaf, doğanın doğal dengesine kavuşabilmesi için çalışacak, meyve festivali hazırlıkları için de Kraliçe Elsa ile Prenses Anna’ya yardım edecek. Tabii bütün bu süreçte başlarına neler gelecek? Bu macerada en güzel meyveli pastayı kim yapacak ve büyük ödülü kim kazanacak dersiniz? Olaf mı? Yoksa sevimli dev Shrek mi? Çocuklarımız için oldukça eğlenceli ve eğitici olan oyunumuz eğlendirirken, öğretiyor."
+    "title": "İstanbul Dolphinarium Yunus Gösterileri",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5ISG0-dolphinarium3-1920.avif",
+    "venue": "İstanbul Dolphinarium",
+    "city": "İstanbul",
+    "when": "2026-12-01T11:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5D238/TURKIYE/tr",
+    "meta": "Eğlence merkezi",
+    "note": "İstanbul Dolphinarium 2008 yılının sonunda ziyaretçilerine ilk kez kapılarını açmıştır.",
+    "about": "İstanbul Dolphinarium 2008 yılının sonunda ziyaretçilerine ilk kez kapılarını açmıştır. Rusya Federasyonu ve Türkiye Cumhuriyeti işbirliği ile yapılan Yunus Gösteri Merkezi olma özelliğini taşıyan İstanbul Dophinarium iki ülke arasındaki kültürel ve sosyal ilişkilerin güçlenmesinde önemli rol almaktadır. Büyüleyici deniz memelilerin dünyasına yolculuk için hazır mısınız? İstanbul Dolphinarium tüm yaştaki misafirlerine neşeli yunuslar, cüsseli morslar ve görkemli beyaz balina ile yakından tanışma fırsatını sunuyor! * Biletix.com üzerinden satılan biletlerden sadece Türk vatandaşları yararlanabilir."
    },
    {
     "id": "event:5Y539",
@@ -127,43 +66,106 @@
     "about": "Boğazın mavisiyle iç içe yoga dersleri, Sait Halim Paşa Yalısı'nda sizlerle... Sait Halim Paşa Yalısı’nda muhteşem Boğaz manzarası eşliğinde yoga dersleri ile hem ruhunuzu hem de bedeninizi dinlendirmeye ne dersiniz? Boğaz’ın en güzel yapılarından Sait Halim Paşa Yalısı’nda, Boğazın mavisiyle iç içe yoga dersleri her seviyeden yoga severi bekliyor. YogaŞala’nın deneyimli hocaları tarafından verilen yoga dersleri her çarşamba sabahı 09.00-10.00 saatleri arasında yalının tarihi salonlarında gerçekleşiyor. * Yoga matlarının katılımcılar tarafından getirilmesini rica ederiz."
    },
    {
-    "id": "event:5Q670",
+    "id": "event:5W100",
+    "kind": "event",
+    "title": "İstanbul Diyalog Müzesi | Karanlık Deneyimi",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/tamamenkaranlik-26su.avif",
+    "venue": "İstanbul Diyalog Müzesi",
+    "city": "İstanbul",
+    "when": "2026-12-01T07:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5W100/TURKIYE/tr",
+    "meta": "Müze",
+    "note": "Etkinliğe Dair Uyarı: Etkinlik başlamadan 15 dakika önce mekânda bulunmanız gerekmektedir. Etkinliğe geç kalmanız halinde biletleriniz geçersiz sayılacaktır.",
+    "about": "Etkinliğe Dair Uyarı: Etkinlik başlamadan 15 dakika önce mekânda bulunmanız gerekmektedir. Etkinliğe geç kalmanız halinde biletleriniz geçersiz sayılacaktır. İstanbul Diyalog Müzesi’nin Karanlık Deneyimi, katılımcıları İstanbul’un sembolü haline gelmiş kentsel mekânları bir kez de tamamen karanlıkta keşfetmeye davet ediyor. Vapura binme, parkta dolaşma, trafikte karşıdan karşıya geçme, Beyoğlu tramvayına binme ve semt pazarını gezme gibi farklı bölümlerden oluşan deneyim, görme engelli rehberler eşliğinde gerçekleştiriliyor. Katılımcılar görme duyusunu kullanmadan çevrelerini keşfederken diğer duyularına dayalı yeni algılama biçimleriyle tanışıyor."
+   },
+   {
+    "id": "event:5OF2A",
+    "kind": "event",
+    "title": "Murda",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5ONXW-GORSEL.avif",
+    "venue": "Holly Stone Bursa",
+    "city": "Bursa",
+    "when": "2026-12-01T19:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5OF2A/TURKIYE/tr",
+    "meta": "Konser · Rap ve hip-hop",
+    "note": "Türkiye Tunesi kapsamında 1 Aralık akşamı Holly Stone Performance Hall Bursa'da sizlerle.."
+   },
+   {
+    "id": "event:5EFAA",
+    "kind": "event",
+    "title": "Bir Delinin Hatıra Defteri",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/4BB03-normal.png",
+    "venue": "Kadıköy BBS Sahne",
+    "city": "İstanbul",
+    "when": "2026-11-30T17:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/5EFAA/TURKIYE/tr",
+    "meta": "Tiyatro",
+    "note": "Bir delinin değil, adım adım deliliğe giden, yaşadığı gerçeklerle baş edemeyen bir adamın hatıra defteri...",
+    "about": "Bir delinin değil, adım adım deliliğe giden, yaşadığı gerçeklerle baş edemeyen bir adamın hatıra defteri... Uyarlayan: Elif Esra Yıldız Yönetmen: Onur Yıldız Deliren: Semih Balcan"
+   },
+   {
+    "id": "event:5ZU63",
+    "kind": "event",
+    "title": "Buz Adası Serbest Seans",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/buzadasi-6-11-25su.jpg",
+    "venue": "Zeytinburnu Buz Adası Alt Pist",
+    "city": "İstanbul",
+    "when": "2026-12-02T08:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5ZU63/TURKIYE/tr",
+    "meta": "Eğlence merkezi",
+    "note": "Buz Adası’nda paten keyfi seni bekliyor! Avrupa’nın en büyük olimpik buz pistlerinden biri olan Buz Adası’nda patenler seni bekliyor!",
+    "about": "Buz Adası’nda paten keyfi seni bekliyor! Avrupa’nın en büyük olimpik buz pistlerinden biri olan Buz Adası’nda patenler seni bekliyor! Alt ve üst kattaki olimpik pistlerimizde 40 dakikalık serbest seanslara katılabilir, buzun tadını çıkarabilirsin. Patenler ve kasklar bizden, pistlerin hakkını vermek ise senden! Hadi, hemen biletini al ve buzun keyfini çıkar!"
+   },
+   {
+    "id": "event:5YX28",
+    "kind": "event",
+    "title": "Tofaş - Galatasaray MCT Technic",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5YX28-BU277.avif",
+    "venue": "Tofaş Spor Salonu",
+    "city": "Bursa",
+    "when": "2026-12-05T17:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/5YX28/TURKIYE/tr",
+    "meta": "Basketbol",
+    "note": "BSL 10. Hafta: Tofaş vs Galatasaray MCT Technic Tofaş Basketbol Takımı, Türkiye Sigorta Basketbol Süper Ligi 10.",
+    "about": "BSL 10. Hafta: Tofaş vs Galatasaray MCT Technic Tofaş Basketbol Takımı, Türkiye Sigorta Basketbol Süper Ligi 10. haftasında sahasında Galatasaray MCT Technic ile karşı karşıya gelecek. Milli ara sonrası taraftarı önünde kazanmak isteyen Mavi Yeşilliler, 5 Aralık Cumartesi günü saat 20.30’da Nilüfer TOFAŞ Spor Salonu’nda oynanacak karşılaşmada Bursalı basketbol severlerin desteğini bekliyor. #WeStayTOGETHER #BirlikteZaferlere"
+   },
+   {
+    "id": "event:5WA01",
     "kind": "event",
     "title": "İstanbul Diyalog Müzesi | Sessizlik Deneyimi",
     "image": "https://www.biletix.com/static/images/live/event/eventimages/5Q526-8-9-26.avif",
     "venue": "İstanbul Diyalog Müzesi",
     "city": "İstanbul",
-    "when": "2026-11-30T07:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5Q670/TURKIYE/tr",
+    "when": "2026-12-01T07:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/5WA01/TURKIYE/tr",
     "meta": "Müze",
     "note": "Etkinliğe Dair Uyarı: Etkinlik başlamadan 15 dakika önce mekânda bulunmanız gerekmektedir. Etkinliğe geç kalmanız halinde biletleriniz geçersiz sayılacaktır.",
     "about": "Etkinliğe Dair Uyarı: Etkinlik başlamadan 15 dakika önce mekânda bulunmanız gerekmektedir. Etkinliğe geç kalmanız halinde biletleriniz geçersiz sayılacaktır. Sessiz sedasız bir deneyim İstanbul Diyalog Müzesi’nin Sessizlik Deneyimi, katılımcıları iletişimi sesin ve konuşmanın ötesinde keşfetmeye davet ediyor. Ses yalıtımlı özel bir alanda ve tamamen sessizlik içinde gerçekleştirilen deneyimde katılımcılar bir saat boyunca konuşmadan ve duymadan iletişim kurmayı keşfediyor. Ziyaretçi gruplarına sağır rehberler eşlik ediyor; katılımcılar beden dili, mimikler ve işaretler aracılığıyla farklı iletişim biçimlerini deneyimliyor."
    },
    {
-    "id": "event:5W9AC",
+    "id": "event:5W938",
     "kind": "event",
-    "title": "Lumera Trio Sezen Aksu Şarkıları",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5W963-lumerabu26.avif",
-    "venue": "Edirne Belediyesi AKM",
-    "city": "Edirne",
-    "when": "2026-12-03T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5W9AC/TURKIYE/tr",
-    "meta": "Konser · Pop",
-    "note": "Mum Işığında Unutulmaz Şarkılar Sezen Aksu’nun hafızalara kazınan şarkıları, LUMERA yorumuyla yeniden hayat buluyor.",
-    "about": "Mum Işığında Unutulmaz Şarkılar Sezen Aksu’nun hafızalara kazınan şarkıları, LUMERA yorumuyla yeniden hayat buluyor. Klarnet, gitar ve çellonun zarif uyumu; yüzlerce mum ışığının sıcak atmosferiyle buluşuyor. Gülümse, Firuze, Tükeneceğiz, Kutlama, Seni Kimler Aldı, Keskin Bıçak ve daha birçok unutulmaz Sezen Aksu şarkısı… Duygusu yüksek, sıcak ve unutulmaz bir müzik gecesi için yerinizi alın. LUMERA – SEZEN AKSU ŞARKILARI Mum ışığında unutulmaz bir müzik gecesi."
+    "title": "Ogün Sanlısoy",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5W935-ogunbu26.avif",
+    "venue": "IF Performance Hall Beşiktaş",
+    "city": "İstanbul",
+    "when": "2026-12-02T18:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5W938/TURKIYE/tr",
+    "meta": "Konser · Rock",
+    "note": "Türkiye Turnesi Türk Rock Müziğinin Güçlü Sesi Ogün Sanlısoy Türkiye’yi Sallıyor! Türk rock müziğinin kendine özgü sesi, güçlü sahne enerjisi ve yıllara meydan…",
+    "about": "Türkiye Turnesi Türk Rock Müziğinin Güçlü Sesi Ogün Sanlısoy Türkiye’yi Sallıyor! Türk rock müziğinin kendine özgü sesi, güçlü sahne enerjisi ve yıllara meydan okuyan şarkılarıyla Ogün Sanlısoy, Kınay Entertainment organizasyonu ile Türkiye turnesi kapsamında müzikseverlerle buluşuyor. Pentagram ile başlayan müzik yolculuğundan solo kariyerine uzanan süreçte; güçlü vokali, etkileyici besteleri ve sahnedeki enerjisiyle kendine özel bir yer edinen Ogün Sanlısoy, unutulmaz şarkılarını Türkiye’nin farklı şehirlerinde sevenleriyle paylaşacak."
    },
    {
-    "id": "event:5EFAF",
+    "id": "event:5BBZS",
     "kind": "event",
-    "title": "İçimizdeki Şeytan",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5EFAE-BU27.avif",
-    "venue": "Kadıköy BBS Sahne",
+    "title": "Suç ve Ceza",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/4BZ43-suc.jpg",
+    "venue": "Bakırköy Butik Sahne",
     "city": "İstanbul",
-    "when": "2026-11-29T17:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5EFAF/TURKIYE/tr",
+    "when": "2026-11-30T16:20:00Z",
+    "url": "https://www.biletix.com/etkinlik/5BBZS/TURKIYE/tr",
     "meta": "Tiyatro",
-    "note": "Ömer, zeki ama iradesiz bir gençtir. Hayatındaki başarısızlıkların, korkuların ve yanlış kararların sorumluluğunu sürekli “içindeki şeytan”a yükler.",
-    "about": "Ömer, zeki ama iradesiz bir gençtir. Hayatındaki başarısızlıkların, korkuların ve yanlış kararların sorumluluğunu sürekli “içindeki şeytan”a yükler. Bir gün Macide ile tanışır ve ona âşık olur. Ancak Ömer’in kararsızlığı, zayıf karakteri ve çevresindeki çıkarcı insanların etkisi, bu ilişkiyi ve hayatını giderek çıkmaza sürükler. Hikâye boyunca seyirci şu soruyla yüzleşir: İnsan gerçekten kötülüklerini bir “şeytan”a mı borçludur, yoksa kendi korkularına, tembelliğine ve iradesizliğine mi?"
+    "note": "Bakırköy Butik Sahne'de sizleri bekliyor."
    }
   ],
   "ANKARA": [
@@ -180,79 +182,30 @@
     "note": "Milyon Performance Ankara sahnesinde sizlerle.."
    },
    {
-    "id": "event:55AL9",
+    "id": "event:5VF70",
     "kind": "event",
-    "title": "Zengin Mutfağı",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/25AS9_zengin_harbiye.jpg",
-    "venue": "Congresium Ankara",
+    "title": "Kaç Baba Kaç",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5VF70-BU27.avif",
+    "venue": "Actor Studio Arcadium AVM",
     "city": "Ankara",
-    "when": "2026-11-29T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/55AL9/TURKIYE/tr",
+    "when": "2026-11-30T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5VF70/TURKIYE/tr",
     "meta": "Tiyatro",
-    "note": "GERİ DÖNDÜ Zengin Mutfağı yoğun istek üzerine tekrar seyirciyle buluşuyor. Şener Şen, DasDas prodüksiyonu olan Zengin Mutfağı ile Ankara'da yeniden seyirci…",
-    "about": "GERİ DÖNDÜ Zengin Mutfağı yoğun istek üzerine tekrar seyirciyle buluşuyor. Şener Şen, DasDas prodüksiyonu olan Zengin Mutfağı ile Ankara'da yeniden seyirci karşısında. Oyunun Konusu: Cumhuriyet tarihinde görülmüş en büyük işçi hareketi olan 15-16 Haziran 1970 olaylarının zengin bir ailenin mutfağına yansıması. Hizmet etmekten başka bir şey düşünemeyen köşk çalışanları da gözlerinin önünde gelişen olaylar karşısında kayıtsız kalamayacaktır. Toplumdaki değişimden her biri kendi payına düşeni alacaktır. Vasıf Öngören’in bu olayları eğlenceli bir biçimde aktardığı oyun, tiyatro sahnesinde defalarca yorumlanmış ve beyazperdeye de uyarlanmıştır."
+    "note": "H er saniyesi entrika ile döşenmiş çok hareketli çok eğlenceli, bol bol kahkahalı dertten tasadan uzak bir oyun. DR.",
+    "about": "H er saniyesi entrika ile döşenmiş çok hareketli çok eğlenceli, bol bol kahkahalı dertten tasadan uzak bir oyun. DR. David Morgan'ın hayatının en önemli anı olacak sempozyuma çıkmak için hazırlanırken, gayri meşru cocuğunun bir anda ortaya çıkmasıyla birlikte hayatı içinden çıkılmaz bir kaosa dönüşür. S öylenen her küçük yalan, yanlış anlaşılmalar, kılık değiştirmeler, pencereden sarkmalar ve hastaneye giren çıkan diğer karakterlerle olaylar akıl almaz kadar heyecan verici hale geliyor."
    },
    {
-    "id": "event:5FI9V",
+    "id": "event:5LMJS",
     "kind": "event",
-    "title": "Sevimli Dostlar",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/sevimlidostlrpaw.avif",
-    "venue": "Pursaklar Bld. Abdurrahim",
+    "title": "Wonderluma",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5LMJS-26su.avif",
+    "venue": "CEPA Alışveriş Merkezi",
     "city": "Ankara",
-    "when": "2026-11-29T14:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5FI9V/TURKIYE/tr",
-    "meta": "Çocuk tiyatrosu",
-    "note": "Pursaklar Belediyesi Abdurrahim Karakoç Kongre ve Kültür Merkezi'nde sizlerle."
-   },
-   {
-    "id": "event:53310",
-    "kind": "event",
-    "title": "Heykel - Rüzgar Gibi",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/53402-BU27.avif",
-    "venue": "Masterpiece Ankara",
-    "city": "Ankara",
-    "when": "2026-12-03T16:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/53310/TURKIYE/tr",
-    "meta": "Etkinlik",
-    "note": "Kendi Heykelinizi Şekillendirin! Keyifli bir ortamda, harika müzikler eşliğinde, kendi ellerinizle üç boyutlu bir eser yaratmanın büyüsünü keşfedin.",
-    "about": "Kendi Heykelinizi Şekillendirin! Keyifli bir ortamda, harika müzikler eşliğinde, kendi ellerinizle üç boyutlu bir eser yaratmanın büyüsünü keşfedin. Masterpiece, sanatla dolu bir deneyim atölyesi ve keyif seansıdır. Daha önce hiç heykel yapmamış olmanız veya yeteneğinizin olmadığını düşünmeniz hiç önemli değil; uzman sanatçılarımız her adımda size rehberlik edecek. Etkinlik sonunda evinize veya ofisinize koyabileceğiniz, arkadaşlarınıza hediye edebileceğiniz, tamamen size ait bir heykeliniz olacak. Atölye Detayları: - Özel Kil: Fırınlama gerektirmeyen, havayla kuruyan özel heykel kili kullanılır."
-   },
-   {
-    "id": "event:5BHR5",
-    "kind": "event",
-    "title": "Anadolu Quartet",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5BHR4-BU27.avif",
-    "venue": "Atatürk Sanat Merkezi",
-    "city": "Ankara",
-    "when": "2026-11-29T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5BHR5/TURKIYE/tr",
-    "meta": "Konser",
-    "note": "29 Kasım tarihin'de Atatürk Sanat Merkezi Mavi Salon 'nda..."
-   },
-   {
-    "id": "event:59I40",
-    "kind": "event",
-    "title": "Bir Delinin Hatıra Defteri - Oğuzhan Karadavut",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/39I19-birdelinin.png",
-    "venue": "Era Tiyatro Gösteri Merkezi",
-    "city": "Ankara",
-    "when": "2026-11-29T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/59I40/TURKIYE/tr",
-    "meta": "Tiyatro",
-    "note": "Bir Delinin Hatıra Defteri , izleyicisiyle buluşuyor... Nikolay’ın diktatör dönemlerinde hayatını sürdürmüş küçük bir devlet memurunun yaşam hikayesine…",
-    "about": "Bir Delinin Hatıra Defteri , izleyicisiyle buluşuyor... Nikolay’ın diktatör dönemlerinde hayatını sürdürmüş küçük bir devlet memurunun yaşam hikayesine odaklanan oyun, ana kahraman Popriçin’in delirmeye doğru giden yolunu anlatır. Sürdürdüğü bunaltıcı ve monoton hayata bir de üstünün kızına duyduğu tutku eklenince ortasında bulunduğu karmaşa iyiden iyiye büyür. Aksenti İvanoviç Popriçin’in dikta sistemde boyun eğmeme uğraşları ve yaşadığı psikolojik tramvalar kendisini İspanya Kralı zannetmesine kadar sürer gider ve akıl hastanesine kapatılmasıyla son bulur. Yazan: Nikolay Vasilyeviç Gogol Uyarlayan Yöneten ve Oynayan: Oğuzhan Karadavut"
-   },
-   {
-    "id": "event:5FI9Y",
-    "kind": "event",
-    "title": "İyilik Takımı",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5FI04-iyiliktakimi.avif",
-    "venue": "Pursaklar Bld. Abdurrahim",
-    "city": "Ankara",
-    "when": "2026-11-29T15:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5FI9Y/TURKIYE/tr",
-    "meta": "Çocuk tiyatrosu",
-    "note": "Pursaklar Belediyesi Abdurrahim Karakoç Kongre ve Kültür Merkezi'nde sizlerle."
+    "when": "2026-12-05T07:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/5LMJS/TURKIYE/tr",
+    "meta": "Eğlence merkezi",
+    "note": "Bu kış, ışıkları takip et. WONDERLUMA, CEPA’da başlıyor! CEPA’da bambaşka bir kış dünyasının kapıları açılıyor.",
+    "about": "Bu kış, ışıkları takip et. WONDERLUMA, CEPA’da başlıyor! CEPA’da bambaşka bir kış dünyasının kapıları açılıyor. Işıl ışıl sokaklar, her köşede yeni bir keşif ve sevdiklerinle paylaşacağın unutulmaz anlar… WONDERLUMA’da seni nelerin beklediğini keşfetmeye hazır ol! Buz pateni ve VR deneyimleri Atlı karınca, mini dönme dolap, kanguru ve uçan salıncak Hupalupa çarpışan arabalar, lunapark ve panayır oyunları Sürpriz sanatçılar, konserler ve stand-up gösterileri Çocuk etkinlikleri, yetişkin ve çocuk atölyeleri Fotoğraf alanları ve ışık tüneli Hediyelik eşya alanları, özel standlar, yiyecek ve içecekler Üstelik her gün başka bir özel etkinlik!"
    },
    {
     "id": "event:53294",
@@ -268,43 +221,94 @@
     "about": "Kendi Sanat Yağlıboya Tablonuzu Yaratın! Keyifli bir ortamda, harika müzikler eşliğinde, sonunda sizi bile şaşırtacak bir yağlıboya tablo yaratmaya ne dersiniz? Masterpiece, sanatla dolu bir deneyim atölyesi ve keyif seansıdır. Daha önce hiç resim yapmamış olmanız veya yeteneğinizin olmadığını düşünmeniz hiç önemli değil; uzman sanatçılarımız her adımda size rehberlik edecek. Etkinlik sonunda evinize veya ofisinize asabileceğiniz, arkadaşlarınıza hediye edebileceğiniz, tamamen size ait bir sanat eseriniz olacak. Atölye Detayları: Hazır Taslak: Tuvaller üzerinde eserin taslağı önceden çizilmiş olarak sizi bekler."
    },
    {
-    "id": "event:5CD31",
+    "id": "event:5CD32",
     "kind": "event",
-    "title": "Kerem Görsev Quartet",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5cd31_krm.avif",
+    "title": "METU Big Band Şef: Ümit Eroğlu - Konuk Sanatçılar: Sibel Köse & Meltem Ege",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5cd32_metu.avif",
     "venue": "ODTÜ KKM",
     "city": "Ankara",
-    "when": "2026-11-29T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5CD31/TURKIYE/tr",
+    "when": "2026-11-30T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5CD32/TURKIYE/tr",
     "meta": "Konser · Caz",
-    "note": "Kerem Görsev: p Engin Recepoğulları: ts Volkan Hürsever: db Ferit Odman: d 30. Uluslararası Ankara Caz Festivali kapsamında, Türkiye caz sahnesinin önde gelen…",
-    "about": "Kerem Görsev: p Engin Recepoğulları: ts Volkan Hürsever: db Ferit Odman: d 30. Uluslararası Ankara Caz Festivali kapsamında, Türkiye caz sahnesinin önde gelen piyanist ve bestecilerinden Kerem Görsev, quartet’iyle dinleyicilerle buluşuyor. Görsev’e tenor saksofonda Engin Recepoğulları, kontrbasta Volkan Hürsever ve davulda Ferit Odman eşlik ediyor. Kerem Görsev’in özgün besteleri ve akustik caz yaklaşımı etrafında şekillenen performans; güçlü melodiler, doğaçlamalar ve dört müzisyen arasındaki dinamik etkileşimi bir araya getiriyor. Bu proje, T.C. Kültür ve Turizm Bakanlığı katkıları ile hazırlanmıştır."
+    "note": "Ümit Eroğlu: con Sibel Köse: v Meltem Ege: v Tutku Gizem Yazıcı: tpt Beste Naz İnce: tpt Utku Temel: tpt Hasan Meriç Akbaba: tpt Barış Özcan: tpt Emre Özcan…",
+    "about": "Ümit Eroğlu: con Sibel Köse: v Meltem Ege: v Tutku Gizem Yazıcı: tpt Beste Naz İnce: tpt Utku Temel: tpt Hasan Meriç Akbaba: tpt Barış Özcan: tpt Emre Özcan: tpt Emre Karabıyık: bs Erkin Barış Güngör: ts Fatih Demiralay: ts Şevval Arı: ts Ozan Deniz Özel: as Deniz Eren Mol: as Bora Dilek: as Koray Köse: btb, cl Suğde Güvenç: tb Özcan Kaan Güdükler: tb Uğur Turan: tb Elif Betül Kulaç: fl Dilara İrem Şahin: fl Elif Özsüle: fl Alyoşa Sezer: fl, v Zuhal Aydoğan: fl Alper Akyol: cl Efe Arabalı: d Bora Tunca: d Ertuğrul Güner: d Cem Batuhan Berkol: perc Ulaş Akbaş: perc Yavuz Akdemir: perc Ömer Gürbüz: b Uraz Cömert: b Altay Yaman: b Levent Güner: g Levent Sarı: g Fethi Demirören: g Gizem Elif…"
    },
    {
-    "id": "event:5T9NH",
+    "id": "event:5J7AE",
     "kind": "event",
-    "title": "Meksika Açmazı - İyi misin?",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5T679-meksikabu26.avif",
-    "venue": "Selçuklu Sahne - Lise",
-    "city": "Konya",
-    "when": "2026-11-29T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5T9NH/TURKIYE/tr",
-    "meta": "Sahne",
-    "note": "Spotify, Karnaval.com, iTunes gibi podcast platformlarının gözbebeği, Türkiye'nin açık ara en çok dinlenen mizah programı Meksika Açmazı sahnede!",
-    "about": "Spotify, Karnaval.com, iTunes gibi podcast platformlarının gözbebeği, Türkiye'nin açık ara en çok dinlenen mizah programı Meksika Açmazı sahnede! Mesut Süre, Anlatanadam ve Fazlı Polat'ın benzersiz sahne performanslarıyla Meksika Açmazı, artık sadece podcast olarak değil canlı bir gösteri olarak da kesintisiz kahkaha vadediyor..."
-   },
-   {
-    "id": "event:5LMJS",
-    "kind": "event",
-    "title": "Wonderluma",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5LMJS-26su.avif",
-    "venue": "CEPA Alışveriş Merkezi",
+    "title": "Devlerin Savaşı",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5YS25_ds_914.png",
+    "venue": "Atatürk Sanat Merkezi",
     "city": "Ankara",
-    "when": "2026-12-05T07:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5LMJS/TURKIYE/tr",
-    "meta": "Eğlence merkezi",
-    "note": "Bu kış, ışıkları takip et. WONDERLUMA, CEPA’da başlıyor! CEPA’da bambaşka bir kış dünyasının kapıları açılıyor.",
-    "about": "Bu kış, ışıkları takip et. WONDERLUMA, CEPA’da başlıyor! CEPA’da bambaşka bir kış dünyasının kapıları açılıyor. Işıl ışıl sokaklar, her köşede yeni bir keşif ve sevdiklerinle paylaşacağın unutulmaz anlar… WONDERLUMA’da seni nelerin beklediğini keşfetmeye hazır ol! Buz pateni ve VR deneyimleri Atlı karınca, mini dönme dolap, kanguru ve uçan salıncak Hupalupa çarpışan arabalar, lunapark ve panayır oyunları Sürpriz sanatçılar, konserler ve stand-up gösterileri Çocuk etkinlikleri, yetişkin ve çocuk atölyeleri Fotoğraf alanları ve ışık tüneli Hediyelik eşya alanları, özel standlar, yiyecek ve içecekler Üstelik her gün başka bir özel etkinlik!"
+    "when": "2026-12-01T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5J7AE/TURKIYE/tr",
+    "meta": "Tiyatro",
+    "note": "Herbert von Karajan ve Leonard Bernstein… Sanat dünyasının iki büyük orkestra şefi.",
+    "about": "Herbert von Karajan ve Leonard Bernstein… Sanat dünyasının iki büyük orkestra şefi. Maceralı ve ilham verici hayat hikayeleriyle çok tartışıldılar, tartışılmaya devam ediyorlar. Kıyasıya rekabet, kıskançlık ve hayranlık…. Sanki Avrupa’yla Amerika’nın karşılaşması gibi. Cesaretle, içten gelen ile kuralcı ve disiplinli olanın karşılaşması gibi. Ve Büyük Dünya Savaşı’ndan sonra kapanmamış defterleri de koyun hikayenin içine…Devlerin kapışmasını izlemeye gelin!"
+   },
+   {
+    "id": "event:5YSN2",
+    "kind": "event",
+    "title": "Fantasia Sirki - Sihirli Dünya",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/fantasiasirki-26su.avif",
+    "venue": "Korkut Ata Kültür ve Kongre Merkezi",
+    "city": "Ankara",
+    "when": "2026-12-05T09:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5YSN2/TURKIYE/tr",
+    "meta": "Gösteri",
+    "note": "Fantasia Sirki, Türkiye turnesi kapsamında çocuklar ve ailelerle buluşuyor! Sihir, kahkaha, şaşkınlık ve eğlencenin bir araya geldiği Büyük Sirk & Sihir…",
+    "about": "Fantasia Sirki, Türkiye turnesi kapsamında çocuklar ve ailelerle buluşuyor! Sihir, kahkaha, şaşkınlık ve eğlencenin bir araya geldiği Büyük Sirk & Sihir Gösterisi, birbirinden renkli performanslarıyla çocuklara unutulmaz bir deneyim yaşatıyor. Gösteride; Sihirbaz Gösterisi Bubble Show Jonklör Gösterisi Clown Show Pantomim ve birbirinden eğlenceli sürprizler sizleri bekliyor! Rengârenk sirk atmosferi, etkileyici illüzyonlar, dev baloncuklar, jonglörlük, pantomim ve bol kahkahayla Fantasia Sirki, Türkiye'nin farklı şehirlerinde çocuklarla buluşmaya devam ediyor. Fantasia Sirki Türkiye Turnesi'nde! Aile Kampanyası Biletleri Kaçırmayın! Büyülü sirk dünyasına siz de katılın!"
+   },
+   {
+    "id": "event:53310",
+    "kind": "event",
+    "title": "Heykel - Rüzgar Gibi",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/53402-BU27.avif",
+    "venue": "Masterpiece Ankara",
+    "city": "Ankara",
+    "when": "2026-12-03T16:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/53310/TURKIYE/tr",
+    "meta": "Etkinlik",
+    "note": "Kendi Heykelinizi Şekillendirin! Keyifli bir ortamda, harika müzikler eşliğinde, kendi ellerinizle üç boyutlu bir eser yaratmanın büyüsünü keşfedin.",
+    "about": "Kendi Heykelinizi Şekillendirin! Keyifli bir ortamda, harika müzikler eşliğinde, kendi ellerinizle üç boyutlu bir eser yaratmanın büyüsünü keşfedin. Masterpiece, sanatla dolu bir deneyim atölyesi ve keyif seansıdır. Daha önce hiç heykel yapmamış olmanız veya yeteneğinizin olmadığını düşünmeniz hiç önemli değil; uzman sanatçılarımız her adımda size rehberlik edecek. Etkinlik sonunda evinize veya ofisinize koyabileceğiniz, arkadaşlarınıza hediye edebileceğiniz, tamamen size ait bir heykeliniz olacak. Atölye Detayları: - Özel Kil: Fırınlama gerektirmeyen, havayla kuruyan özel heykel kili kullanılır."
+   },
+   {
+    "id": "event:5RG86",
+    "kind": "event",
+    "title": "Levent Yüksel",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/41911-GORSEL.jpg",
+    "venue": "Congresium Ankara",
+    "city": "Ankara",
+    "when": "2026-12-01T17:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/5RG86/TURKIYE/tr",
+    "meta": "Konser · Pop",
+    "note": "Congresium Ankara sahnesinde sevenleri ile buluşuyor."
+   },
+   {
+    "id": "event:5MN66",
+    "kind": "event",
+    "title": "Profesyonel",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5MN49-bu26.avif",
+    "venue": "MEB Şura Salonu",
+    "city": "Ankara",
+    "when": "2026-12-04T17:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/5MN66/TURKIYE/tr",
+    "meta": "Tiyatro",
+    "note": "Tiyatro Oyunu Tek perde Ment Event yapım ve organizasyonuyla, yıllarca kapalı gişe sahnelenen efsane oyun “Profesyonel” yeniden sahnede.",
+    "about": "Tiyatro Oyunu Tek perde Ment Event yapım ve organizasyonuyla, yıllarca kapalı gişe sahnelenen efsane oyun “Profesyonel” yeniden sahnede. Dušan Kovačević’in zamansız eseri, Bülent Emin Yarar ve Yetkin Dikinciler’in usta yorumuyla sahnede yeniden kurulan bir hesaplaşmaya dönüşüyor. Yugoslavya’daki büyük dönüşümden önceki ve sonraki toplumsal-politik yaşamı, bir entelektüelin yaşam öyküsü içinde, karakomedi türünde ve ironik bir üslupla anlatıyor. 40 yaşlarında bir edebiyat adamı, bir sekreter ve bir gizli polisin süprizlerle dolu soluk soluğa izlenecek hikayesi."
+   },
+   {
+    "id": "event:5GX20",
+    "kind": "event",
+    "title": "Sermet Erkin - İllüzyon Gösterisi",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/sermeterkin-kucukgorsell.png",
+    "venue": "Esk. 100.Yıl KM",
+    "city": "Eskişehir",
+    "when": "2026-12-05T11:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5GX20/TURKIYE/tr",
+    "meta": "Gösteri",
+    "note": "Çocuklar çok şaşıracak, anne babalar yeniden çocuk olacak. Muhteşem illüzyonlar, kahkaha dolu anlar ve tüm ailenin birlikte yaşayacağı unutulmaz bir görsel bir…",
+    "about": "Çocuklar çok şaşıracak, anne babalar yeniden çocuk olacak. Muhteşem illüzyonlar, kahkaha dolu anlar ve tüm ailenin birlikte yaşayacağı unutulmaz bir görsel bir şölen… HER YAŞTAN ÇOCUKLAR İÇİN! Çocuklarınızın hayal dünyasını genişletecek !Gözlerinizi bir an bile sahnede alamayacaksınız! Türkiye’de bu zamana kadar 5500’den fazla gösteride sahne aldığı “SERMET ERKİN İNTERAKTİF İLLÜZYON GÖSTERİSİ” adlı çocuk oyununu sergilemeye devam etmektedir."
    },
    {
     "id": "event:53295",
@@ -371,17 +375,17 @@
     "meta": "Basketbol"
    },
    {
-    "id": "event:53236",
+    "id": "event:5EHHO",
     "kind": "event",
-    "title": "Heykel - Küçük Prens ve Tilki",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/52652-kucukprensbu26.avif",
-    "venue": "Masterpiece İzmir",
-    "city": "İzmir",
-    "when": "2026-11-29T14:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/53236/TURKIYE/tr",
+    "title": "Parfüm Yapım Atölyesi - Kasım Ayı Etkinlikleri",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5EHHC-BU27.avif",
+    "venue": "Highlights in Marmaris Workshops",
+    "city": "Muğla",
+    "when": "2026-11-30T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5EHHO/TURKIYE/tr",
     "meta": "Atölye",
-    "note": "Kendi Heykelinizi Şekillendirin! Keyifli bir ortamda, harika müzikler eşliğinde, kendi ellerinizle üç boyutlu bir eser yaratmanın büyüsünü keşfedin.",
-    "about": "Kendi Heykelinizi Şekillendirin! Keyifli bir ortamda, harika müzikler eşliğinde, kendi ellerinizle üç boyutlu bir eser yaratmanın büyüsünü keşfedin. Masterpiece, sanatla dolu bir deneyim atölyesi ve keyif seansıdır. Daha önce hiç heykel yapmamış olmanız veya yeteneğinizin olmadığını düşünmeniz hiç önemli değil; uzman sanatçılarımız her adımda size rehberlik edecek. Etkinlik sonunda evinize veya ofisinize koyabileceğiniz, arkadaşlarınıza hediye edebileceğiniz, tamamen size ait bir heykeliniz olacak. Atölye Detayları: - Özel Kil: Fırınlama gerektirmeyen, havayla kuruyan özel heykel kili kullanılır."
+    "note": "Workshoplar Haftanın her günü, 10.00, 12.00, 14.00, 16.00, 18.00 ve 20.00 saatlerinde gerçekleşecektir. Premium esansları keşfedin, kendi kokunuzu tasarlayın!",
+    "about": "Workshoplar Haftanın her günü, 10.00, 12.00, 14.00, 16.00, 18.00 ve 20.00 saatlerinde gerçekleşecektir. Premium esansları keşfedin, kendi kokunuzu tasarlayın! Galata Kulesi yakınındaki atölyemizde, 90’ın üzerinde premium esans arasından tercihlerinizi belirleyerek kişisel parfümünüzü hazırlayın. Eğitmen rehberliğinde farklı kokuları karşılaştıracak, sevdiğiniz notaları seçecek ve bunları dengeli bir kompozisyonda bir araya getireceksiniz. Üst, kalp ve dip notaların parfümün karakterine nasıl katkıda bulunduğunu öğrenirken kendi formülünüzü geliştireceksiniz. %25 esans oranıyla hazırladığınız 50 ml parfümünüzü, cam şişesi, etiketi ve kutusuyla atölye sonunda yanınıza alacaksınız."
    },
    {
     "id": "event:5ADBK",
@@ -434,30 +438,28 @@
     "note": "5.ARALIK.2026 Saat : 18:00 PAU Arena Spor Salonu"
    },
    {
-    "id": "event:5CT77",
+    "id": "event:5VBY1",
     "kind": "event",
-    "title": "Kahve Atölyesi - Kasım",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/kahveatolyesii4CT29-2-5.jpg",
-    "venue": "Kahve Dünyası - İzmir Alsancak",
+    "title": "Kokteyl Yapım Atölyesi",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5VBY1-26su.avif",
+    "venue": "Sahne Alsancak",
     "city": "İzmir",
-    "when": "2026-11-30T15:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5CT77/TURKIYE/tr",
+    "when": "2026-12-02T16:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5VBY1/TURKIYE/tr",
     "meta": "Atölye",
-    "note": "Kahve dünyasının nefis kahvelerini usta barista koçları ile birlikte kahvenin tarihi, eşsiz lezzeti ve 3.",
-    "about": "Kahve dünyasının nefis kahvelerini usta barista koçları ile birlikte kahvenin tarihi, eşsiz lezzeti ve 3. nesil kahve demleme deneyimini yaşamak için sizi Kahve Dünyası - İzmir Alsancak Tekel Fabrikası atölyede bekliyoruz! Etkinlik süresi 1 saattir."
+    "note": "2 Aralık'ta Sahne Alsancak'ta sizlerle.. Farklı bazlar kullanarak hazırlayacağınız 3 ayrı kokteyl ile keyifli bir etkinlik sizi bekliyor.",
+    "about": "2 Aralık'ta Sahne Alsancak'ta sizlerle.. Farklı bazlar kullanarak hazırlayacağınız 3 ayrı kokteyl ile keyifli bir etkinlik sizi bekliyor. 3 saatlik bu eşsiz deneyimi sizlere sunuyoruz."
    },
    {
-    "id": "event:5FS08",
+    "id": "event:5OF1B",
     "kind": "event",
-    "title": "Sinan Özen ile Senli Benli",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5FIS0_26su.avif",
-    "venue": "Nihat Zeybekci KM Mehmet GS",
+    "title": "Yung Ouzo",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/yungouzo-0909.avif",
+    "venue": "Holly Stone Denizli",
     "city": "Denizli",
-    "when": "2026-11-29T17:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5FS08/TURKIYE/tr",
-    "meta": "Konser · Pop",
-    "note": "29 Kasım 2026 Salı saat 20:30 ’da Nihat Zeybekci Kongre ve kültür merkezi-Mehmet Gazi salonu -Denizli Büyükşehir belediyesi sahnesinde gerçekleşecek bu özel…",
-    "about": "29 Kasım 2026 Salı saat 20:30 ’da Nihat Zeybekci Kongre ve kültür merkezi-Mehmet Gazi salonu -Denizli Büyükşehir belediyesi sahnesinde gerçekleşecek bu özel gecede; müzik, sohbet, eğlence ve samimi anların iç içe geçtiği “Sinan Özen ile Senli Benli”, klasik bir konserin ötesinde; sanatçının sahne anıları, sürprizleri ve izleyiciyle kurduğu sıcak diyaloglarla unutulmaz bir akşama dönüşüyor. Şarkıların, hatıraların ve sürprizlerin bir araya geldiği bu özel gecede siz de yerinizi alın."
+    "when": "2026-12-02T19:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5OF1B/TURKIYE/tr",
+    "meta": "Konser · Rap ve hip-hop"
    },
    {
     "id": "event:5BPBM",
@@ -499,15 +501,17 @@
     "about": "Merve Sevi ve Barbaros Uzunöner’den harika bir komedi.. İktidarı destekleyen bir adam ile muhalefeti destekleyen bir kadının ilişkisi tüm komik ayrıntıları ile sahnede. Farklı partilerin insanları birbirlerini severek bir koalisyon oluşturuyorlar. Adı evlilik olan bir koalisyon. Bu evlilikten istikrar bekleniyor ama pek beklendiği gibi olmuyor. Tartışmaların fitili tanıştıkları anda ateşleniyor ve o ateş hiç sönmüyor. Düğün gününü bile boş geçmiyorlar. Böyle bir evliliğin sonunda haliyle birbirlerine soruyorlar, “Benimle boşanır mısın?” SENİNLE EVLENİR MİYİM?, FREUD’UN İNSANLARI, ETİK ALKOL oyunlarının yazarı Barbaros Uzunöner’in yazdığı oyun sizi çok güldürecek."
    },
    {
-    "id": "event:5FI9I",
+    "id": "event:5PVR2",
     "kind": "event",
-    "title": "Dünyanın En Önemli Gösterisi",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5FI96-26su.avif",
-    "venue": "Özgün Sahne",
-    "city": "Antalya",
-    "when": "2026-11-29T14:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5FI9I/TURKIYE/tr",
-    "meta": "Çocuk tiyatrosu"
+    "title": "Çizmeli Kedi",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5PSTI-cizmelikedibu26.avif",
+    "venue": "Isparta Belediyesi Kültür Merkezi",
+    "city": "Isparta",
+    "when": "2026-12-05T15:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5PVR2/TURKIYE/tr",
+    "meta": "Çocuk tiyatrosu",
+    "note": "Marki Efendi babasının ona bıraktığı miras olan Çizmeli Kedi'nin, hiçbir işe yaramayacağını bir kedinin nasıl faydalı olabileceğini düşünüyordu.",
+    "about": "Marki Efendi babasının ona bıraktığı miras olan Çizmeli Kedi'nin, hiçbir işe yaramayacağını bir kedinin nasıl faydalı olabileceğini düşünüyordu. Çizmeli Kedi ince zekası ve çalışkanlığı ile Marki Efendi'yi mutlu etmenin yollarını tek tek buldu. Prensesin mutsuzluğuna son verirken Marki Efendi'nin de tüm isteklerini yerine getirdi. Böylece hem en değerli miras olduğunu ispat etti hem de Prenses ve Marki Efendi'nin en iyi dostu oldu."
    },
    {
     "id": "event:549283630",
@@ -536,43 +540,43 @@
     "about": "Workshoplar Haftanın her günü 10.00, 13.00, 17.00, 18.00 ve 19.00 saatlerinde gerçekleşecektir. Bilet alınmadan önce mutlaka 0532 463 56 77 whatsapp numarasından mesaj yoluyla yer ayırtılmalıdır. Renkli ipliklerle kendi tasarımınızı oluşturun, fikirlerinizi dokulu bir çalışmaya dönüştürün! Galata Kulesi yakınındaki atölyemizde, tufting tekniğini uygulayarak keşfedeceğiniz yaratıcı bir deneyime davetlisiniz. Renklerinizi ve deseninizi belirledikten sonra, eğitmen rehberliğinde tufting tabancası kullanarak çerçeveye gerilmiş kumaşa akrilik iplik işleyeceksiniz. Çalışmanız ilerledikçe çizgilerin ve renk alanlarının küçük bir halıya veya dekoratif tekstil parçasına dönüşümünü göreceksiniz."
    },
    {
-    "id": "event:57PP2",
+    "id": "event:57PP3",
     "kind": "event",
-    "title": "Hugues Leclere - Vive la France",
+    "title": "Piano Next - Yeni Kuşağın Piyanistleri - Can Erkekli - Derin Zehra Erdem - Serdar Yekta Elmas",
     "image": "https://www.biletix.com/static/images/live/event/eventimages/57PP0-nrml.avif",
     "venue": "Atatürk KM - Aspendos Salonu",
     "city": "Antalya",
-    "when": "2026-11-29T17:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/57PP2/TURKIYE/tr",
+    "when": "2026-12-01T17:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/57PP3/TURKIYE/tr",
     "meta": "Konser · Klasik müzik",
     "note": "Uluslararası Antalya Piyano Festivali Antalya Büyükşehir Belediyesi’nin en önemli kültür- sanat etkinliklerinden olan Uluslararası Antalya Piyano Festivali, 26…",
     "about": "Uluslararası Antalya Piyano Festivali Antalya Büyükşehir Belediyesi’nin en önemli kültür- sanat etkinliklerinden olan Uluslararası Antalya Piyano Festivali, 26 yıldır Antalya’nın sanat hayatına katkıda bulunan en önemli müzik festivalidir. Avrupa’nın önemli müzik festivallerinin de üye olduğu en prestijli kurum olan Avrupa Festivaller Birliği (EFA)’nin üyesidir. Her yıl yerli ve yabancı dünyaca ünlü sanatçıları Antalyalı sanatseverlerle buluşturan Festival, klasik müzikten, flamenkoya zengin bir program sunmaktadır."
    },
    {
-    "id": "event:52739",
+    "id": "event:5LWI8",
     "kind": "event",
-    "title": "Eşyanın Tabiatı",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/esyanintabiati.png",
-    "venue": "İskenderun Teknik",
-    "city": "Hatay",
-    "when": "2026-11-29T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/52739/TURKIYE/tr",
+    "title": "Mahşer-i Cümbüş",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/26su_mehsericumbusnew.avif",
+    "venue": "Burdur Kültür Merkezi",
+    "city": "Burdur",
+    "when": "2026-11-30T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5LWI8/TURKIYE/tr",
     "meta": "Tiyatro",
-    "note": "Garip bir iş ilanı Yavuz ve Yasemin’i buluşturur. Yavuz ilanı verendir, Yasemin’se ilana başvuran.",
-    "about": "Garip bir iş ilanı Yavuz ve Yasemin’i buluşturur. Yavuz ilanı verendir, Yasemin’se ilana başvuran. Başvuran kişi, hangi işe başvurduğunu dahi bilmemektedir, zaten bu işi kapmanın tek bir yolu vardır: işin ne olduğunu tahmin etmek… Birbirinden garip ve gizemli etapları bulunan bir iş görüşmesi boyunca, ne akıl oyunları biter ne de sürprizler. Kahkaha, gözyaşı, şaşkınlık birbirini tetikler durur. Üstelik hem Yasemin’in hem de Yavuz’un aslında bambaşka amaçları vardır."
+    "note": "Türkiye’de modern doğaçlama tiyatronun öncüsü Mahşer-i Cümbüş, kahkaha dolu gösterileriyle seyircisiyle buluşmaya devam ediyor.",
+    "about": "Türkiye’de modern doğaçlama tiyatronun öncüsü Mahşer-i Cümbüş, kahkaha dolu gösterileriyle seyircisiyle buluşmaya devam ediyor. Geleneksel Türk tiyatrosunun en önemli unsurlarından biri olan doğaçlama geleneğini modern bir sahne diliyle buluşturan ekip, seyircilerin aktif katılımıyla her gösteride tamamen benzersiz, tekrarı olmayan yepyeni bir hikâye yaratıyor. Her oyun; o ana, o salona ve o seyirciye özel olarak doğuyor ve bir daha asla aynı şekilde tekrarlanmıyor. Siz de bu interaktif komedi şöleninin bir parçası olmak istiyorsanız, resmî bilet satış platformlarından yerinizi hemen ayırtın. Geliniz, Getiriniz!"
    },
    {
-    "id": "event:5WBAP",
+    "id": "event:5PSTF",
     "kind": "event",
-    "title": "Selfie Park Antalya Kasım Hafta İçi",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5WBAC-selfie.avif",
-    "venue": "Selfie Park Antalya",
-    "city": "Antalya",
-    "when": "2026-11-30T07:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/5WBAP/TURKIYE/tr",
-    "meta": "Eğlence merkezi",
-    "note": "İçinizdeki çocuğu serbest bırakmaya hazır mısınız? Selfie Park, tam da bunun için var!",
-    "about": "İçinizdeki çocuğu serbest bırakmaya hazır mısınız? Selfie Park, tam da bunun için var! 50'den fazla interaktif odada günlük yaşamın stresini geride bırakıp eğlenceye dalabilirsiniz. Renkli top havuzlarına atlayın, konfeti yağmurunda dans edin veya LED odalarında en güzel pozları verin. Hiçbir şey çılgınca değil! Arkadaşlarınız, aileniz veya sevdiklerinizle birlikte unutulmaz anılar biriktirin. Dahil Olanlar 50+ interaktif selfie odası Profesyonel ışıklandırma Sınırsız kalış süresi Ücretsiz WiFi Vestiyer hizmeti Kafeterya erişimi"
+    "title": "Ağustos Böceği ile Karınca",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5PST2-nrml.avif",
+    "venue": "Yenişehir Beld.Konferans Salonu",
+    "city": "Mersin",
+    "when": "2026-12-04T15:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5PSTF/TURKIYE/tr",
+    "meta": "Çocuk tiyatrosu",
+    "note": "Tiyatro Oyunu Yaz boyunca saz çalıp şarkı söyleyen neşeli Ağustos Böceği ile kışa hazırlık için ter döken çalışkan Karınca'nın hikayesini hiç böyle…",
+    "about": "Tiyatro Oyunu Yaz boyunca saz çalıp şarkı söyleyen neşeli Ağustos Böceği ile kışa hazırlık için ter döken çalışkan Karınca'nın hikayesini hiç böyle izlemediniz! Bu renkli tiyatro oyununda klasik masalı, modern ve sevgi dolu bir bakış açısıyla sahneye taşıyoruz. Çalışmanın erdemi ile sanatın neşesi karşı karşıya gelirse ne olur? Soğuk kış günlerinde dostluk kazanacak mı? Çocuğunuz Bu Oyunda Neler Bulacak? ✅ Rengarenk bir sahne ve kostümler ✅ Eğlenceli şarkılar ve interaktif anlar ✅ Yardımlaşma, paylaşma ve empati üzerine değerli dersler Çocuğunuzun hem çok eğleneceği hem de önemli kazanımlar elde edeceği bu müzikli macerayı kaçırmayın."
    },
    {
     "id": "event:5FIT1",
@@ -601,58 +605,56 @@
     "about": "Workshoplar haftanın her günü, 10.00, 12.00, 14.00, 16.00, 18.00 ve 20.00 saatlerinde gerçekleşecektir. Bilet alınmadan önce mutlaka 0532 463 56 77 whatsapp numarasından mesaj yoluyla yer ayırtılmalıdır. Kendi tarzınızı yansıtan özgün bir takı tasarlamaya davetlisiniz. Bu atölyede farklı charm ve aksesuar seçenekleriyle bileklik, kolye veya anahtarlık tasarlayarak tamamen size ait bir parça oluşturursunuz. Eğlenceli, yaratıcı ve kişisel bir tasarım deneyimi sunar; atölye sonunda tasarladığınız takıyı yanınızda götürürsünüz."
    },
    {
-    "id": "event:57PP3",
+    "id": "event:5OF96",
     "kind": "event",
-    "title": "Piano Next - Yeni Kuşağın Piyanistleri - Can Erkekli - Derin Zehra Erdem - Serdar Yekta Elmas",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/57PP0-nrml.avif",
-    "venue": "Atatürk KM - Aspendos Salonu",
+    "title": "Venüs",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5OF86-bu26.avif",
+    "venue": "Holly Stone Antalya",
     "city": "Antalya",
-    "when": "2026-12-01T17:30:00Z",
-    "url": "https://www.biletix.com/etkinlik/57PP3/TURKIYE/tr",
-    "meta": "Konser · Klasik müzik",
-    "note": "Uluslararası Antalya Piyano Festivali Antalya Büyükşehir Belediyesi’nin en önemli kültür- sanat etkinliklerinden olan Uluslararası Antalya Piyano Festivali, 26…",
-    "about": "Uluslararası Antalya Piyano Festivali Antalya Büyükşehir Belediyesi’nin en önemli kültür- sanat etkinliklerinden olan Uluslararası Antalya Piyano Festivali, 26 yıldır Antalya’nın sanat hayatına katkıda bulunan en önemli müzik festivalidir. Avrupa’nın önemli müzik festivallerinin de üye olduğu en prestijli kurum olan Avrupa Festivaller Birliği (EFA)’nin üyesidir. Her yıl yerli ve yabancı dünyaca ünlü sanatçıları Antalyalı sanatseverlerle buluşturan Festival, klasik müzikten, flamenkoya zengin bir program sunmaktadır."
+    "when": "2026-12-01T19:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5OF96/TURKIYE/tr",
+    "meta": "Konser · Rap ve hip-hop",
+    "note": "güçlü vokali ve alternatif rock, nu-metal ve hardcore etkilerini buluşturan özgün sound’uyla sahnede!"
    },
    {
-    "id": "event:5LWI8",
+    "id": "event:5FU51",
     "kind": "event",
-    "title": "Mahşer-i Cümbüş",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/26su_mehsericumbusnew.avif",
-    "venue": "Burdur Kültür Merkezi",
-    "city": "Burdur",
-    "when": "2026-11-30T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5LWI8/TURKIYE/tr",
-    "meta": "Tiyatro",
-    "note": "Türkiye’de modern doğaçlama tiyatronun öncüsü Mahşer-i Cümbüş, kahkaha dolu gösterileriyle seyircisiyle buluşmaya devam ediyor.",
-    "about": "Türkiye’de modern doğaçlama tiyatronun öncüsü Mahşer-i Cümbüş, kahkaha dolu gösterileriyle seyircisiyle buluşmaya devam ediyor. Geleneksel Türk tiyatrosunun en önemli unsurlarından biri olan doğaçlama geleneğini modern bir sahne diliyle buluşturan ekip, seyircilerin aktif katılımıyla her gösteride tamamen benzersiz, tekrarı olmayan yepyeni bir hikâye yaratıyor. Her oyun; o ana, o salona ve o seyirciye özel olarak doğuyor ve bir daha asla aynı şekilde tekrarlanmıyor. Siz de bu interaktif komedi şöleninin bir parçası olmak istiyorsanız, resmî bilet satış platformlarından yerinizi hemen ayırtın. Geliniz, Getiriniz!"
+    "title": "Sefa Doğanay - Tek mi Sandınız?",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/sefadoganay-13-8-26su.avif",
+    "venue": "İskenderun TED Koleji",
+    "city": "Hatay",
+    "when": "2026-12-02T17:30:00Z",
+    "url": "https://www.biletix.com/etkinlik/5FU51/TURKIYE/tr",
+    "meta": "Stand-up",
+    "note": "Sefa Doğanay Show, Fuego organizasyonu ile sevenleriyle buluşuyor... Güzel sesi ve eşsiz taklit yeteneği ile milyonları ekrana bağlayan Sefa Doğanay, stand-up…",
+    "about": "Sefa Doğanay Show, Fuego organizasyonu ile sevenleriyle buluşuyor... Güzel sesi ve eşsiz taklit yeteneği ile milyonları ekrana bağlayan Sefa Doğanay, stand-up gösterisiyle hayranlarıyla buluşuyor."
    }
   ],
   "DIGER": [
    {
-    "id": "event:5ULB8",
+    "id": "event:6HO03",
     "kind": "event",
-    "title": "Xero Abbas",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5ULB8-xerobu26.avif",
-    "venue": "Yay Grand Otel",
-    "city": "Mardin",
-    "when": "2026-11-29T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5ULB8/TURKIYE/tr",
-    "meta": "Konser · Türk sanat ve halk müziği",
-    "note": "Kürt müziğinin başarılı ismi Xero Abbas, 29 Kasım’da Mardin’de sevenleriyle buluşuyor.",
-    "about": "Kürt müziğinin başarılı ismi Xero Abbas, 29 Kasım’da Mardin’de sevenleriyle buluşuyor. Türkiye’de ve yurt dışında geniş bir hayran kitlesine sahip olan Xero Abbas, Kürt müziğinin en güçlü ve özgün yorumcularından biri olarak müzik çalışmalarını sürdürüyor. Güçlü sesi ve kendine özgü yorumuyla sevilen şarkılarını dinleyicileriyle buluşturacak olan Xero Abbas, yeni albümünde yer alan eserleri de ilk kez bu konserde seslendirecek. Xero Abbas’ın yeni albümünün ilk kez dinleyiciyle buluşacağı bu özel gecede, sanatçının sevilen eserlerinden yeni çalışmalarına uzanan özel bir repertuvar müzikseverlerle buluşacak."
+    "title": "Emre Nalbantoğlu",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/emrenlbntoglu5HO55.avif",
+    "venue": "Holly Stone Batman",
+    "city": "Batman",
+    "when": "2026-12-03T18:45:00Z",
+    "url": "https://www.biletix.com/etkinlik/6HO03/TURKIYE/tr",
+    "meta": "Konser · Alternatif",
+    "note": "3 Aralık Perşembe akşamı Holly Stone Batman Sahnesi'nde sizlerle!"
    },
    {
-    "id": "event:5LWJ3",
+    "id": "event:56600",
     "kind": "event",
-    "title": "Karanlıkta Kumpas",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5LWH5-BU27.avif",
-    "venue": "Erbaa Ahmet Yenihan Kültür Merkezi",
-    "city": "Tokat",
-    "when": "2026-11-30T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5LWJ3/TURKIYE/tr",
+    "title": "Kadın Kafası",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/kadinkafasi-2025su.jpg",
+    "venue": "KTÜ AKM Salonu",
+    "city": "Trabzon",
+    "when": "2026-12-04T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/56600/TURKIYE/tr",
     "meta": "Tiyatro",
-    "note": "ŞAFAK SEZER’DEN KAHKAHA DOLU BİR POLİSİYE MACERA! Dışarıda hayatı durduran bir kar fırtınası; içeride ise orta çağ şatolarını andıran izole, lüks bir çiftlik…",
-    "about": "ŞAFAK SEZER’DEN KAHKAHA DOLU BİR POLİSİYE MACERA! Dışarıda hayatı durduran bir kar fırtınası; içeride ise orta çağ şatolarını andıran izole, lüks bir çiftlik evi… Eğlenceli ve sıra dışı çalışanlar, dişli bir eski eş, hırslı bir ortak, yasak bir aşk ve maskeli esrarengiz bir konuk... Yatırım uzmanı Evren’in 60. yaş günü kutlaması için bir araya gelen altı kişi... İntikam, para ve ihanet kokan bu eğlenceli masada tam mumlar üflenecekken elektrikler aniden kesilir. Evren, sırtına saplanan pasta bıçağıyla yere yığılır! Yollar kapalı, jeneratörün yakıtı bitmek üzere ve katil hâlâ odada!"
+    "note": "İrfan Kangı'nın yazdığı ve yönettiği iki perde komedi Kadın Kafası, tiyatro severlerle buluşuyor...",
+    "about": "İrfan Kangı'nın yazdığı ve yönettiği iki perde komedi Kadın Kafası, tiyatro severlerle buluşuyor... Kadın ve erkek arasında yüz yıllardır bitmeyen bir savaş diye başlarlar klasik cümleye karşı 2 cinsi anlatırken. Peki bu bir savaş değil de gereklilikse. Yani kadının erkeğe, erkeğin kadına ihtiyaç duydukları bir dünyada beklentiler karşılanmadığı için ters düştülerse. Hangi toplumsal sınıf, sosyo ekonomik ve kültürel farklılıkları temsil etseler de kadın ve erkek aynı şeylere başta farklı tepkiler verip sonunda aynı noktada buluşuyorlarsa işte. Kadın Kafası da tam bu noktada izleyicinin kafasını ve zihnini güldürerek açıyor."
    },
    {
     "id": "event:5FXDP",
@@ -681,29 +683,29 @@
     "about": "Uzak Çok Uzak Bir Krallıktan Lezzetler Uzak Çok Uzak Krallığı’nın kapıları SineGastro’da açılıyor! Shrek’in mizah ve macera dolu dünyasını, masalsı bir menüyle birlikte deneyimleyin. Özel Menü Başlangıç | Sahte Salyangoz Çorbası Kremalı mantar çorbası. Ara Sıcak | Barbekü Kraut Usulü Tavuk Baget Ana Yemek | Medieval Meal Patates kızartması eşliğinde etli beef wrap. Tatlı | Verrine Ivoire & Gingerbread Beyaz çikolata kremalı bardak tatlısı Sihirli İksir | Sonsuza Dek Mutlu Votka, limon, vişne püresi, limon kabuğu rendesi ve beyaz şarap. Bu masalsı gastronomi ve sinema akşamında yerinizi ayırtın."
    },
    {
-    "id": "event:5OF3A",
+    "id": "event:5OF4A",
     "kind": "event",
     "title": "Murda",
     "image": "https://www.biletix.com/static/images/live/event/eventimages/5ONXW-GORSEL.avif",
-    "venue": "Samsun Ferdinand",
-    "city": "Samsun",
-    "when": "2026-11-29T19:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5OF3A/TURKIYE/tr",
+    "venue": "Akçaağaç Koru Lounge & Event",
+    "city": "Sinop",
+    "when": "2026-11-30T19:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5OF4A/TURKIYE/tr",
     "meta": "Konser · Rap ve hip-hop",
-    "note": "Türkiye Tunesi kapsamında 29 Kasım akşamı Samsun Ferdinand'da sizlerle.."
+    "note": "Türkiye Tunesi kapsamında 28 Kasım akşamı Akçaağaç Koru Lounge & Event'da sizlerle.."
    },
    {
-    "id": "event:56600",
+    "id": "event:5GMON",
     "kind": "event",
-    "title": "Kadın Kafası",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/kadinkafasi-2025su.jpg",
-    "venue": "KTÜ AKM Salonu",
-    "city": "Trabzon",
+    "title": "Doktor Bana Bir Çare",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5GMOB-dbbc2-1920.avif",
+    "venue": "Rize İsmail Kahraman KM",
+    "city": "Rize",
     "when": "2026-12-04T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/56600/TURKIYE/tr",
+    "url": "https://www.biletix.com/etkinlik/5GMON/TURKIYE/tr",
     "meta": "Tiyatro",
-    "note": "İrfan Kangı'nın yazdığı ve yönettiği iki perde komedi Kadın Kafası, tiyatro severlerle buluşuyor...",
-    "about": "İrfan Kangı'nın yazdığı ve yönettiği iki perde komedi Kadın Kafası, tiyatro severlerle buluşuyor... Kadın ve erkek arasında yüz yıllardır bitmeyen bir savaş diye başlarlar klasik cümleye karşı 2 cinsi anlatırken. Peki bu bir savaş değil de gereklilikse. Yani kadının erkeğe, erkeğin kadına ihtiyaç duydukları bir dünyada beklentiler karşılanmadığı için ters düştülerse. Hangi toplumsal sınıf, sosyo ekonomik ve kültürel farklılıkları temsil etseler de kadın ve erkek aynı şeylere başta farklı tepkiler verip sonunda aynı noktada buluşuyorlarsa işte. Kadın Kafası da tam bu noktada izleyicinin kafasını ve zihnini güldürerek açıyor."
+    "note": "“ DOKTOR BANA BİR ÇARE “ KÜNYE Oyuncular Giray Mert Özdenoğlu Zeynep Beşerler Deniz Arcak Gözde Kaya Somer Karvan Yazan: Hülya Koper – Macit Koper Yöneten…",
+    "about": "“ DOKTOR BANA BİR ÇARE “ KÜNYE Oyuncular Giray Mert Özdenoğlu Zeynep Beşerler Deniz Arcak Gözde Kaya Somer Karvan Yazan: Hülya Koper – Macit Koper Yöneten: Somer Karvan Yapımcı : Giray Mert Özdenoğlu Genel Koordinatör : Serap Çinar Bilaloğlu Asistan : Bade Su Bilaloğlu Dekor : Gökhan Kanur Işık : AHMET GÜREL Afiş Fotoğraf : Emrah Yağız Afiş Tasarım : Galip Aksular Konu : Hayatın dertlerine, aşka, annelere, terapilere ve “çare” arayışına kahkahalarla ışık tutan bir oyun! Psikoterapist Sorgun Olgun, insanların bilinçaltını onarmaya çalışırken kendi yarım kalmış hayatıyla yüzleşmek zorunda kalır."
    },
    {
     "id": "event:5EBCT",
@@ -732,29 +734,30 @@
     "about": "Kahvenin yoğun aroması, mascarpone kremasının ipeksi dokusu ve kakaonun eşsiz uyumu… İtalyan mutfağının sevilen tatlısı tiramisuyu, kedidili bisküvisinden kremasına kadar kendi ellerinizle hazırlayın! Cuplarda hazırlayacağımız tiramisulara, vanilyalı dondurma ve espressonun buluştuğu affogato ikramımız eşlik edecek. Atölyede Neler Öğreneceksiniz? Kedidili Bisküvisi: Hafif ve gözenekli bir doku için yumurta çırpma, karışımı söndürmeden birleştirme, sıkma ve pişirme teknikleri. Tiramisu Kreması: Mascarpone ile pürüzsüz ve dengeli bir krema hazırlama, doğru kıvamı elde etme ve malzemeleri birleştirmenin püf noktaları."
    },
    {
-    "id": "event:6HO03",
+    "id": "event:5ULB9",
     "kind": "event",
-    "title": "Emre Nalbantoğlu",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/emrenlbntoglu5HO55.avif",
-    "venue": "Holly Stone Batman",
-    "city": "Batman",
-    "when": "2026-12-03T18:45:00Z",
-    "url": "https://www.biletix.com/etkinlik/6HO03/TURKIYE/tr",
-    "meta": "Konser · Alternatif",
-    "note": "3 Aralık Perşembe akşamı Holly Stone Batman Sahnesi'nde sizlerle!"
+    "title": "Xero Abbas",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/5ULB8-xerobu26.avif",
+    "venue": "DoubleTree by Hilton Van",
+    "city": "Van",
+    "when": "2026-12-01T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5ULB9/TURKIYE/tr",
+    "meta": "Konser · Türk sanat ve halk müziği",
+    "note": "Kürt müziğinin başarılı ismi Xero Abbas, 29 Kasım’da Mardin’de sevenleriyle buluşuyor.",
+    "about": "Kürt müziğinin başarılı ismi Xero Abbas, 29 Kasım’da Mardin’de sevenleriyle buluşuyor. Türkiye’de ve yurt dışında geniş bir hayran kitlesine sahip olan Xero Abbas, Kürt müziğinin en güçlü ve özgün yorumcularından biri olarak müzik çalışmalarını sürdürüyor. Güçlü sesi ve kendine özgü yorumuyla sevilen şarkılarını dinleyicileriyle buluşturacak olan Xero Abbas, yeni albümünde yer alan eserleri de ilk kez bu konserde seslendirecek. Xero Abbas’ın yeni albümünün ilk kez dinleyiciyle buluşacağı bu özel gecede, sanatçının sevilen eserlerinden yeni çalışmalarına uzanan özel bir repertuvar müzikseverlerle buluşacak."
    },
    {
-    "id": "event:5GMON",
+    "id": "event:5KZ31",
     "kind": "event",
-    "title": "Doktor Bana Bir Çare",
-    "image": "https://www.biletix.com/static/images/live/event/eventimages/5GMOB-dbbc2-1920.avif",
-    "venue": "Rize İsmail Kahraman KM",
-    "city": "Rize",
-    "when": "2026-12-04T17:00:00Z",
-    "url": "https://www.biletix.com/etkinlik/5GMON/TURKIYE/tr",
+    "title": "Bir Yaz Gecesi Rüyasi",
+    "image": "https://www.biletix.com/static/images/live/event/eventimages/biryazgecesii-2025su.jpg",
+    "venue": "Çorum Devlet Tiyatrosu",
+    "city": "Çorum",
+    "when": "2026-12-05T17:00:00Z",
+    "url": "https://www.biletix.com/etkinlik/5KZ31/TURKIYE/tr",
     "meta": "Tiyatro",
-    "note": "“ DOKTOR BANA BİR ÇARE “ KÜNYE Oyuncular Giray Mert Özdenoğlu Zeynep Beşerler Deniz Arcak Gözde Kaya Somer Karvan Yazan: Hülya Koper – Macit Koper Yöneten…",
-    "about": "“ DOKTOR BANA BİR ÇARE “ KÜNYE Oyuncular Giray Mert Özdenoğlu Zeynep Beşerler Deniz Arcak Gözde Kaya Somer Karvan Yazan: Hülya Koper – Macit Koper Yöneten: Somer Karvan Yapımcı : Giray Mert Özdenoğlu Genel Koordinatör : Serap Çinar Bilaloğlu Asistan : Bade Su Bilaloğlu Dekor : Gökhan Kanur Işık : AHMET GÜREL Afiş Fotoğraf : Emrah Yağız Afiş Tasarım : Galip Aksular Konu : Hayatın dertlerine, aşka, annelere, terapilere ve “çare” arayışına kahkahalarla ışık tutan bir oyun! Psikoterapist Sorgun Olgun, insanların bilinçaltını onarmaya çalışırken kendi yarım kalmış hayatıyla yüzleşmek zorunda kalır."
+    "note": "Shakespeare'in en renkli ve çok yönlü oyunlarından biri olan Bir Yaz Gecesi Rüyası'nda pek çok romantik komedide görüldüğü gibi evlilik, olayların doğal sonucu…",
+    "about": "Shakespeare'in en renkli ve çok yönlü oyunlarından biri olan Bir Yaz Gecesi Rüyası'nda pek çok romantik komedide görüldüğü gibi evlilik, olayların doğal sonucu olmakla birlikte, daha önce aşılması gereken engeller vardır. Genç âşıklar arasındaki yanlış anlamalar, Puck'ın işe karışmasıyla çıkmaza dönüşür. \"Ölümlülerin\" mutluluğa kavuşabilmesi için, önce Periler Kralı ve Kraliçesi arasındaki anlaşmazlığın çözümlenmesi gerekmektedir. 120 Dakika/2 Perde"
    },
    {
     "id": "event:5EBCU",
@@ -792,18 +795,8 @@
    "image": "https://image.tmdb.org/t/p/w500/6G1pDOTBl1xN9YbYiZ3mlOZrGWQ.jpg",
    "url": "https://www.themoviedb.org/movie/1003596",
    "meta": "2026",
-   "note": "Thunderbolts* (2025) filmindeki olaylardan 14 ay sonra; Avengers, Wakandalılar, Fantastic Four, New Avengers ve orijinal X-Men, 3 farklı evrenden gelen sevilen…",
-   "about": "Thunderbolts* (2025) filmindeki olaylardan 14 ay sonra; Avengers, Wakandalılar, Fantastic Four, New Avengers ve orijinal X-Men, 3 farklı evrenden gelen sevilen kahramanlar, ölümcül bir çarpışma rotasına girer ve şimdiye kadar karşılaştıkları hiçbir şeye benzemeyen varoluşsal bir tehditle karşı karşıya kalarak Dr. Doom'a karşı birleşirler."
-  },
-  {
-   "id": "movie:tmdb-1280115",
-   "kind": "movie",
-   "title": "Way of the Warrior Kid",
-   "image": "https://image.tmdb.org/t/p/w500/atI81xXKNVah7PJFBo3aXqQKtnG.jpg",
-   "url": "https://www.themoviedb.org/movie/1280115",
-   "meta": "2026 · 7.7 / 10",
-   "note": "Yaralı deniz komandosu Jake utangaç, zorluk çeken yeğeni Marc'ın akıl hocası olur.",
-   "about": "Yaralı deniz komandosu Jake utangaç, zorluk çeken yeğeni Marc'ın akıl hocası olur. Jake, askerî eğitiminin prensiplerini kullanarak, liseye başlayacak olan Marc'a Savaşçı Çocuk olmayı öğretir."
+   "note": "Thunderbolts* (2025) filmindeki olaylardan 14 ay sonra Yenilmezler, Wakandalılar, Fantastik Dörtlü, Yeni Yenilmezler ve orijinal X-Men, 3 farklı evrenden gelen…",
+   "about": "Thunderbolts* (2025) filmindeki olaylardan 14 ay sonra Yenilmezler, Wakandalılar, Fantastik Dörtlü, Yeni Yenilmezler ve orijinal X-Men, 3 farklı evrenden gelen sevilen kahramanlar, ölümcül bir çarpışma rotasına girer ve şimdiye kadar karşılaştıkları hiçbir şeye benzemeyen varoluşsal bir tehditle karşı karşıya kalarak Dr. Doom'a karşı birleşirler."
   },
   {
    "id": "movie:tmdb-1300968",
@@ -815,24 +808,34 @@
    "note": "Açlık Oyunları olaylarından 24 yıl öncesine, 50. Açlık Oyunları ya da diğer adıyla İkinci Çeyrek Kıyamet'in kura çekimi için Panem dünyasına geri dönün."
   },
   {
-   "id": "movie:tmdb-1765072",
-   "kind": "movie",
-   "title": "Her Şey Ortada",
-   "image": "https://image.tmdb.org/t/p/w500/lsgXMiAd3r5rtCjzS09Aao8jXNJ.jpg",
-   "url": "https://www.themoviedb.org/movie/1765072",
-   "meta": "2026 · 8.5 / 10",
-   "note": "Hapishaneye gönderilmesine otuz dört gün kala, kötü şöhretli Theranos'un kurucusu Elizabeth Holmes, şüpheci bir film ekibini her hareketini belgelemeye davet…",
-   "about": "Hapishaneye gönderilmesine otuz dört gün kala, kötü şöhretli Theranos'un kurucusu Elizabeth Holmes, şüpheci bir film ekibini her hareketini belgelemeye davet eder. Samimi bir portre olarak başlayan bu süreç, akıl almaz üç yıllık bir yolculuğa dönüşür."
-  },
-  {
    "id": "movie:tmdb-1153576",
    "kind": "movie",
    "title": "Street Fighter",
    "image": "https://image.tmdb.org/t/p/w500/p7rhLltWk0wx6cNB0uPl95wPTUG.jpg",
    "url": "https://www.themoviedb.org/movie/1153576",
-   "meta": "2026 · 6.4 / 10",
+   "meta": "2026 · 6.5 / 10",
    "note": "Yıl 1993. Ryu ve Ken için eski defterler açılıyor. Chun-Li'nin gizemli davetiyle World Warrior turnuvasına dönen ikili, sadece rakipleriyle değil…",
    "about": "Yıl 1993. Ryu ve Ken için eski defterler açılıyor. Chun-Li'nin gizemli davetiyle World Warrior turnuvasına dönen ikili, sadece rakipleriyle değil, birbirleriyle ve geçmişin karanlığıyla da savaşmak zorunda. Ya bu ölümcül komployu bozacaklar ya da GAME OVER!"
+  },
+  {
+   "id": "movie:tmdb-1170608",
+   "kind": "movie",
+   "title": "Dune: Çöl Gezegeni - Bölüm Üç",
+   "image": "https://image.tmdb.org/t/p/w500/sfAtwC0GSdcwVnstu62Mv3n0lbh.jpg",
+   "url": "https://www.themoviedb.org/movie/1170608",
+   "meta": "2026",
+   "note": "Artık acımasız bir İmparator olan Paul; eski müttefikler geri dönerken, dehşet verici yeni tehditler belirirken ve ihanet her gölgede pusuya yatarken…",
+   "about": "Artık acımasız bir İmparator olan Paul; eski müttefikler geri dönerken, dehşet verici yeni tehditler belirirken ve ihanet her gölgede pusuya yatarken saltanatının getirdiği sonuçlarla yüzleşmek zorundadır. İmparatorluğun çöküşüne dair görülerle ve uzun süredir ayrı düştüğü aşkının yeniden belirmesiyle sarsılırken, merkezinde Chani'nin yer aldığı, yavaş yavaş çözülen devasa bir komplonun içine çekilir. İsyan kazanları kaynarken ve düşmanlar çemberi daraltırken, gücün gerçek bedeliyle ve en çok sevdiklerinin kaderiyle hesaplaşmalıdır."
+  },
+  {
+   "id": "movie:tmdb-1400940",
+   "kind": "movie",
+   "title": "Clayface",
+   "image": "https://image.tmdb.org/t/p/w500/1Xkpx33q2wZ9DEfdJbz1l1id00A.jpg",
+   "url": "https://www.themoviedb.org/movie/1400940",
+   "meta": "2026 · 7.4 / 10",
+   "note": "Matt Hagen’ın Gotham sokaklarından Hollywood’un başrollerine uzanan hızlı yükselişi, yerel bir suç baronunun hamlesiyle korkunç şekilde tanınmaz hale gelmesi…",
+   "about": "Matt Hagen’ın Gotham sokaklarından Hollywood’un başrollerine uzanan hızlı yükselişi, yerel bir suç baronunun hamlesiyle korkunç şekilde tanınmaz hale gelmesi sonucu yarıda kesilir. Ekibi tarafından yüzüstü bırakılan ve tutunacak hiçbir şeyi kalmayan Matt, kendisini mucizevi bir şekilde eski haline getireceğine inandığı son teknoloji bir tedavinin peşine düşer. Ancak bu tedavi beklenmedik bir şekilde gerçeklikle olan bağını koparmaya başlar ve onu, önüne çıkan her şeyi yutan yıkıcı bir intikam sarmalına sürükler."
   },
   {
    "id": "movie:tmdb-1368337",
@@ -845,42 +848,24 @@
    "about": "Homeros'un yaklaşık 2700 yıl önce yazdığı Odysseia destanından uyarlanan Christopher Nolan imzalı film Truva Savaşı kazanıldıktan sonra evlerine dönmek üzere yolculuğa çıkan İthaka'nın efsanevi kralı Odysseus ve askerlerinin yaşadıkları maceraları konu alıyor."
   },
   {
+   "id": "movie:tmdb-1255833",
+   "kind": "movie",
+   "title": "Balina Düşüşü",
+   "image": "https://image.tmdb.org/t/p/w500/uIkjsuUOMnliwh0l7OorEbzCvdz.jpg",
+   "url": "https://www.themoviedb.org/movie/1255833",
+   "meta": "2026 · 6.5 / 10",
+   "note": "Babasının kalıntılarını aramak için dalış yapan Jay Gardiner, dev bir ispermeçet balinası tarafından yutulur ve oksijeni tükenmeden balinadan kurtulmaya…",
+   "about": "Babasının kalıntılarını aramak için dalış yapan Jay Gardiner, dev bir ispermeçet balinası tarafından yutulur ve oksijeni tükenmeden balinadan kurtulmaya çalışır."
+  },
+  {
    "id": "movie:tmdb-1538497",
    "kind": "movie",
    "title": "Hexe: Sihir Krallığı",
    "image": "https://image.tmdb.org/t/p/w500/sFiKgO6BixQz3hSw3Gl9dvJA32L.jpg",
    "url": "https://www.themoviedb.org/movie/1538497",
-   "meta": "2026 · 6.4 / 10",
+   "meta": "2026 · 6.5 / 10",
    "note": "Düşünmeden hareket eden ve kurallara uymayan Billie, gizli sihirli yeteneklerini keşfeder ve bu yetenekler onu Hexe adı verilen uçsuz bucaksız bir cadı…",
    "about": "Düşünmeden hareket eden ve kurallara uymayan Billie, gizli sihirli yeteneklerini keşfeder ve bu yetenekler onu Hexe adı verilen uçsuz bucaksız bir cadı diyarına doğru muhteşem bir yolculuğa çıkarır. Annesi Alice'le birlikte Billie, cadıların dünyasını sonsuza dek değiştirebilecek sırları ortaya çıkarır."
-  },
-  {
-   "id": "movie:tmdb-1595124",
-   "kind": "movie",
-   "title": "Kardeş Kardeş",
-   "image": "https://image.tmdb.org/t/p/w500/12DJAPsCIecxSYwcwrHQXMLVP2F.jpg",
-   "url": "https://www.themoviedb.org/movie/1595124",
-   "meta": "2026 · 7.1 / 10",
-   "note": "Bu eğlenceli ve sıra dışı aksiyon komedisinde Külkedisi'nin \"kötü\" üvey kardeşi Lilith, Peri Anne'nin asasını çalar ve bildiğimiz masalı kökten değiştirir."
-  },
-  {
-   "id": "movie:tmdb-1195803",
-   "kind": "movie",
-   "title": "İdeal Koca",
-   "image": "https://image.tmdb.org/t/p/w500/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
-   "url": "https://www.themoviedb.org/movie/1195803",
-   "meta": "2026 · 7.5 / 10",
-   "note": "Deniz kıyısındaki bir köyün dış çeperinde, kötü kokan, bekâr ve sürekli alay konusu olan bir balıkçı kadın yaşar.",
-   "about": "Deniz kıyısındaki bir köyün dış çeperinde, kötü kokan, bekâr ve sürekli alay konusu olan bir balıkçı kadın yaşar. Bir gün, dar görüşlü ve boğucu komşularından bıkınca, kendine hasır malzemeden bir koca yaptırır. Oldukça muhafazakâr olan bu kasabada, söz konusu sıra dışı aşk; öfkeye, kıskançlığa ve kaosa yol açar."
-  },
-  {
-   "id": "movie:tmdb-1458300",
-   "kind": "movie",
-   "title": "Savaş Kupası",
-   "image": "https://image.tmdb.org/t/p/w500/wf5oOf7Em9bBoXniXiXvnGtZ6qs.jpg",
-   "url": "https://www.themoviedb.org/movie/1458300",
-   "meta": "2026 · 7.6 / 10",
-   "note": "Pearl Harbor'ın ardından ABD Deniz Piyadelerine katılan dört üniversite futbol yıldızı, kardeşliğin gücünü ve savaşın bedelini keşfeder."
   },
   {
    "id": "movie:tmdb-969681",
@@ -893,14 +878,33 @@
    "about": "Artık onu hatırlamayan bir dünyada tam zamanlı olarak Örümcek Adamlık yapmak ve eski arkadaşlarının hayatlarına o olmadan devam ettiklerini görmenin yarattığı baskı, Peter Parker'da kontrol edemeyeceği bir değişimi tetikler. Ancak bu değişim; şehre ve sevdiklerine yönelik olan yeni bir tehdidi, yani kimsenin göremediği güçlü bir düşmanı durdurabilecek tek şey de olabilir."
   },
   {
-   "id": "movie:tmdb-1281331",
+   "id": "movie:tmdb-1458300",
    "kind": "movie",
-   "title": "Sosyal Hesaplaşma",
-   "image": "https://image.tmdb.org/t/p/w500/3Kgw9b8EIexIw11qKiA9XhpfFMa.jpg",
-   "url": "https://www.themoviedb.org/movie/1281331",
-   "meta": "2026 · 6.9 / 10",
-   "note": "Facebook'ta çalışan genç bir mühendis olan Frances Haugen, Wall Street Journal muhabiri Jeff Horwitz'in yardımını alarak sosyal ağın en iyi korunan sırlarını…",
-   "about": "Facebook'ta çalışan genç bir mühendis olan Frances Haugen, Wall Street Journal muhabiri Jeff Horwitz'in yardımını alarak sosyal ağın en iyi korunan sırlarını ifşa edecek tehlikeli bir yolculuğa çıkar. (Türkiye gösterimi 9 Ekim 2026 olarak planlanan filmin gösteriminin 10 Eylül 2026 tarihinde iptal edildiği duyurulmuştur.)"
+   "title": "Savaş Kupası",
+   "image": "https://image.tmdb.org/t/p/w500/wf5oOf7Em9bBoXniXiXvnGtZ6qs.jpg",
+   "url": "https://www.themoviedb.org/movie/1458300",
+   "meta": "2026 · 7.5 / 10",
+   "note": "Pearl Harbor'ın ardından ABD Deniz Piyadelerine katılan dört üniversite futbol yıldızı, kardeşliğin gücünü ve savaşın bedelini keşfeder."
+  },
+  {
+   "id": "movie:tmdb-1765072",
+   "kind": "movie",
+   "title": "Her Şey Ortada",
+   "image": "https://image.tmdb.org/t/p/w500/lsgXMiAd3r5rtCjzS09Aao8jXNJ.jpg",
+   "url": "https://www.themoviedb.org/movie/1765072",
+   "meta": "2026 · 8.4 / 10",
+   "note": "Hapishaneye gönderilmesine otuz dört gün kala, kötü şöhretli Theranos'un kurucusu Elizabeth Holmes, şüpheci bir film ekibini her hareketini belgelemeye davet…",
+   "about": "Hapishaneye gönderilmesine otuz dört gün kala, kötü şöhretli Theranos'un kurucusu Elizabeth Holmes, şüpheci bir film ekibini her hareketini belgelemeye davet eder. Samimi bir portre olarak başlayan bu süreç, akıl almaz üç yıllık bir yolculuğa dönüşür."
+  },
+  {
+   "id": "movie:tmdb-1480665",
+   "kind": "movie",
+   "title": "Notre Dame'ın Kamburu, Paris'in Ruhu",
+   "image": "https://image.tmdb.org/t/p/w500/1ehMW3tG11vfyfjMmYR580Jd6fg.jpg",
+   "url": "https://www.themoviedb.org/movie/1480665",
+   "meta": "2026 · 6.6 / 10",
+   "note": "1830'da Paris kolera salgını tehdidi altındayken üzerinde tıbbi deneyler yapılması için peşine düşülen kambur bir adam, kendini siyasi kargaşa ve imkânsız bir…",
+   "about": "1830'da Paris kolera salgını tehdidi altındayken üzerinde tıbbi deneyler yapılması için peşine düşülen kambur bir adam, kendini siyasi kargaşa ve imkânsız bir aşk arasında bulur."
   }
  ],
  "series": [
@@ -910,7 +914,7 @@
    "title": "Blade Runner 2099: Bıçak Sırtı",
    "image": "https://image.tmdb.org/t/p/w500/lfzZFq5TL9A78eqETEd03E7AvUO.jpg",
    "url": "https://www.themoviedb.org/tv/171802",
-   "meta": "2026 · 5.8 / 10",
+   "meta": "2026 · 6.1 / 10",
    "note": "Kaçak durumdayken Blade Runner'a dönüşen Cora, ölmekte olan Replicant Olwen ile iş birliği yaparak, yeniden doğmuş Los Angeles'ta firari birini avlamaya…",
    "about": "Kaçak durumdayken Blade Runner'a dönüşen Cora, ölmekte olan Replicant Olwen ile iş birliği yaparak, yeniden doğmuş Los Angeles'ta firari birini avlamaya girişir. İkili, kırılgan şehirlerini yok etmekle tehdit eden bir gerçeği gün yüzüne çıkarır."
   },
@@ -923,6 +927,26 @@
    "meta": "2022 · 7.2 / 10",
    "note": "Göreceli bir barış döneminden başlayarak, Orta Dünya'ya geri dönen kötülükle yüzleşen bir dizi karakteri izleyeceğiz.",
    "about": "Göreceli bir barış döneminden başlayarak, Orta Dünya'ya geri dönen kötülükle yüzleşen bir dizi karakteri izleyeceğiz. Dumanlı Dağlar'ın en karanlık derinliklerinden Lindon'un görkemli ormanlarına, nefes kesen ada krallığı Númenor'a, haritanın en uzak noktalarına kadar tüm bu karakterlerin ve krallıkların kendileri yok olduktan çağlar sonra bile hatırlanacak destanlar yaratmasına tanık olacağız."
+  },
+  {
+   "id": "series:tmdb-326247",
+   "kind": "series",
+   "title": "Fool Night",
+   "image": "https://image.tmdb.org/t/p/w500/vTTr4YG3qIUq6E5uahU0fWSWch7.jpg",
+   "url": "https://www.themoviedb.org/tv/326247",
+   "meta": "2026 · 8.7 / 10",
+   "note": "İnsanların oksijen üretmek için bitkiye dönüştüğü güneşsiz bir gelecekte çaresiz bir genç adam, bu dönüşüme başlarken kökleri çok derinlere dayanan bir…",
+   "about": "İnsanların oksijen üretmek için bitkiye dönüştüğü güneşsiz bir gelecekte çaresiz bir genç adam, bu dönüşüme başlarken kökleri çok derinlere dayanan bir komployu açığa çıkarır."
+  },
+  {
+   "id": "series:tmdb-291507",
+   "kind": "series",
+   "title": "The Body",
+   "image": "https://image.tmdb.org/t/p/w500/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg",
+   "url": "https://www.themoviedb.org/tv/291507",
+   "meta": "2026 · 8.0 / 10",
+   "note": "Cadılar Bayramı gecesinde bir kabul töreni kâbusa dönünce, kızlardan oluşan bir dans grubu manevi suçluluk duygusunun, şeytani arzuların ve tekinsiz hayallerin…",
+   "about": "Cadılar Bayramı gecesinde bir kabul töreni kâbusa dönünce, kızlardan oluşan bir dans grubu manevi suçluluk duygusunun, şeytani arzuların ve tekinsiz hayallerin içine sürüklenir."
   },
   {
    "id": "series:tmdb-259909",
@@ -940,38 +964,26 @@
    "title": "The Hunting Wives",
    "image": "https://image.tmdb.org/t/p/w500/iKL02GmejLCGBJr7XHU82vvqA1C.jpg",
    "url": "https://www.themoviedb.org/tv/244447",
-   "meta": "2025 · 6.9 / 10",
+   "meta": "2025 · 7.0 / 10",
    "note": "Sophie, New England'ı bırakıp Doğu Teksas'a taşınır ve zengin bir sosyetik kadının çekim alanına girer; burada bir grup ev hanımı ölümcül sırlar saklamaktadır."
   },
   {
-   "id": "series:tmdb-326247",
+   "id": "series:tmdb-293607",
    "kind": "series",
-   "title": "Fool Night",
-   "image": "https://image.tmdb.org/t/p/w500/vTTr4YG3qIUq6E5uahU0fWSWch7.jpg",
-   "url": "https://www.themoviedb.org/tv/326247",
+   "title": "100일의 거짓말",
+   "image": "https://image.tmdb.org/t/p/w500/wf7l8ZfGGkOKcQGF3Htt5DDhBxD.jpg",
+   "url": "https://www.themoviedb.org/tv/293607",
    "meta": "2026 · 9.0 / 10",
-   "note": "İnsanların oksijen üretmek için bitkiye dönüştüğü güneşsiz bir gelecekte çaresiz bir genç adam, bu dönüşüme başlarken kökleri çok derinlere dayanan bir…",
-   "about": "İnsanların oksijen üretmek için bitkiye dönüştüğü güneşsiz bir gelecekte çaresiz bir genç adam, bu dönüşüme başlarken kökleri çok derinlere dayanan bir komployu açığa çıkarır."
+   "note": "Hoping for freedom, Gyeongseong's top pickpocket infiltrates the Japanese colonial government to steal secrets — only to fall for her target's son."
   },
   {
-   "id": "series:tmdb-254630",
+   "id": "series:tmdb-213375",
    "kind": "series",
-   "title": "12 12 12",
-   "image": "https://image.tmdb.org/t/p/w500/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
-   "url": "https://www.themoviedb.org/tv/254630",
-   "meta": "2026 · 6.3 / 10",
-   "note": "Bir soygunun planlanması 12 ay, uygulanması 12 saat sürer ve bir hırsız 12 gün içinde yakalanmazsa asla yakalanmaz.",
-   "about": "Bir soygunun planlanması 12 ay, uygulanması 12 saat sürer ve bir hırsız 12 gün içinde yakalanmazsa asla yakalanmaz. Bir FBI ajanıyla kariyer suçlusu üç heyecan dolu zaman çizgisi boyunca Avrupa'da ölümcül bir kedi fare oyunu için karşı karşıya geliyor."
-  },
-  {
-   "id": "series:tmdb-291507",
-   "kind": "series",
-   "title": "The Body",
-   "image": "https://image.tmdb.org/t/p/w500/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg",
-   "url": "https://www.themoviedb.org/tv/291507",
-   "meta": "2026 · 8.0 / 10",
-   "note": "Cadılar Bayramı gecesinde bir kabul töreni kâbusa dönünce, kızlardan oluşan bir dans grubu manevi suçluluk duygusunun, şeytani arzuların ve tekinsiz hayallerin…",
-   "about": "Cadılar Bayramı gecesinde bir kabul töreni kâbusa dönünce, kızlardan oluşan bir dans grubu manevi suçluluk duygusunun, şeytani arzuların ve tekinsiz hayallerin içine sürüklenir."
+   "title": "VisionQuest",
+   "image": "https://image.tmdb.org/t/p/w500/vNAE76jPwWeIOl9UrbtuL3SssaW.jpg",
+   "url": "https://www.themoviedb.org/tv/213375",
+   "meta": "2026 · 8.2 / 10",
+   "note": "Başına konulan ödül yüzünden Vision, hayatta kalabilmek için kendi doğasıyla yüzleşmeli ve Ultron’un etkisine direnmelidir."
   },
   {
    "id": "series:tmdb-247718",
@@ -984,6 +996,26 @@
    "about": "İki düşman Londra suç ailesi olan Harrigan’lar ve Stevenson’lar arasında, imparatorlukları yıkma ve hayatları mahvetme tehdidi oluşturan öl ya da öldür savaşında güç ele geçirilmeyi bekliyor. Çatışmanın ortasında kalan ve tehlikeli olduğu kadar yakışıklı da olan ’çözümleyici’ Harry Da Souza, karşıt güçler çarpıştığında sadakatin nerede yattığını çok iyi biliyor. Krallıklar karşı karşıya gelirken, sınırlar aşılacak ve tek kurtuluş garantisi var: Her şeyin üstünde aile."
   },
   {
+   "id": "series:tmdb-279246",
+   "kind": "series",
+   "title": "The Remarried Empress",
+   "image": "https://image.tmdb.org/t/p/w500/9mVhSAIZERTDw7dWbbGuJegCDjl.jpg",
+   "url": "https://www.themoviedb.org/tv/279246",
+   "meta": "2026 · 8.8 / 10",
+   "note": "Bir fantastik aşk romanından uyarlanan \"The Remarried Empress\", Doğu İmparatorluğu'nun mükemmel imparatoriçesi olan ve kocasının metresini imparatoriçe yapma…",
+   "about": "Bir fantastik aşk romanından uyarlanan \"The Remarried Empress\", Doğu İmparatorluğu'nun mükemmel imparatoriçesi olan ve kocasının metresini imparatoriçe yapma niyetini keşfettikten sonra imparatordan boşanan Navier adlı bir kadının hikayesini anlatıyor. Böylelikle Navier, bulunduğu yerde imparatoriçe olamıyorsa başka bir yerde imparatoriçe olmak için fırsat arar."
+  },
+  {
+   "id": "series:tmdb-37854",
+   "kind": "series",
+   "title": "One Piece",
+   "image": "https://image.tmdb.org/t/p/w500/8f33Q5AuM2G5ZqFeusbIqDjr3cI.jpg",
+   "url": "https://www.themoviedb.org/tv/37854",
+   "meta": "1999 · 8.8 / 10",
+   "note": "Korsanlar Kralı Gold Roger, bu dünyadaki herşeyi elde eder ve idam edilirken, tüm servetinin Grand Line'da olduğunu, onu arayıp bulmaları gerektiğini söyler.",
+   "about": "Korsanlar Kralı Gold Roger, bu dünyadaki herşeyi elde eder ve idam edilirken, tüm servetinin Grand Line'da olduğunu, onu arayıp bulmaları gerektiğini söyler. Bu olaydan sonra herkes Grand Line'a gider. Ancak Grand Line'a girmek çok zor, Grand Line'da canlı kalabilmek imkansızdır. Kahramanımız Monkey D. Luffy'nin hayali, Korsanlar kralı olmak ve One Piece denen kimsenin bilmediği, görmediği hazineyi ele geçirmektir. Küçük yaşlardan beri hep korsan olmak isteyen Luffy, kazara bir şeytan meyvesi (Akuma No Mi) yemiştir. 3 farklı şeytan meyvesi vardır ve bu meyvalar yiyenlere çok üstün güçler sağlamaktadır ancak bu güçlerin bedeli asla yüzememektir."
+  },
+  {
    "id": "series:tmdb-103540",
    "kind": "series",
    "title": "Percy Jackson and the Olympians",
@@ -992,35 +1024,6 @@
    "meta": "2023 · 7.3 / 10",
    "note": "Percy Jackson tehlikeli bir maceraya atılır. Zeus'un İlk Şimşeğini geri getirmek ve topyekûn bir savaşı engellemek için Amerika'yı boydan boya kat etmesi, bu…",
    "about": "Percy Jackson tehlikeli bir maceraya atılır. Zeus'un İlk Şimşeğini geri getirmek ve topyekûn bir savaşı engellemek için Amerika'yı boydan boya kat etmesi, bu esnada da peşindeki canavarlardan kurtulması ve kurnazlığıyla tanrıları alt etmesi gerekmektedir. Görev arkadaşları Annabeth ve Kıvırcık'ın da yardımıyla Percy'nin yolculuğu onu, aradığı cevaplara yaklaştıracaktır: Kendini yabancı hissettiği bir dünyaya nasıl uyum sağlayacağına ve aslen kim olduğunun cevabını bulmaya."
-  },
-  {
-   "id": "series:tmdb-290826",
-   "kind": "series",
-   "title": "DIG",
-   "image": "https://image.tmdb.org/t/p/w500/eyW6V0R0SzG3BqtYKhlZKGBaUCn.jpg",
-   "url": "https://www.themoviedb.org/tv/290826",
-   "meta": "2026 · 5.9 / 10",
-   "note": "Follow four women who work at an archeological dig in Greece. When the team uncovers a long-buried secret with the potential to rewrite history, they find…",
-   "about": "Follow four women who work at an archeological dig in Greece. When the team uncovers a long-buried secret with the potential to rewrite history, they find themselves at the center of a high-stakes international conspiracy."
-  },
-  {
-   "id": "series:tmdb-213375",
-   "kind": "series",
-   "title": "VisionQuest",
-   "image": "https://image.tmdb.org/t/p/w500/vNAE76jPwWeIOl9UrbtuL3SssaW.jpg",
-   "url": "https://www.themoviedb.org/tv/213375",
-   "meta": "2026 · 8.2 / 10",
-   "note": "Başına konulan ödül yüzünden Vision, hayatta kalabilmek için kendi doğasıyla yüzleşmeli ve Ultron’un etkisine direnmelidir."
-  },
-  {
-   "id": "series:tmdb-279246",
-   "kind": "series",
-   "title": "The Remarried Empress",
-   "image": "https://image.tmdb.org/t/p/w500/9mVhSAIZERTDw7dWbbGuJegCDjl.jpg",
-   "url": "https://www.themoviedb.org/tv/279246",
-   "meta": "2026 · 8.7 / 10",
-   "note": "Bir fantastik aşk romanından uyarlanan \"The Remarried Empress\", Doğu İmparatorluğu'nun mükemmel imparatoriçesi olan ve kocasının metresini imparatoriçe yapma…",
-   "about": "Bir fantastik aşk romanından uyarlanan \"The Remarried Empress\", Doğu İmparatorluğu'nun mükemmel imparatoriçesi olan ve kocasının metresini imparatoriçe yapma niyetini keşfettikten sonra imparatordan boşanan Navier adlı bir kadının hikayesini anlatıyor. Böylelikle Navier, bulunduğu yerde imparatoriçe olamıyorsa başka bir yerde imparatoriçe olmak için fırsat arar."
   }
  ]
 }
