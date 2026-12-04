@@ -3,6 +3,8 @@ import type { RealtimeChannel } from '@supabase/supabase-js'
 import { setActiveList, setAuthor } from './store'
 import { supabase } from './supabase'
 import type { Tastes } from './taste'
+import { applyTheme, getTheme, sameTheme, type Theme } from './theme'
+import { MediaError, newId, shrinkImage } from './media'
 
 export interface Person {
   id: string
@@ -11,6 +13,10 @@ export interface Person {
   code: string
   /** Taste-test answers; null until the test is taken. */
   tastes?: Tastes | null
+  /** Profile photo, a path in the private "avatars" bucket. */
+  avatar?: string | null
+  /** YYYY-MM-DD */
+  birthday?: string | null
 }
 
 export interface Invite {
@@ -23,7 +29,16 @@ export interface Invite {
 export interface Me extends Person {
   /** The list this account reads and writes: the couple's once paired, otherwise its own. */
   listId: string
-  couple: { id: string; since: string; partner: Person } | null
+  couple: {
+    id: string
+    since: string
+    /** What they call themselves; empty means "A & B". */
+    name?: string | null
+    /** The couple's photo, a path in the "memories" bucket. */
+    photo?: string | null
+    partner: Person
+  } | null
+  theme?: Theme | null
   incoming: Invite[]
   outgoing: Invite[]
 }
@@ -142,7 +157,9 @@ export function refreshMe(): Promise<void> {
     set({ ...current, me, error: undefined })
     setAuthor(me.name.trim() || undefined)
     setActiveList(me.listId)
-    watch(me.id, me.couple?.partner.id ?? null)
+    // The account's look wins over this browser's; an account without one keeps what is here.
+    if (me.theme && !sameTheme(me.theme, getTheme())) applyTheme(me.theme)
+    watch(me.id, me.couple?.partner.id ?? null, me.couple?.id ?? null)
   })().finally(() => {
     refreshing = null
   })
@@ -153,8 +170,8 @@ export function refreshMe(): Promise<void> {
 let channel: RealtimeChannel | null = null
 let channelFor: string | null = null
 
-function watch(userId: string, partnerId: string | null) {
-  const key = `${userId}/${partnerId ?? ''}`
+function watch(userId: string, partnerId: string | null, coupleId: string | null) {
+  const key = `${userId}/${partnerId ?? ''}/${coupleId ?? ''}`
   if (!supabase || channelFor === key) return
   unwatch()
   channelFor = key
@@ -166,6 +183,8 @@ function watch(userId: string, partnerId: string | null) {
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${userId}` }, again)
   // The partner retaking the taste test changes what the couple is offered.
   if (partnerId) ch = ch.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${partnerId}` }, again)
+  // The partner renaming the couple or changing its photo.
+  if (coupleId) ch = ch.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'couples', filter: `id=eq.${coupleId}` }, again)
   channel = ch.subscribe()
 }
 
@@ -230,6 +249,99 @@ export async function saveTastes(tastes: Tastes) {
   const { error } = await need().from('profiles').update({ tastes }).eq('id', me.id)
   if (error) throw new Error(explain(error))
   if (account.status === 'signedIn' && account.me) set({ ...account, me: { ...account.me, tastes } })
+}
+
+function patchMe(patch: Partial<Me>) {
+  if (account.status === 'signedIn' && account.me) set({ ...account, me: { ...account.me, ...patch } })
+}
+
+export async function setBirthday(date: string | null) {
+  const me = currentMe()
+  if (!me) return
+  const value = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null
+  if (value && (value < '1900-01-01' || value > new Date().toISOString().slice(0, 10))) throw new Error('Geçerli bir doğum tarihi seçin.')
+  const { error } = await need().from('profiles').update({ birthday: value }).eq('id', me.id)
+  if (error) throw new Error(explain(error))
+  patchMe({ birthday: value })
+}
+
+let themeTimer = 0
+
+/** Applies at once; the account is written a moment later, so dragging a colour picker is one save. */
+export function saveTheme(theme: Theme): Promise<void> {
+  applyTheme(theme)
+  const me = currentMe()
+  if (!me) return Promise.resolve()
+  window.clearTimeout(themeTimer)
+  return new Promise((resolve, reject) => {
+    themeTimer = window.setTimeout(async () => {
+      const saved = getTheme()
+      const { error } = await need().from('profiles').update({ theme: saved }).eq('id', me.id)
+      if (error) return reject(new Error(explain(error)))
+      patchMe({ theme: saved })
+      resolve()
+    }, 600)
+  })
+}
+
+/** Uploads a photo and swaps it in; the previous file is removed once the new one is saved. */
+async function replacePhoto(
+  bucket: string,
+  folder: string,
+  file: File | null,
+  edge: number,
+  old: string | null | undefined,
+  save: (path: string | null) => PromiseLike<{ error: unknown }>,
+) {
+  const sb = need()
+  let path: string | null = null
+  if (file) {
+    let img
+    try {
+      img = await shrinkImage(file, edge)
+    } catch (err) {
+      throw new Error(err instanceof MediaError ? err.message : 'Fotoğraf okunamadı.')
+    }
+    path = `${folder}/${newId()}.${img.ext}`
+    const up = await sb.storage.from(bucket).upload(path, img.blob, { contentType: img.type, upsert: false })
+    if (up.error) throw new Error(/size|large/i.test(up.error.message) ? 'Fotoğraf çok büyük.' : explain(up.error))
+  }
+  const { error } = await save(path)
+  if (error) {
+    if (path) await sb.storage.from(bucket).remove([path])
+    throw new Error(explain(error))
+  }
+  if (old) await sb.storage.from(bucket).remove([old])
+  await refreshMe()
+}
+
+export async function setAvatar(file: File | null) {
+  const me = currentMe()
+  if (!me) return
+  await replacePhoto('avatars', me.id, file, 640, me.avatar, (path) => need().from('profiles').update({ avatar_path: path }).eq('id', me.id))
+}
+
+export async function setCouplePhoto(file: File | null) {
+  const couple = currentMe()?.couple
+  if (!couple) return
+  await replacePhoto('memories', `${couple.id}/cover`, file, 1600, couple.photo, (path) =>
+    need().from('couples').update({ photo_path: path }).eq('id', couple.id),
+  )
+}
+
+export async function renameCouple(name: string) {
+  const me = currentMe()
+  if (!me?.couple) return
+  const clean = name.trim().slice(0, 40) || null
+  const { error } = await need().from('couples').update({ name: clean }).eq('id', me.couple.id)
+  if (error) throw new Error(explain(error))
+  patchMe({ couple: { ...me.couple, name: clean } })
+}
+
+/** "Efe & Ayşe", or the name they gave themselves. */
+export function coupleTitle(me: Me | null): string {
+  if (!me?.couple) return ''
+  return me.couple.name?.trim() || [me.name, me.couple.partner.name].filter(Boolean).join(' & ')
 }
 
 /** Invites by code and asks the server to e-mail them; the invitation stands even if the e-mail does not go. */

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { colors, useTheme } from '../lib/theme'
 
 // One character per dot. Each icon is drawn on the same dot grid that fills the screen.
 const ICONS: string[][] = [
@@ -175,8 +176,6 @@ const CROSSING = 11000
 /** The next icon sets off when the one before it has come this far, i.e. is on its way out. */
 const STAGGER = 0.68
 
-const DIM = '#242424'
-const LIT = '226,226,226'
 
 /**
  * A field of dots over the whole screen with pixel icons drifting across it without a
@@ -185,6 +184,9 @@ const LIT = '226,226,226'
  */
 export function PixelField({ active }: { active: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const theme = useTheme()
+  const { dot: DIM, icon } = colors(theme)
+  const LIT = [1, 3, 5].map((i) => parseInt(icon.slice(i, i + 2), 16)).join(',')
 
   useEffect(() => {
     const canvas = ref.current
@@ -322,7 +324,7 @@ export function PixelField({ active }: { active: boolean }) {
       window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', start)
     }
-  }, [active])
+  }, [active, DIM, LIT])
 
   return <canvas ref={ref} className={`pixels${active ? ' pixels--on' : ''}`} aria-hidden />
 }

@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 
@@ -71,22 +71,38 @@ export function useMedia(coupleId: string | null): State {
 const urls = new Map<string, { url: string; until: number }>()
 
 /** Short-lived links to private files, fetched in one request and reused until near expiry. */
-export async function signedUrls(paths: string[]): Promise<Record<string, string>> {
+export async function signedUrls(paths: string[], bucket = BUCKET): Promise<Record<string, string>> {
   const now = Date.now()
+  const key = (p: string) => `${bucket}/${p}`
   const missing = paths.filter((p) => {
-    const hit = urls.get(p)
+    const hit = urls.get(key(p))
     return !hit || hit.until < now + 60_000
   })
   if (missing.length && supabase) {
-    const { data } = await supabase.storage.from(BUCKET).createSignedUrls(missing, 3600)
-    for (const row of data ?? []) if (row.path && row.signedUrl) urls.set(row.path, { url: row.signedUrl, until: now + 3600_000 })
+    const { data } = await supabase.storage.from(bucket).createSignedUrls(missing, 3600)
+    for (const row of data ?? []) if (row.path && row.signedUrl) urls.set(key(row.path), { url: row.signedUrl, until: now + 3600_000 })
   }
   const out: Record<string, string> = {}
   for (const p of paths) {
-    const hit = urls.get(p)
+    const hit = urls.get(key(p))
     if (hit) out[p] = hit.url
   }
   return out
+}
+
+/** One private file's link, for an <img>; null while it loads or when there is none. */
+export function useSignedUrl(path: string | null | undefined, bucket = BUCKET): string | null {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    let alive = true
+    setUrl(null)
+    if (!path) return
+    signedUrls([path], bucket).then((m) => alive && setUrl(m[path] ?? null), () => undefined)
+    return () => {
+      alive = false
+    }
+  }, [path, bucket])
+  return url
 }
 
 // Upload ------------------------------------------------------------------------------------
@@ -167,6 +183,24 @@ function extension(file: File, fallback: string): string {
 }
 
 const uid = () => crypto.randomUUID()
+
+/** A photo for a profile or the couple: shrunk, upright, JPEG. Undecodable formats go up as they are. */
+export async function shrinkImage(file: File, edge: number): Promise<{ blob: Blob; type: string; ext: string }> {
+  if (!file.type.startsWith('image/') && !/\.(heic|heif)$/i.test(file.name)) throw new MediaError('Yalnızca fotoğraf seçilebilir.')
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
+    const canvas = draw(bitmap, bitmap.width, bitmap.height, edge)
+    bitmap.close()
+    const blob = await canvasBlob(canvas, 0.85)
+    if (blob) return { blob, type: 'image/jpeg', ext: 'jpg' }
+  } catch {
+    /* fall through */
+  }
+  const ext = extension(file, 'jpg')
+  return { blob: file, type: file.type || `image/${ext}`, ext }
+}
+
+export const newId = uid
 
 export class MediaError extends Error {}
 

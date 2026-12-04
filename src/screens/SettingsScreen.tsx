@@ -1,18 +1,27 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useSyncStatus, type TrendingState } from '../App'
 import {
   cancelInvite,
+  coupleTitle,
   invite,
   leaveCouple,
   rename,
+  renameCouple,
   respond,
+  saveTheme,
+  setAvatar,
+  setBirthday,
+  setCouplePhoto,
   signOut,
   useAccount,
   type Invite,
   type Me,
 } from '../lib/account'
+import { Avatar } from '../components/Avatar'
 import { TasteQuiz } from '../components/TasteQuiz'
-import { stamp } from '../lib/format'
+import { birthdayLine, stamp } from '../lib/format'
+import { useSignedUrl } from '../lib/media'
+import { DEFAULT_GROUND, DEFAULT_ICON, GROUNDS, ICON_COLORS, colors, darkEnough, useTheme } from '../lib/theme'
 import { answered, QUESTIONS } from '../lib/taste'
 import { updateSettings, useStore } from '../lib/store'
 import { syncNow } from '../lib/sync'
@@ -38,6 +47,7 @@ export function SettingsScreen({ trending }: { trending: TrendingState }) {
       {me && <CoupleSection me={me} />}
       {me && account.status === 'signedIn' && <AccountSection me={me} email={account.email} />}
       {me && <TasteSection me={me} />}
+      <AppearanceSection />
 
       <section className="panel form">
         <h2>Etkinlik şehri</h2>
@@ -111,10 +121,25 @@ function CoupleSection({ me }: { me: Me }) {
     return (
       <section className="panel form">
         <h2>Eşleşme</h2>
-        <div className="couple">
-          <span className="couple__names">{me.name || 'Sen'} <span aria-hidden>&</span><span className="sr-only">ve</span> {partner.name || 'eşin'}</span>
-          <span className="couple__since">Eşleştiniz: {stamp(me.couple.since)} · eşinin kodu <span className="code">{partner.code}</span></span>
-        </div>
+        <CouplePhoto me={me} />
+        <CoupleName me={me} />
+        <ul className="people">
+          <li className="people__row">
+            <Avatar path={me.avatar} name={me.name} size={40} />
+            <span className="people__text">
+              <b>{me.name || 'Sen'}</b>
+              <span>{birthdayLine(me.birthday) || 'Doğum günü girilmedi'}</span>
+            </span>
+          </li>
+          <li className="people__row">
+            <Avatar path={partner.avatar} name={partner.name} size={40} />
+            <span className="people__text">
+              <b>{partner.name || 'Eşin'}</b>
+              <span>{birthdayLine(partner.birthday) || 'Doğum günü girilmedi'}</span>
+            </span>
+          </li>
+        </ul>
+        <span className="couple__since">Eşleştiniz: {stamp(me.couple.since)} · eşinin kodu <span className="code">{partner.code}</span></span>
         {confirming ? (
           <div className="form__row">
             <p className="field__help">Eşleşme biter; ortak listenin bir kopyası ikinizde de kalır, Yapılanlar'a eklenen fotoğraf ve videolar silinir.</p>
@@ -220,6 +245,7 @@ function AccountSection({ me, email }: { me: Me; email: string }) {
   return (
     <section className="panel form">
       <h2>Hesabın</h2>
+      <ProfilePhoto me={me} />
       <div className="field">
         <span className="field__label">Senin kodun</span>
         <div className="form__row">
@@ -241,6 +267,7 @@ function AccountSection({ me, email }: { me: Me; email: string }) {
         />
         <span className="field__help">Eklediğin fikirlerin yanında ve eşinin ekranında bu ad görünür.</span>
       </label>
+      <BirthdayField me={me} />
       {error && <p className="form__status form__status--bad">{error}</p>}
       <div className="form__row">
         <span className="form__status">{email}</span>
@@ -265,6 +292,177 @@ function TasteSection({ me }: { me: Me }) {
         <button className="btn btn--ghost" onClick={() => setOpen(true)}>{mine === 0 ? 'Teste başla' : 'Cevaplarımı değiştir'}</button>
       </div>
       {open && <TasteQuiz initial={me.tastes} partnerName={me.couple?.partner.name} onClose={() => setOpen(false)} />}
+    </section>
+  )
+}
+
+/** A button that opens the photo picker; the input itself stays hidden. */
+function PickPhoto({ label, disabled, onPick }: { label: string; disabled?: boolean; onPick: (file: File) => void }) {
+  const input = useRef<HTMLInputElement>(null)
+  return (
+    <>
+      <button type="button" className="btn btn--ghost btn--small" disabled={disabled} onClick={() => input.current?.click()}>{label}</button>
+      <input
+        ref={input}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ''
+          if (file) onPick(file)
+        }}
+      />
+    </>
+  )
+}
+
+function usePhotoAction() {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const run = (work: () => Promise<void>) => {
+    setBusy(true)
+    setError('')
+    work()
+      .catch((err) => setError((err as Error).message))
+      .finally(() => setBusy(false))
+  }
+  return { busy, error, run }
+}
+
+function ProfilePhoto({ me }: { me: Me }) {
+  const { busy, error, run } = usePhotoAction()
+  return (
+    <div className="field">
+      <span className="field__label">Profil fotoğrafın</span>
+      <div className="form__row photo-row">
+        <Avatar path={me.avatar} name={me.name} size={64} />
+        <PickPhoto label={busy ? 'Yükleniyor…' : me.avatar ? 'Değiştir' : 'Fotoğraf seç'} disabled={busy} onPick={(f) => run(() => setAvatar(f))} />
+        {me.avatar && <button className="btn btn--text btn--small" disabled={busy} onClick={() => run(() => setAvatar(null))}>Kaldır</button>}
+      </div>
+      <span className="field__help">Yalnızca sen ve eşin görürsünüz.</span>
+      {error && <p className="form__status form__status--bad">{error}</p>}
+    </div>
+  )
+}
+
+function BirthdayField({ me }: { me: Me }) {
+  const [value, setValue] = useState(me.birthday ?? '')
+  const [error, setError] = useState('')
+  useEffect(() => setValue(me.birthday ?? ''), [me.birthday])
+  const save = () => {
+    if ((value || null) === (me.birthday ?? null)) return
+    setError('')
+    setBirthday(value || null).catch((err) => setError((err as Error).message))
+  }
+  return (
+    <label className="field">
+      <span className="field__label">Doğum günün</span>
+      <input
+        className="input input--date"
+        type="date"
+        value={value}
+        min="1900-01-01"
+        max={new Date().toISOString().slice(0, 10)}
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={save}
+      />
+      <span className="field__help">{birthdayLine(me.birthday) || 'Eşin doğum gününü Ayarlar\'da görür.'}</span>
+      {error && <span className="form__status form__status--bad">{error}</span>}
+    </label>
+  )
+}
+
+function CouplePhoto({ me }: { me: Me }) {
+  const { busy, error, run } = usePhotoAction()
+  const url = useSignedUrl(me.couple?.photo)
+  return (
+    <div className="field">
+      <div className={`couple-photo${url ? '' : ' couple-photo--empty'}`}>
+        {url ? <img src={url} alt="İkinizin fotoğrafı" /> : <span>İkinize özel bir fotoğraf koyun</span>}
+      </div>
+      <div className="form__row">
+        <PickPhoto label={busy ? 'Yükleniyor…' : me.couple?.photo ? 'Fotoğrafı değiştir' : 'Fotoğraf koy'} disabled={busy} onPick={(f) => run(() => setCouplePhoto(f))} />
+        {me.couple?.photo && <button className="btn btn--text btn--small" disabled={busy} onClick={() => run(() => setCouplePhoto(null))}>Kaldır</button>}
+      </div>
+      {error && <p className="form__status form__status--bad">{error}</p>}
+    </div>
+  )
+}
+
+function CoupleName({ me }: { me: Me }) {
+  const current = me.couple?.name ?? ''
+  const [value, setValue] = useState(current)
+  const [error, setError] = useState('')
+  useEffect(() => setValue(current), [current])
+  const save = () => {
+    if (value.trim() === current) return
+    setError('')
+    renameCouple(value).catch((err) => setError((err as Error).message))
+  }
+  return (
+    <label className="field">
+      <span className="field__label">İlişkinizin adı</span>
+      <input
+        className="input"
+        value={value}
+        maxLength={40}
+        placeholder={[me.name, me.couple?.partner.name].filter(Boolean).join(' & ')}
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={save}
+        onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+      />
+      <span className="field__help">Ana ekranda "{coupleTitle(me)}" yazar. İkiniz de değiştirebilirsiniz.</span>
+      {error && <span className="form__status form__status--bad">{error}</span>}
+    </label>
+  )
+}
+
+function AppearanceSection() {
+  const theme = useTheme()
+  const { ground, icon } = colors(theme)
+  const [error, setError] = useState('')
+  const save = (patch: { ground?: string; icon?: string }) => {
+    setError('')
+    saveTheme({ ...theme, ...patch }).catch((err) => setError((err as Error).message))
+  }
+  const customGround = !GROUNDS.some((g) => g.color === ground)
+  const customIcon = !ICON_COLORS.some((c) => c.color === icon)
+  return (
+    <section className="panel form">
+      <h2>Görünüm</h2>
+      <div className="field">
+        <span className="field__label" id="ground-label">Arka plan</span>
+        <div className="swatches" role="radiogroup" aria-labelledby="ground-label">
+          {GROUNDS.map((g) => (
+            <button key={g.color} role="radio" aria-checked={g.color === ground} aria-label={g.label} title={g.label} className="swatch" style={{ background: g.color }} onClick={() => save({ ground: g.color })} />
+          ))}
+          <label className={`swatch swatch--custom${customGround ? ' swatch--on' : ''}`} title="Başka bir renk" style={customGround ? { background: ground } : undefined}>
+            <span className="sr">Başka bir arka plan rengi</span>
+            <input type="color" value={ground} onChange={(e) => save({ ground: darkEnough(e.target.value) })} />
+          </label>
+        </div>
+        <span className="field__help">Yazılar okunaklı kalsın diye açık renkler koyu tonuna çekilir.</span>
+      </div>
+      <div className="field">
+        <span className="field__label" id="icon-label">Piksel ikonların rengi</span>
+        <div className="swatches" role="radiogroup" aria-labelledby="icon-label">
+          {ICON_COLORS.map((c) => (
+            <button key={c.color} role="radio" aria-checked={c.color === icon} aria-label={c.label} title={c.label} className="swatch" style={{ background: c.color }} onClick={() => save({ icon: c.color })} />
+          ))}
+          <label className={`swatch swatch--custom${customIcon ? ' swatch--on' : ''}`} title="Başka bir renk" style={customIcon ? { background: icon } : undefined}>
+            <span className="sr">Başka bir ikon rengi</span>
+            <input type="color" value={icon} onChange={(e) => save({ icon: e.target.value })} />
+          </label>
+        </div>
+        <span className="field__help">Giriş ekranında ve ana ekranda kayan ikonlar bu renkte olur.</span>
+      </div>
+      {(ground !== DEFAULT_GROUND || icon !== DEFAULT_ICON) && (
+        <div>
+          <button className="btn btn--text btn--small" onClick={() => save({ ground: DEFAULT_GROUND, icon: DEFAULT_ICON })}>Varsayılana dön</button>
+        </div>
+      )}
+      {error && <p className="form__status form__status--bad">{error}</p>}
     </section>
   )
 }

@@ -6,6 +6,7 @@
   --surface: #111111;
   --raised: #2a2a2a;
   --rule: #1a1a1a;
+  --hover: #181818;
   --control: #444444;
   --text: #ffffff;
   --muted: #b4b4b4;
@@ -1227,7 +1228,7 @@ button {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: #000000;
+  background: var(--ground);
   font-size: 16px;
   font-weight: 600;
   pointer-events: none;
@@ -1278,7 +1279,7 @@ button {
 }
 
 .card--choice:hover {
-  background: #181818;
+  background: var(--hover);
 }
 
 .card--won {
@@ -1302,7 +1303,7 @@ button {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: #000000;
+  background: var(--ground);
   color: var(--muted);
   font-size: var(--fs-small);
   pointer-events: none;
@@ -1368,7 +1369,7 @@ button {
 }
 
 .place:hover {
-  background: #181818;
+  background: var(--hover);
 }
 
 .place__text {
@@ -1957,7 +1958,7 @@ button:disabled,
   }
 
   .tile:hover {
-    background: #1a1a1a;
+    background: var(--hover);
     transform: translateY(-3px);
   }
 
@@ -1966,7 +1967,7 @@ button:disabled,
   }
 
   .like:hover {
-    background: #000000;
+    background: var(--ground);
   }
 
   .row--button:hover .row__title,
@@ -2001,7 +2002,7 @@ button:disabled,
   }
 
   .card--choice:hover:not(.card--won):not(.card--lost) {
-    background: #1c1c1c;
+    background: var(--hover);
     transform: translateY(-3px);
   }
 
@@ -2104,6 +2105,10 @@ button:disabled,
 }
 
 .dock__pair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
@@ -2750,4 +2755,116 @@ button:disabled,
 
 .ideas__older .ideas__round {
   margin-top: 10px;
+}
+
+/* ---------- Profil, çift, görünüm ---------- */
+
+.avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-row {
+  align-items: center;
+}
+
+.input--date {
+  max-width: 220px;
+  color-scheme: dark;
+}
+
+.couple-photo {
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.couple-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.couple-photo--empty {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--raised);
+  color: var(--faint);
+  font-size: 13px;
+  aspect-ratio: 16 / 6;
+}
+
+.people {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.people__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.people__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.people__text span {
+  color: var(--faint);
+  font-size: var(--fs-small);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.swatch[aria-checked='true'],
+.swatch--on {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.swatch--custom {
+  background: conic-gradient(#ff6a7f, #f5c451, #7ad97a, #5fd3c4, #6cb6ff, #b69cff, #ff6a7f);
+  overflow: hidden;
+}
+
+.swatch--custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }

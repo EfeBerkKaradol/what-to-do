@@ -31,3 +31,17 @@ export function longDate(at: number | string): string {
   const d = new Date(at)
   return Number.isNaN(d.getTime()) ? '' : longDay.format(d)
 }
+
+/** "12 Mart" and how far off it is, from a YYYY-MM-DD birthday. */
+export function birthdayLine(date: string | null | undefined, now = new Date()): string {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return ''
+  const [, m, d] = date.split('-').map(Number)
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  let next = new Date(today.getFullYear(), m - 1, d)
+  if (next < today) next = new Date(today.getFullYear() + 1, m - 1, d)
+  const days = Math.round((next.getTime() - today.getTime()) / 86400000)
+  const day = dayOnly.format(new Date(2000, m - 1, d))
+  if (days === 0) return `${day} · bugün doğum günü`
+  if (days === 1) return `${day} · yarın`
+  return `${day} · ${days} gün kaldı`
+}

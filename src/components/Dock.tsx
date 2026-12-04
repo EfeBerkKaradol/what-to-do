@@ -1,4 +1,5 @@
-import { useAccount } from '../lib/account'
+import { coupleTitle, useAccount } from '../lib/account'
+import { Avatar } from './Avatar'
 import { IconHeart, IconHome, IconPen, IconPhotos, IconSettings, IconToday } from './Icons'
 
 export type Route = 'home' | 'added' | 'liked' | 'done' | 'settings' | 'detail'
@@ -24,14 +25,19 @@ export function Dock({ route, onPlay }: { route: Route; onPlay: () => void }) {
   const home = route === 'home'
   const account = useAccount()
   const me = account.status === 'signedIn' ? account.me : null
-  const pair = me?.couple ? [me.name, me.couple.partner.name].filter(Boolean).join(' & ') : ''
+  const pair = coupleTitle(me)
   return (
     <nav className={`dock dock--${home ? 'center' : 'top'}${me?.couple ? ' dock--four' : ''}`} aria-label="Ne Yapsak">
       <a className="dock__brand" href={ROUTES.home} aria-label={home ? undefined : 'Ne Yapsak, ana ekran'}>
         {home ? (
           <span className="dock__titles">
             <h1>Ne Yapsak</h1>
-            {pair && <span className="dock__pair">{pair}</span>}
+            {pair && (
+              <span className="dock__pair">
+                {me?.couple?.photo && <Avatar path={me.couple.photo} bucket="memories" name={pair} size={22} />}
+                {pair}
+              </span>
+            )}
           </span>
         ) : (
           <>
