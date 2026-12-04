@@ -7,7 +7,9 @@ import { currentMe } from '../lib/account'
 import { eventWhen } from '../lib/format'
 import { patchItem, recordWin, saveTrending, updateSettings, useStore } from '../lib/store'
 import { catalogPicks, loadCatalog, trendToItem, weeklyPool } from '../lib/trending'
+import { favouredPicks, rank } from '../lib/taste'
 import { pick, remaining, shuffle, startBracket, type Bracket } from '../lib/tournament'
+import { useTaste } from '../lib/useTaste'
 import { KIND_LABEL, type Catalog, type Item, type Kind, type Trending } from '../lib/types'
 import { locate, mapsSearch, nearbyVenues, planFor, type Suggestion } from '../lib/venues'
 
@@ -188,13 +190,21 @@ function ReadyStage({
     }
   }, [])
 
-  // Candidates beyond the couple's own, best first: today's ten, the rest of the week's
-  // trending pool, then the top of every category.
+  const { profile, index } = useTaste(catalog)
+
+  // Candidates beyond the couple's own: today's ten, the rest of the week's trending pool,
+  // the top of every category and, once the taste test is taken, more from the categories
+  // they like. With answers, what suits both comes first and what someone avoids is left out.
   const extras = useMemo(() => {
     const taken = new Set(mine.map((i) => i.ref ?? i.id))
-    const list = [...(trending ? weeklyPool(trending, region) : []), ...(catalog ? catalogPicks(catalog, region) : [])]
-    return list.filter((e) => (taken.has(e.id) ? false : (taken.add(e.id), true))).map(trendToItem)
-  }, [mine, trending, catalog, region])
+    const list = [
+      ...(trending ? weeklyPool(trending, region) : []),
+      ...(catalog ? catalogPicks(catalog, region) : []),
+      ...(catalog && profile ? favouredPicks(catalog, region, profile) : []),
+    ]
+    const fresh = list.filter((e) => (taken.has(e.id) ? false : (taken.add(e.id), true))).map(trendToItem)
+    return rank(fresh, profile, index)
+  }, [mine, trending, catalog, region, profile, index])
 
   const own = mine.filter((i) => !off.has(i.kind))
   const more = extras.filter((i) => !off.has(i.kind))
@@ -227,7 +237,7 @@ function ReadyStage({
             ? kinds.length === 0
               ? 'Destede henüz seçenek yok. Önce bir şeyler ekleyin ya da beğenin.'
               : 'Bütün türler kapalı. En az birini açın.'
-            : `${size} seçenek: ${ownCount} sizden, ${extraCount} revaçta ve popüler olanlardan. Sağa olur, sola geç; kalanlar ikişer ikişer karşılaşır.`}
+            : `${size} seçenek: ${ownCount} sizden, ${extraCount} ${profile ? (profile.people > 1 ? 'ortak zevkinize göre' : 'zevkine göre') : 'revaçta ve popüler olanlardan'}. Sağa olur, sola geç; kalanlar ikişer ikişer karşılaşır.`}
         </p>
       </div>
 

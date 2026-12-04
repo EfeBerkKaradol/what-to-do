@@ -61,6 +61,8 @@ Site artık giriş ister. İlk açılışta giriş ekranı gelir; hesabı olmaya
 - **Davet.** Ayarlar → Eşleş'te karşı tarafın kodunu yazıp **Davet et**. Karşı tarafa e-posta gider ve siteye girdiğinde her sayfanın altında "… seni eşleşmeye davet etti · Kabul et / Reddet" bildirimi çıkar. Bildirim, sayfa açıkken de anında gelir.
 - **Çift.** Kabul edilince çift kurulur: ikisinin listesi tek bir ortak listede birleşir, ana ekranda iki isim görünür, biri bir şey eklediğinde diğerinin ekranına hemen düşer. Bir kişinin aynı anda tek eşleşmesi olur; kabul edilen davetle birlikte ikisinin diğer bekleyen davetleri düşer.
 - **Yapılanlar.** Eşleşince üstteki çubukta açılır. Eklediklerim'de, detay sayfasında ya da Ne Yapsak'ın kazanan ekranında **Yaptık** denen her şey burada, yapıldığı tarihe göre listelenir. Her birinin altına fotoğraf ve video eklenir; fotoğraflar yüklenmeden önce 2048 piksele küçültülür, videolar en çok 50 MB olabilir. Dosyalar Supabase Storage'da özel `memories` klasöründe durur ve yalnızca çiftin iki kişisi görebilir; açılışta bir saatlik imzalı bağlantı kullanılır. Ücretsiz katmanda toplam alan 1 GB.
+- **Zevk testi.** Giriş yapınca bir kez kendiliğinden açılır (sonra Ayarlar'dan ya da Kaydettiklerim → Size özel'den değiştirilir). 10 kısa soru: akşam, tempo, bütçe, aktiviteler, film ve dizi türleri, etkinlikler, müzik, yemek ve uzak durulacaklar. Cevaplar profilde durur; yalnızca kişinin kendisi ve eşi görür. İkisi de çözünce ortak zevkler çıkarılır: Ne Yapsak destesi ortak sevilen türlerden daha fazla seçenekle kurulur, birinin uzak durmak istediği şey desteye girmez, Size özel sekmesinde ortak noktalar ve ikisine en uygun kartlar listelenir.
+- **Bize özel öner (yapay zekâ).** Size özel sekmesinde. `supabase/functions/suggest` fonksiyonu Claude Haiku 5.5'e iki kişinin test cevaplarını, listedekileri, yapılanları, şehri, tarihi ve şehirdeki yaklaşan etkinlikleri verir; 8 yaratıcı fikir döner. İsteğe bağlı bir "bugünkü istek" yazılabilir. Fikirler tek dokunuşla listeye eklenir; etkinlik fikirleri gerçek etkinliklerden seçilir ve detay sayfasına bağlanır. Yapay zekâya isim, e-posta ya da kod gitmez. Her liste 24 saatte en çok 5 tur alır; bir tur yaklaşık 0,2 sent (bir sentin altında) tutar.
 - **Eşleşmeyi bitirmek.** Ayarlar → Eşleşme → Eşleşmeyi bitir. Ortak listenin son hali ikisinin kendi listesine kopyalanır. Yapılanlar'a eklenen fotoğraf ve videolar silinir.
 - **Kurallar.** Kendini davet edemezsin, aynı kişiye ikinci davet gönderemezsin, eşleşmiş birini davet edemezsin, günde en çok 10 davet. Kimse kendi listesi (ya da çiftinin listesi) dışında bir listeyi, eşi dışında birinin profilini göremez. E-posta adresleri hiçbir zaman başka bir kullanıcıya gösterilmez.
 
@@ -71,7 +73,7 @@ Eski herkese açık listeyi kullanan bir cihazda ilk giriş yapıldığında, o 
 Veritabanı ve giriş için [Supabase](https://supabase.com), davet e-postası için Gmail kullanılır; ikisi de ücretsiz.
 
 1. **Proje.** supabase.com'da yeni bir proje açın.
-2. **Tablolar.** SQL Editor'de `supabase/migrations/` içindeki iki dosyayı sırayla (`…000000_accounts_and_couples.sql`, sonra `…010000_done_media.sql`) çalıştırın (ya da Supabase CLI ile `supabase link` + `supabase db push`).
+2. **Tablolar.** SQL Editor'de `supabase/migrations/` içindeki dosyaları ad sırasıyla (`…000000_accounts_and_couples.sql`, `…010000_done_media.sql`, `…020000_media_limit.sql`, `…030000_tastes_and_ideas.sql`) çalıştırın (ya da Supabase CLI ile `supabase link` + `supabase db push`).
 3. **Giriş ayarları.** Authentication → Sign In / Providers → Email:
    - Kaydolan doğrudan içeri girsin diye **Confirm email** kapalı olsun. Açık bırakırsanız uygulama "e-postanızdaki bağlantıya tıklayın" der; bu da çalışır.
    - Authentication → URL Configuration → **Site URL**: `https://<kullanıcı>.github.io/what-to-do/`; **Redirect URLs**'e aynı adresi ve geliştirme için `http://localhost:5183/` ekleyin (şifre yenileme bağlantısı buraya döner).
@@ -83,6 +85,11 @@ Veritabanı ve giriş için [Supabase](https://supabase.com), davet e-postası i
    - Supabase → Edge Functions → **Deploy a new function** → Via Editor; adı `invite-email`, içerik `supabase/functions/invite-email/index.ts`. (CLI ile: `supabase functions deploy invite-email`.)
    - Supabase → Edge Functions → **Secrets**: `GMAIL_USER` (Gmail adresiniz), `GMAIL_APP_PASSWORD` (uygulama şifresi), `SITE_URL` (`https://<kullanıcı>.github.io/what-to-do/`).
    Bu adım yapılmasa da davetler çalışır, yalnızca e-posta gitmez; karşı taraf daveti siteye girince görür.
+
+6. **Yapay zekâ önerileri (Claude, kullandıkça ödenir).** Claude Console'da (platform.claude.com) bir API anahtarı oluşturun.
+   - Supabase → Edge Functions → **Deploy a new function** → Via Editor; adı `suggest`, içerik `supabase/functions/suggest/index.ts`. (CLI ile: `supabase functions deploy suggest`.)
+   - Supabase → Edge Functions → **Secrets**: `ANTHROPIC_API_KEY`. Anahtar yalnızca burada durur; siteye ya da GitHub'a konmaz.
+   Bu adım yapılmasa da zevk testi ve ortak zevk eşleştirmesi çalışır; "Öner" düğmesi "henüz kurulmadı" der.
 
 Supabase'in kendi e-postaları (şifre yenileme, açıksa kayıt onayı) yerleşik sunucusuyla saatte birkaç taneyle sınırlıdır; çok kullanılırsa Authentication → SMTP'den aynı Gmail adresini ve uygulama şifresini (`smtp.gmail.com`, port 465) bağlayabilirsiniz.
 
@@ -99,7 +106,9 @@ src/lib/merge.ts             cihazdaki listeyle ortak listeyi birleştirme
 src/lib/account.ts           giriş, kullanıcı kodu, davet ve eşleşme
 src/lib/sync.ts              listeyi veritabanıyla eşitleme (sürüm kontrollü, anlık)
 supabase/migrations/         tablolar, erişim kuralları, davet ve eşleşme fonksiyonları
-supabase/functions/          davet e-postası
+supabase/functions/          davet e-postası ve yapay zekâ önerileri
+src/lib/taste.ts             zevk testi soruları ve ortak zevk eşleştirmesi
+src/lib/ideas.ts             "Bize özel öner" istekleri
 src/lib/venues.ts            mekan önerileri ve harita bağlantıları
 src/components/PixelField.tsx açılıştaki nokta alanı ve piksel ikonlar
 src/components/Dock.tsx      buzlu cam gezinme çubuğu

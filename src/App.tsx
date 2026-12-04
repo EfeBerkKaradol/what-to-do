@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { DETAIL_PREFIX, Dock, ROUTES, type Route } from './components/Dock'
 import { InviteBanner } from './components/InviteBanner'
 import { PixelField } from './components/PixelField'
+import { TasteQuiz } from './components/TasteQuiz'
 import { startAccount, useAccount } from './lib/account'
 import { getSyncStatus, startAutoSync, subscribeSync } from './lib/sync'
 import { liveItems, useStore } from './lib/store'
@@ -56,8 +57,19 @@ export default function App() {
   )
 }
 
+const QUIZ_LATER = 'wtd.quizLater.'
+
 function Site() {
   const { doc, settings } = useStore()
+  const account = useAccount()
+  const me = account.status === 'signedIn' ? account.me : null
+  // The taste test opens by itself once, for someone who has not taken it; "Sonra" is remembered.
+  const [quizClosed, setQuizClosed] = useState(false)
+  const quizDue = Boolean(me && !me.tastes && !quizClosed && !localStorage.getItem(QUIZ_LATER + me.id))
+  const closeQuiz = () => {
+    if (me) localStorage.setItem(QUIZ_LATER + me.id, '1')
+    setQuizClosed(true)
+  }
   const [place, setPlace] = useState<Place>(placeFromHash)
   const route = place.route
   const [trending, setTrending] = useState<TrendingState>({ status: 'loading' })
@@ -105,6 +117,7 @@ function Site() {
           onClose={() => setPlaying(false)}
         />
       )}
+      {quizDue && !playing && <TasteQuiz partnerName={me?.couple?.partner.name} onClose={closeQuiz} />}
     </>
   )
 }

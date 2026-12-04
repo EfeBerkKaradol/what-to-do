@@ -2,12 +2,15 @@ import { useSyncExternalStore } from 'react'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { setActiveList, setAuthor } from './store'
 import { supabase } from './supabase'
+import type { Tastes } from './taste'
 
 export interface Person {
   id: string
   name: string
   /** Six characters, shared with someone to be invited. */
   code: string
+  /** Taste-test answers; null until the test is taken. */
+  tastes?: Tastes | null
 }
 
 export interface Invite {
@@ -139,7 +142,7 @@ export function refreshMe(): Promise<void> {
     set({ ...current, me, error: undefined })
     setAuthor(me.name.trim() || undefined)
     setActiveList(me.listId)
-    watch(me.id)
+    watch(me.id, me.couple?.partner.id ?? null)
   })().finally(() => {
     refreshing = null
   })
@@ -150,17 +153,20 @@ export function refreshMe(): Promise<void> {
 let channel: RealtimeChannel | null = null
 let channelFor: string | null = null
 
-function watch(userId: string) {
-  if (!supabase || channelFor === userId) return
+function watch(userId: string, partnerId: string | null) {
+  const key = `${userId}/${partnerId ?? ''}`
+  if (!supabase || channelFor === key) return
   unwatch()
-  channelFor = userId
+  channelFor = key
   const again = () => void refreshMe()
-  channel = supabase
-    .channel(`me:${userId}`)
+  let ch = supabase
+    .channel(`me:${key}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'invitations', filter: `to_user=eq.${userId}` }, again)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'invitations', filter: `from_user=eq.${userId}` }, again)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${userId}` }, again)
-    .subscribe()
+  // The partner retaking the taste test changes what the couple is offered.
+  if (partnerId) ch = ch.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${partnerId}` }, again)
+  channel = ch.subscribe()
 }
 
 function unwatch() {
@@ -216,6 +222,14 @@ export async function rename(name: string) {
   if (error) throw new Error(explain(error))
   if (account.status === 'signedIn' && account.me) set({ ...account, me: { ...account.me, name: clean } })
   setAuthor(clean || undefined)
+}
+
+export async function saveTastes(tastes: Tastes) {
+  const me = currentMe()
+  if (!me) return
+  const { error } = await need().from('profiles').update({ tastes }).eq('id', me.id)
+  if (error) throw new Error(explain(error))
+  if (account.status === 'signedIn' && account.me) set({ ...account, me: { ...account.me, tastes } })
 }
 
 /** Invites by code and asks the server to e-mail them; the invitation stands even if the e-mail does not go. */

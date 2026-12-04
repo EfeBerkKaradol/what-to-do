@@ -11,7 +11,9 @@ import {
   type Invite,
   type Me,
 } from '../lib/account'
+import { TasteQuiz } from '../components/TasteQuiz'
 import { stamp } from '../lib/format'
+import { answered, QUESTIONS } from '../lib/taste'
 import { updateSettings, useStore } from '../lib/store'
 import { syncNow } from '../lib/sync'
 import { syncLine } from './AddedScreen'
@@ -35,6 +37,7 @@ export function SettingsScreen({ trending }: { trending: TrendingState }) {
 
       {me && <CoupleSection me={me} />}
       {me && account.status === 'signedIn' && <AccountSection me={me} email={account.email} />}
+      {me && <TasteSection me={me} />}
 
       <section className="panel form">
         <h2>Etkinlik şehri</h2>
@@ -243,6 +246,25 @@ function AccountSection({ me, email }: { me: Me; email: string }) {
         <span className="form__status">{email}</span>
         <button className="btn btn--ghost btn--small account__out" onClick={() => void signOut()}>Çıkış yap</button>
       </div>
+    </section>
+  )
+}
+
+function TasteSection({ me }: { me: Me }) {
+  const [open, setOpen] = useState(false)
+  const mine = answered(me.tastes)
+  const partner = me.couple ? answered(me.couple.partner.tastes) : null
+  return (
+    <section className="panel form">
+      <h2>Zevk testi</h2>
+      <p className="field__help">
+        {mine === 0 ? 'Henüz çözmedin. ' : `${QUESTIONS.length} sorunun ${mine} tanesini cevapladın. `}
+        {me.couple && (partner ? "İkiniz de çözdünüz; desteler ortak zevkinize göre geliyor." : `${me.couple.partner.name} henüz çözmedi.`)}
+      </p>
+      <div>
+        <button className="btn btn--ghost" onClick={() => setOpen(true)}>{mine === 0 ? 'Teste başla' : 'Cevaplarımı değiştir'}</button>
+      </div>
+      {open && <TasteQuiz initial={me.tastes} partnerName={me.couple?.partner.name} onClose={() => setOpen(false)} />}
     </section>
   )
 }

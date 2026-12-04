@@ -8,11 +8,13 @@ import { stamp } from '../lib/format'
 import { liveItems, removeItem, saveTrending, updateSettings, useStore } from '../lib/store'
 import { loadCatalog } from '../lib/trending'
 import type { Catalog, Genre, Item, TrendEntry } from '../lib/types'
+import { ForYou } from './ForYou'
 
-type SectionId = 'liked' | 'trend-movies' | 'trend-theatre' | 'movies' | 'series' | 'events'
+type SectionId = 'foryou' | 'liked' | 'trend-movies' | 'trend-theatre' | 'movies' | 'series' | 'events'
 type CatalogState = { status: 'loading' | 'error' } | { status: 'ready'; data: Catalog }
 
 const SECTIONS: { id: SectionId; label: string }[] = [
+  { id: 'foryou', label: 'Size özel' },
   { id: 'liked', label: 'Beğendiklerim' },
   { id: 'trend-movies', label: 'Revaçtaki filmler' },
   { id: 'trend-theatre', label: 'Revaçtaki tiyatrolar' },
@@ -22,7 +24,7 @@ const SECTIONS: { id: SectionId; label: string }[] = [
 ]
 
 /** Sections whose content depends on the chosen city. */
-const LOCAL: SectionId[] = ['trend-theatre', 'events']
+const LOCAL: SectionId[] = ['foryou', 'trend-theatre', 'events']
 
 // Hand-picked places lead the event categories, in this order.
 const PLACE_SHELVES: { id: string; name: string }[] = [
@@ -43,7 +45,7 @@ export function LikedScreen({ trending }: { trending: TrendingState }) {
   const { doc, settings } = useStore()
   const liked = useMemo(() => liveItems(doc).filter((i) => i.ref), [doc])
   const byRef = useMemo(() => new Map(liked.map((i) => [i.ref as string, i])), [liked])
-  const [section, setSection] = useState<SectionId>(memory.section ?? (liked.length > 0 ? 'liked' : 'trend-movies'))
+  const [section, setSection] = useState<SectionId>(memory.section ?? 'foryou')
   const [picked, setPicked] = useState<Partial<Record<SectionId, string>>>(memory.picked)
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
@@ -73,7 +75,7 @@ export function LikedScreen({ trending }: { trending: TrendingState }) {
   const region = settings.region
   const data = catalog.status === 'ready' ? catalog.data : null
   const regions = trending.status === 'ready' ? trending.data.regions : data?.regions ?? null
-  const usesCatalog = section !== 'liked' && section !== 'trend-movies'
+  const usesCatalog = section !== 'liked' && section !== 'trend-movies' && section !== 'foryou'
 
   // The categories of the open section; a section without categories has one unnamed group.
   const genres: Genre[] = useMemo(() => {
@@ -106,7 +108,7 @@ export function LikedScreen({ trending }: { trending: TrendingState }) {
   const genre = genres.find((g) => g.id === picked[section]) ?? genres[0]
 
   // Back from a detail page: once the cards are there again, return to where the reader was.
-  const ready = section === 'liked' || Boolean(genre)
+  const ready = section === 'liked' || section === 'foryou' || Boolean(genre)
   useEffect(() => {
     if (!ready || memory.scrollY === 0) return
     window.scrollTo(0, memory.scrollY)
@@ -171,7 +173,16 @@ export function LikedScreen({ trending }: { trending: TrendingState }) {
           </div>
         ))}
 
-      {section !== 'liked' && (
+      {section === 'foryou' && (
+        <ForYou
+          trending={trending}
+          catalog={data}
+          region={region}
+          renderCard={(entry) => <LikeCard key={entry.id} item={entry} liked={byRef.has(entry.id)} onToggle={() => toggle(entry)} />}
+        />
+      )}
+
+      {section !== 'liked' && section !== 'foryou' && (
         <>
           {loading && <LoadingCards />}
           {failed && (
