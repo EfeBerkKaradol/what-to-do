@@ -115,6 +115,7 @@ export function startAccount() {
       }
       if (!session) {
         unwatch()
+        themeOnServer = undefined
         setActiveList(null)
         setAuthor(undefined)
         set({ status: 'signedOut' })
@@ -158,7 +159,7 @@ export function refreshMe(): Promise<void> {
     setAuthor(me.name.trim() || undefined)
     setActiveList(me.listId)
     // The account's look wins over this browser's; an account without one keeps what is here.
-    if (me.theme && !sameTheme(me.theme, getTheme())) applyTheme(me.theme)
+    adoptAccountTheme(me.theme ?? null)
     watch(me.id, me.couple?.partner.id ?? null, me.couple?.id ?? null)
   })().finally(() => {
     refreshing = null
@@ -265,7 +266,21 @@ export async function setBirthday(date: string | null) {
   patchMe({ birthday: value })
 }
 
+// The account's look, as last read from or written to the server. A colour picked here
+// is applied at once and written a moment later; until that write is done, a refresh that
+// still carries the old colour must not put it back.
+let themeOnServer: Theme | null | undefined
 let themeTimer = 0
+let themeWriting = 0
+
+/** Takes the account's look when it changed on the server (first sign-in here, another device). */
+function adoptAccountTheme(theme: Theme | null) {
+  if (themeTimer || themeWriting) return
+  const changed = themeOnServer === undefined || !sameTheme(theme ?? {}, themeOnServer ?? {})
+  themeOnServer = theme
+  // An account without a saved look keeps what this browser has.
+  if (changed && theme && !sameTheme(theme, getTheme())) applyTheme(theme)
+}
 
 /** Applies at once; the account is written a moment later, so dragging a colour picker is one save. */
 export function saveTheme(theme: Theme): Promise<void> {
@@ -275,12 +290,19 @@ export function saveTheme(theme: Theme): Promise<void> {
   window.clearTimeout(themeTimer)
   return new Promise((resolve, reject) => {
     themeTimer = window.setTimeout(async () => {
+      themeTimer = 0
+      themeWriting += 1
       const saved = getTheme()
-      const { error } = await need().from('profiles').update({ theme: saved }).eq('id', me.id)
-      if (error) return reject(new Error(explain(error)))
-      patchMe({ theme: saved })
-      resolve()
-    }, 600)
+      try {
+        const { error } = await need().from('profiles').update({ theme: saved }).eq('id', me.id)
+        if (error) return reject(new Error(explain(error)))
+        themeOnServer = saved
+        patchMe({ theme: saved })
+        resolve()
+      } finally {
+        themeWriting -= 1
+      }
+    }, 500)
   })
 }
 

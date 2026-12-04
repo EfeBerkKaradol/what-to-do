@@ -221,16 +221,7 @@ function InviteRow({ inv, label, children }: { inv: Invite; label: string; child
 }
 
 function AccountSection({ me, email }: { me: Me; email: string }) {
-  const [name, setName] = useState(me.name)
   const [copied, setCopied] = useState(false)
-  const [error, setError] = useState('')
-
-  useEffect(() => setName(me.name), [me.name])
-
-  const save = () => {
-    if (name.trim() === me.name) return
-    rename(name).catch((err) => setError((err as Error).message))
-  }
 
   const copy = async () => {
     try {
@@ -254,21 +245,15 @@ function AccountSection({ me, email }: { me: Me; email: string }) {
         </div>
         <p className="field__help">Eşin bu kodla seni davet edebilir.</p>
       </div>
-      <label className="field">
-        <span className="field__label">Adın</span>
-        <input
-          className="input"
-          value={name}
-          maxLength={40}
-          autoComplete="given-name"
-          onChange={(e) => setName(e.target.value)}
-          onBlur={save}
-          onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-        />
-        <span className="field__help">Eklediğin fikirlerin yanında ve eşinin ekranında bu ad görünür.</span>
-      </label>
+      <TextSetting
+        id="my-name"
+        label="Adın"
+        value={me.name}
+        autoComplete="given-name"
+        help="Eklediğin fikirlerin yanında ve eşinin ekranında bu ad görünür."
+        onSave={rename}
+      />
       <BirthdayField me={me} />
-      {error && <p className="form__status form__status--bad">{error}</p>}
       <div className="form__row">
         <span className="form__status">{email}</span>
         <button className="btn btn--ghost btn--small account__out" onClick={() => void signOut()}>Çıkış yap</button>
@@ -346,30 +331,145 @@ function ProfilePhoto({ me }: { me: Me }) {
   )
 }
 
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+
+function daysIn(year: number, month: number): number {
+  return new Date(year || 2000, month, 0).getDate()
+}
+
+/** Day, month and year as three lists, saved with a button; no system date picker to pop up again. */
 function BirthdayField({ me }: { me: Me }) {
-  const [value, setValue] = useState(me.birthday ?? '')
+  const parts = (date?: string | null) => {
+    const [y, m, d] = (date ?? '').split('-').map(Number)
+    return { y: y || 0, m: m || 0, d: d || 0 }
+  }
+  const [value, setValue] = useState(() => parts(me.birthday))
+  const saver = useSaver()
+  useEffect(() => setValue(parts(me.birthday)), [me.birthday])
+
+  const thisYear = new Date().getFullYear()
+  const years = Array.from({ length: thisYear - 1900 + 1 }, (_, i) => thisYear - i)
+  const maxDay = value.m ? daysIn(value.y, value.m) : 31
+  const complete = value.y > 0 && value.m > 0 && value.d > 0
+  const iso = complete ? `${value.y}-${String(value.m).padStart(2, '0')}-${String(value.d).padStart(2, '0')}` : null
+  const dirty = iso !== (me.birthday ?? null)
+  const set = (patch: Partial<typeof value>) => {
+    const next = { ...value, ...patch }
+    // 31 Mart → Şubat: the day moves to the month's last.
+    if (next.m && next.d > daysIn(next.y, next.m)) next.d = daysIn(next.y, next.m)
+    setValue(next)
+  }
+
+  return (
+    <div className="field">
+      <span className="field__label" id="bday-label">Doğum günün</span>
+      <div className="bday" role="group" aria-labelledby="bday-label">
+        <span className="select">
+          <select aria-label="Gün" value={value.d || ''} onChange={(e) => set({ d: Number(e.target.value) })}>
+            <option value="">Gün</option>
+            {Array.from({ length: maxDay }, (_, i) => i + 1).map((d) => <option key={d} value={d}>{d}</option>)}
+          </select>
+        </span>
+        <span className="select">
+          <select aria-label="Ay" value={value.m || ''} onChange={(e) => set({ m: Number(e.target.value) })}>
+            <option value="">Ay</option>
+            {MONTHS.map((name, i) => <option key={name} value={i + 1}>{name}</option>)}
+          </select>
+        </span>
+        <span className="select">
+          <select aria-label="Yıl" value={value.y || ''} onChange={(e) => set({ y: Number(e.target.value) })}>
+            <option value="">Yıl</option>
+            {years.map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+        </span>
+      </div>
+      <div className="form__row">
+        <button
+          className="btn btn--primary btn--small"
+          disabled={!complete || !dirty || saver.busy}
+          onClick={() => saver.run(() => setBirthday(iso))}
+        >
+          {saver.label(dirty)}
+        </button>
+        {me.birthday && (
+          <button className="btn btn--text btn--small" disabled={saver.busy} onClick={() => saver.run(() => setBirthday(null))}>Sil</button>
+        )}
+      </div>
+      <span className="field__help">{birthdayLine(me.birthday) || 'Eşin doğum gününü Ayarlar\'da görür.'}</span>
+      {saver.error && <span className="form__status form__status--bad">{saver.error}</span>}
+    </div>
+  )
+}
+
+/** Busy, just-saved and error state for a field saved with a button. */
+function useSaver() {
+  const [busy, setBusy] = useState(false)
+  const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
-  useEffect(() => setValue(me.birthday ?? ''), [me.birthday])
-  const save = () => {
-    if ((value || null) === (me.birthday ?? null)) return
+  const timer = useRef(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const run = (work: () => Promise<unknown>) => {
+    setBusy(true)
     setError('')
-    setBirthday(value || null).catch((err) => setError((err as Error).message))
+    work()
+      .then(() => {
+        setSaved(true)
+        window.clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => setSaved(false), 2000)
+      })
+      .catch((err) => setError((err as Error).message))
+      .finally(() => setBusy(false))
+  }
+  const label = (dirty: boolean) => (busy ? 'Kaydediliyor…' : saved && !dirty ? 'Kaydedildi' : 'Kaydet')
+  return { busy, error, run, label }
+}
+
+/** A text field with its own Kaydet button; Enter saves too. */
+function TextSetting({
+  id,
+  label,
+  value,
+  placeholder,
+  help,
+  autoComplete,
+  onSave,
+}: {
+  id: string
+  label: string
+  value: string
+  placeholder?: string
+  help?: ReactNode
+  autoComplete?: string
+  onSave: (value: string) => Promise<unknown>
+}) {
+  const [draft, setDraft] = useState(value)
+  const saver = useSaver()
+  useEffect(() => setDraft(value), [value])
+  const dirty = draft.trim() !== value.trim()
+  const save = () => {
+    if (dirty && !saver.busy) saver.run(() => onSave(draft))
   }
   return (
-    <label className="field">
-      <span className="field__label">Doğum günün</span>
-      <input
-        className="input input--date"
-        type="date"
-        value={value}
-        min="1900-01-01"
-        max={new Date().toISOString().slice(0, 10)}
-        onChange={(e) => setValue(e.target.value)}
-        onBlur={save}
-      />
-      <span className="field__help">{birthdayLine(me.birthday) || 'Eşin doğum gününü Ayarlar\'da görür.'}</span>
-      {error && <span className="form__status form__status--bad">{error}</span>}
-    </label>
+    <div className="field">
+      <label className="field__label" htmlFor={id}>{label}</label>
+      <div className="edit-row">
+        <input
+          id={id}
+          className="input"
+          value={draft}
+          maxLength={40}
+          placeholder={placeholder}
+          autoComplete={autoComplete}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && save()}
+        />
+        <button className="btn btn--primary btn--small" disabled={!dirty || saver.busy} onClick={save}>
+          {saver.label(dirty)}
+        </button>
+      </div>
+      {help && <span className="field__help">{help}</span>}
+      {saver.error && <span className="form__status form__status--bad">{saver.error}</span>}
+    </div>
   )
 }
 
@@ -391,30 +491,15 @@ function CouplePhoto({ me }: { me: Me }) {
 }
 
 function CoupleName({ me }: { me: Me }) {
-  const current = me.couple?.name ?? ''
-  const [value, setValue] = useState(current)
-  const [error, setError] = useState('')
-  useEffect(() => setValue(current), [current])
-  const save = () => {
-    if (value.trim() === current) return
-    setError('')
-    renameCouple(value).catch((err) => setError((err as Error).message))
-  }
   return (
-    <label className="field">
-      <span className="field__label">İlişkinizin adı</span>
-      <input
-        className="input"
-        value={value}
-        maxLength={40}
-        placeholder={[me.name, me.couple?.partner.name].filter(Boolean).join(' & ')}
-        onChange={(e) => setValue(e.target.value)}
-        onBlur={save}
-        onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-      />
-      <span className="field__help">Ana ekranda "{coupleTitle(me)}" yazar. İkiniz de değiştirebilirsiniz.</span>
-      {error && <span className="form__status form__status--bad">{error}</span>}
-    </label>
+    <TextSetting
+      id="couple-name"
+      label="İlişkinizin adı"
+      value={me.couple?.name ?? ''}
+      placeholder={[me.name, me.couple?.partner.name].filter(Boolean).join(' & ')}
+      help={<>Ana ekranda "{coupleTitle(me)}" yazar. İkiniz de değiştirebilirsiniz.</>}
+      onSave={renameCouple}
+    />
   )
 }
 

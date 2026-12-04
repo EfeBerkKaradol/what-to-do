@@ -2849,10 +2849,15 @@ button:disabled,
   cursor: pointer;
 }
 
+/* The picked colour wears a ring; keyboard focus keeps the usual outline, so the two never look alike. */
 .swatch[aria-checked='true'],
 .swatch--on {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--text);
+}
+
+.swatch:focus:not(:focus-visible),
+.swatch--custom:focus-within:not(:has(:focus-visible)) {
+  outline: none;
 }
 
 .swatch--custom {
@@ -2867,4 +2872,29 @@ button:disabled,
   height: 100%;
   opacity: 0;
   cursor: pointer;
+}
+
+.edit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.edit-row .btn {
+  min-width: 96px;
+  height: 44px;
+}
+
+.bday {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr 1fr;
+  gap: 8px;
+  max-width: 380px;
+}
+
+.bday .select select {
+  width: 100%;
+  padding: 0 26px 0 10px;
+  background-position: right 8px center;
 }
