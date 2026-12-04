@@ -7,6 +7,8 @@
   --raised: #2a2a2a;
   --rule: #1a1a1a;
   --hover: #181818;
+  /* The page behind everything: the ground, or two people's grounds blending left to right. */
+  --backdrop: var(--ground);
   --control: #444444;
   --text: #ffffff;
   --muted: #b4b4b4;
@@ -46,7 +48,7 @@ body,
 
 body {
   margin: 0;
-  background: var(--ground);
+  background: var(--backdrop);
   color: var(--text);
   font: 400 var(--fs-body) / 20px var(--font);
   -webkit-font-smoothing: antialiased;
@@ -1046,7 +1048,7 @@ button {
   z-index: 20;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
-  background: var(--ground);
+  background: var(--backdrop);
 }
 
 .session__head {
@@ -2897,4 +2899,15 @@ button:disabled,
   width: 100%;
   padding: 0 26px 0 10px;
   background-position: right 8px center;
+}
+
+.blend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  font-weight: 600;
 }

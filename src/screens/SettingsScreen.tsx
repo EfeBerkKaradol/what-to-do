@@ -21,7 +21,7 @@ import { Avatar } from '../components/Avatar'
 import { TasteQuiz } from '../components/TasteQuiz'
 import { birthdayLine, stamp } from '../lib/format'
 import { useSignedUrl } from '../lib/media'
-import { DEFAULT_GROUND, DEFAULT_ICON, GROUNDS, ICON_COLORS, colors, darkEnough, useTheme } from '../lib/theme'
+import { DEFAULT_GROUND, DEFAULT_ICON, GROUNDS, ICON_COLORS, colors, darkEnough, useScene, useTheme } from '../lib/theme'
 import { answered, QUESTIONS } from '../lib/taste'
 import { updateSettings, useStore } from '../lib/store'
 import { syncNow } from '../lib/sync'
@@ -47,7 +47,7 @@ export function SettingsScreen({ trending }: { trending: TrendingState }) {
       {me && <CoupleSection me={me} />}
       {me && account.status === 'signedIn' && <AccountSection me={me} email={account.email} />}
       {me && <TasteSection me={me} />}
-      <AppearanceSection />
+      <AppearanceSection me={me} />
 
       <section className="panel form">
         <h2>Etkinlik şehri</h2>
@@ -503,8 +503,11 @@ function CoupleName({ me }: { me: Me }) {
   )
 }
 
-function AppearanceSection() {
+function AppearanceSection({ me }: { me: Me | null }) {
   const theme = useTheme()
+  const scene = useScene()
+  const partner = me?.couple?.partner
+  const meLeft = partner ? (me?.id ?? '') < partner.id : true
   const { ground, icon } = colors(theme)
   const [error, setError] = useState('')
   const save = (patch: { ground?: string; icon?: string }) => {
@@ -516,8 +519,19 @@ function AppearanceSection() {
   return (
     <section className="panel form">
       <h2>Görünüm</h2>
+      {scene.paired && partner && (
+        <div className="field">
+          <div className="blend" style={{ background: `linear-gradient(90deg, ${scene.left.ground}, ${scene.right.ground})` }} aria-hidden>
+            <span style={{ color: scene.left.icon }}>{meLeft ? me?.name || 'Sen' : partner.name || 'Eşin'}</span>
+            <span style={{ color: scene.right.icon }}>{meLeft ? partner.name || 'Eşin' : me?.name || 'Sen'}</span>
+          </div>
+          <span className="field__help">
+            Eşleştiğiniz için ekranın {meLeft ? 'sol' : 'sağ'} yarısı senin, {meLeft ? 'sağ' : 'sol'} yarısı eşinin renkleri; ortada birbirine geçer. Biriniz rengini değiştirince ikinizin ekranında da değişir.
+          </span>
+        </div>
+      )}
       <div className="field">
-        <span className="field__label" id="ground-label">Arka plan</span>
+        <span className="field__label" id="ground-label">{scene.paired ? 'Senin arka plan rengin' : 'Arka plan'}</span>
         <div className="swatches" role="radiogroup" aria-labelledby="ground-label">
           {GROUNDS.map((g) => (
             <button key={g.color} role="radio" aria-checked={g.color === ground} aria-label={g.label} title={g.label} className="swatch" style={{ background: g.color }} onClick={() => save({ ground: g.color })} />
@@ -530,7 +544,7 @@ function AppearanceSection() {
         <span className="field__help">Yazılar okunaklı kalsın diye açık renkler koyu tonuna çekilir.</span>
       </div>
       <div className="field">
-        <span className="field__label" id="icon-label">Piksel ikonların rengi</span>
+        <span className="field__label" id="icon-label">{scene.paired ? 'Senin piksel rengin' : 'Piksel ikonların rengi'}</span>
         <div className="swatches" role="radiogroup" aria-labelledby="icon-label">
           {ICON_COLORS.map((c) => (
             <button key={c.color} role="radio" aria-checked={c.color === icon} aria-label={c.label} title={c.label} className="swatch" style={{ background: c.color }} onClick={() => save({ icon: c.color })} />

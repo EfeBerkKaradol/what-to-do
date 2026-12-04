@@ -3,7 +3,7 @@ import type { RealtimeChannel } from '@supabase/supabase-js'
 import { setActiveList, setAuthor } from './store'
 import { supabase } from './supabase'
 import type { Tastes } from './taste'
-import { applyTheme, getTheme, sameTheme, type Theme } from './theme'
+import { applyTheme, getTheme, sameTheme, setPartnerTheme, type Theme } from './theme'
 import { MediaError, newId, shrinkImage } from './media'
 
 export interface Person {
@@ -17,6 +17,8 @@ export interface Person {
   avatar?: string | null
   /** YYYY-MM-DD */
   birthday?: string | null
+  /** Only on the partner: their look, for their half of the screen. */
+  theme?: Theme | null
 }
 
 export interface Invite {
@@ -116,6 +118,7 @@ export function startAccount() {
       if (!session) {
         unwatch()
         themeOnServer = undefined
+        setPartnerTheme(null)
         setActiveList(null)
         setAuthor(undefined)
         set({ status: 'signedOut' })
@@ -160,6 +163,7 @@ export function refreshMe(): Promise<void> {
     setActiveList(me.listId)
     // The account's look wins over this browser's; an account without one keeps what is here.
     adoptAccountTheme(me.theme ?? null)
+    setPartnerTheme(me.couple ? { theme: me.couple.partner.theme ?? null, meLeft: me.id < me.couple.partner.id } : null)
     watch(me.id, me.couple?.partner.id ?? null, me.couple?.id ?? null)
   })().finally(() => {
     refreshing = null

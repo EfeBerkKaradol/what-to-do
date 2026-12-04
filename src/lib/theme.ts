@@ -38,6 +38,7 @@ export const ICON_COLORS: { color: string; label: string }[] = [
 ]
 
 const KEY = 'wtd.theme'
+const PAIR_KEY = 'wtd.theme.pair'
 
 const HEX = /^#[0-9a-f]{6}$/i
 
@@ -86,6 +87,8 @@ export function clean(t: unknown): Theme {
 }
 
 let current: Theme = load()
+/** The partner's look and which half of the screen is whose, once paired. */
+let pair: { partner: Theme; meLeft: boolean } | null = loadPair()
 const listeners = new Set<() => void>()
 
 function load(): Theme {
@@ -96,15 +99,27 @@ function load(): Theme {
   }
 }
 
+function loadPair(): { partner: Theme; meLeft: boolean } | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(PAIR_KEY) ?? 'null')
+    return v && typeof v.meLeft === 'boolean' ? { partner: clean(v.partner), meLeft: v.meLeft } : null
+  } catch {
+    return null
+  }
+}
+
+function subscribe(cb: () => void) {
+  listeners.add(cb)
+  return () => listeners.delete(cb)
+}
+
 export function getTheme(): Theme {
   return current
 }
 
+/** This person's own pick. */
 export function useTheme(): Theme {
-  return useSyncExternalStore((cb) => {
-    listeners.add(cb)
-    return () => listeners.delete(cb)
-  }, getTheme)
+  return useSyncExternalStore(subscribe, getTheme)
 }
 
 /** Background, icon colour and the dimmed dot grid, resolved. */
@@ -113,24 +128,81 @@ export function colors(t: Theme = current) {
   return { ground, icon: t.icon ?? DEFAULT_ICON, dot: mix(ground, '#ffffff', 0.14) }
 }
 
-/** Paints the page with a theme: the surfaces are lighter steps of the chosen background. */
-export function applyTheme(next: Theme) {
-  current = clean(next)
-  const { ground } = colors(current)
+export type Side = ReturnType<typeof colors>
+
+/**
+ * What the screen shows: one person's colours on the left, the other's on the right,
+ * blending across the middle. Alone, both sides are the same. Both people see the same
+ * halves, so the left one is whoever's account id sorts first.
+ */
+export interface Scene {
+  left: Side
+  right: Side
+  paired: boolean
+}
+
+let scene: Scene = build()
+
+function build(): Scene {
+  const mine = colors(current)
+  if (!pair) return { left: mine, right: mine, paired: false }
+  const other = colors(clean(pair.partner))
+  return pair.meLeft ? { left: mine, right: other, paired: true } : { left: other, right: mine, paired: true }
+}
+
+export function getScene(): Scene {
+  return scene
+}
+
+export function useScene(): Scene {
+  return useSyncExternalStore(subscribe, getScene)
+}
+
+/** Paints the page: surfaces are lighter steps of the background (the middle of the two, when paired). */
+function render() {
+  scene = build()
+  const { left, right } = scene
+  const ground = left.ground === right.ground ? left.ground : mix(left.ground, right.ground, 0.5)
   const root = document.documentElement.style
   root.setProperty('--ground', ground)
+  root.setProperty('--backdrop', left.ground === right.ground ? ground : `linear-gradient(90deg, ${left.ground}, ${right.ground})`)
   root.setProperty('--surface', mix(ground, '#ffffff', 0.067))
   root.setProperty('--hover', mix(ground, '#ffffff', 0.095))
   root.setProperty('--rule', mix(ground, '#ffffff', 0.1))
   root.setProperty('--raised', mix(ground, '#ffffff', 0.165))
   root.setProperty('--control', mix(ground, '#ffffff', 0.267))
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ground)
+  for (const l of listeners) l()
+}
+
+function store(key: string, value: unknown) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(current))
+    if (value === null) localStorage.removeItem(key)
+    else localStorage.setItem(key, JSON.stringify(value))
   } catch {
     /* private mode: the theme still applies for this visit */
   }
-  for (const l of listeners) l()
+}
+
+/** Sets this person's own look. */
+export function applyTheme(next: Theme) {
+  current = clean(next)
+  store(KEY, current)
+  render()
+}
+
+/** The partner's look, or null when not paired. Kept here too so a reload starts in two colours. */
+export function setPartnerTheme(next: { theme: Theme | null; meLeft: boolean } | null) {
+  const value = next ? { partner: clean(next.theme), meLeft: next.meLeft } : null
+  if (JSON.stringify(value) === JSON.stringify(pair)) return
+  pair = value
+  store(PAIR_KEY, pair)
+  render()
+}
+
+/** Paints the page with what this browser remembers, before the first frame. */
+export function paintSaved() {
+  render()
 }
 
 export function sameTheme(a: Theme, b: Theme): boolean {

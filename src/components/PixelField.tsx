@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { colors, useTheme } from '../lib/theme'
+import { mix, useScene } from '../lib/theme'
 
 // One character per dot. Each icon is drawn on the same dot grid that fills the screen.
 const ICONS: string[][] = [
@@ -184,9 +184,8 @@ const STAGGER = 0.68
  */
 export function PixelField({ active }: { active: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
-  const theme = useTheme()
-  const { dot: DIM, icon } = colors(theme)
-  const LIT = [1, 3, 5].map((i) => parseInt(icon.slice(i, i + 2), 16)).join(',')
+  // Alone, one colour; paired, the left person's colours fade into the right person's.
+  const scene = useScene()
 
   useEffect(() => {
     const canvas = ref.current
@@ -204,6 +203,9 @@ export function PixelField({ active }: { active: boolean }) {
     let ox = 0
     let oy = 0
     let base: HTMLCanvasElement | null = null
+    /** Per column: the resting dot's colour and the lit icon's "r,g,b". */
+    let dotColor: string[] = []
+    let litColor: string[] = []
     let raf = 0
     let started = 0
 
@@ -223,6 +225,16 @@ export function PixelField({ active }: { active: boolean }) {
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
+      const { left, right } = scene
+      dotColor = []
+      litColor = []
+      for (let x = 0; x < cols; x++) {
+        const t = cols > 1 ? x / (cols - 1) : 0
+        dotColor.push(mix(left.dot, right.dot, t))
+        const icon = mix(left.icon, right.icon, t)
+        litColor.push([1, 3, 5].map((i) => parseInt(icon.slice(i, i + 2), 16)).join(','))
+      }
+
       // The resting grid never changes, so it is painted once and reused every frame.
       base = document.createElement('canvas')
       base.width = canvas.width
@@ -230,9 +242,9 @@ export function PixelField({ active }: { active: boolean }) {
       const b = base.getContext('2d')
       if (!b) return
       b.setTransform(dpr, 0, 0, dpr, 0, 0)
-      b.fillStyle = DIM
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
+          b.fillStyle = dotColor[x]
           b.beginPath()
           b.arc(ox + x * pitch, oy + y * pitch, 1.1, 0, Math.PI * 2)
           b.fill()
@@ -272,7 +284,7 @@ export function PixelField({ active }: { active: boolean }) {
             lit(sprite, dx, dy - 1) * (1 - fx) * fy +
             lit(sprite, dx - 1, dy - 1) * fx * fy
           if (a < 0.03) continue
-          ctx.fillStyle = `rgba(${LIT},${a.toFixed(3)})`
+          ctx.fillStyle = `rgba(${litColor[col]},${a.toFixed(3)})`
           ctx.beginPath()
           ctx.arc(ox + col * pitch, oy + row * pitch, r * (0.55 + 0.45 * a), 0, Math.PI * 2)
           ctx.fill()
@@ -324,7 +336,7 @@ export function PixelField({ active }: { active: boolean }) {
       window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', start)
     }
-  }, [active, DIM, LIT])
+  }, [active, scene])
 
   return <canvas ref={ref} className={`pixels${active ? ' pixels--on' : ''}`} aria-hidden />
 }
