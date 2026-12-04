@@ -1,0 +1,255 @@
+import { useSyncExternalStore } from 'react'
+import type { RealtimeChannel } from '@supabase/supabase-js'
+import { setActiveList, setAuthor } from './store'
+import { supabase } from './supabase'
+
+export interface Person {
+  id: string
+  name: string
+  /** Six characters, shared with someone to be invited. */
+  code: string
+}
+
+export interface Invite {
+  id: string
+  at: string
+  name: string
+  code: string
+}
+
+export interface Me extends Person {
+  /** The list this account reads and writes: the couple's once paired, otherwise its own. */
+  listId: string
+  couple: { id: string; since: string; partner: Person } | null
+  incoming: Invite[]
+  outgoing: Invite[]
+}
+
+export type Account =
+  | { status: 'unconfigured' }
+  | { status: 'loading' }
+  | { status: 'signedOut' }
+  /** Opened from a password-reset e-mail; a new password is needed before anything else. */
+  | { status: 'recovery' }
+  | { status: 'signedIn'; userId: string; email: string; me: Me | null; error?: string }
+
+let account: Account = supabase ? { status: 'loading' } : { status: 'unconfigured' }
+const listeners = new Set<() => void>()
+
+function set(next: Account) {
+  account = next
+  for (const l of listeners) l()
+}
+
+export function getAccount(): Account {
+  return account
+}
+
+export function useAccount(): Account {
+  return useSyncExternalStore((cb) => {
+    listeners.add(cb)
+    return () => listeners.delete(cb)
+  }, getAccount)
+}
+
+export function currentMe(): Me | null {
+  return account.status === 'signedIn' ? account.me : null
+}
+
+// Supabase answers in English; the few messages a person can actually run into, in Turkish.
+export function explain(err: unknown): string {
+  const msg = (err as { message?: string })?.message ?? ''
+  const rules: [RegExp, string][] = [
+    [/invalid login credentials/i, 'E-posta ya da şifre yanlış.'],
+    [/already registered|already been registered|user already exists/i, 'Bu e-postayla bir hesap var. Giriş yapın.'],
+    [/password should be at least|password.*(short|length)/i, 'Şifre en az 6 karakter olmalı.'],
+    [/email not confirmed/i, 'E-posta adresiniz henüz onaylanmadı. Gelen kutunuzdaki bağlantıya tıklayın.'],
+    [/unable to validate email|invalid email|email address .* is invalid/i, 'Geçerli bir e-posta adresi yazın.'],
+    [/rate limit|too many|security purposes/i, 'Çok fazla deneme oldu. Biraz bekleyip yeniden deneyin.'],
+    [/should be different from the old/i, 'Yeni şifre eskisinden farklı olmalı.'],
+    [/failed to fetch|network/i, 'Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin.'],
+  ]
+  for (const [re, text] of rules) if (re.test(msg)) return text
+  // Messages raised by our own database functions are already written for people.
+  if (/[çğıöşüÇĞİÖŞÜ]/.test(msg)) return msg
+  return 'Bir şeyler ters gitti. Yeniden deneyin.'
+}
+
+function need() {
+  if (!supabase) throw new Error('Supabase ayarlanmadı.')
+  return supabase
+}
+
+// Session --------------------------------------------------------------------------------
+
+let started = false
+
+export function startAccount() {
+  if (started || !supabase) return
+  started = true
+  const sb = supabase
+  sb.auth.onAuthStateChange((event, session) => {
+    // Calling back into Supabase from inside this callback can deadlock; step out first.
+    setTimeout(() => {
+      if (event === 'PASSWORD_RECOVERY') {
+        set({ status: 'recovery' })
+        return
+      }
+      if (!session) {
+        unwatch()
+        setActiveList(null)
+        setAuthor(undefined)
+        set({ status: 'signedOut' })
+        return
+      }
+      if (account.status === 'recovery' && event !== 'USER_UPDATED') return
+      const sameUser = account.status === 'signedIn' && account.userId === session.user.id
+      if (!sameUser) {
+        set({ status: 'signedIn', userId: session.user.id, email: session.user.email ?? '', me: null })
+        void refreshMe()
+      } else if (event === 'USER_UPDATED' && account.status === 'signedIn') {
+        set({ ...account, email: session.user.email ?? account.email })
+      }
+    }, 0)
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void refreshMe()
+  })
+  // A safety net for when the live channel drops quietly.
+  setInterval(() => {
+    if (document.visibilityState === 'visible') void refreshMe()
+  }, 60_000)
+}
+
+let refreshing: Promise<void> | null = null
+
+export function refreshMe(): Promise<void> {
+  if (!supabase || account.status !== 'signedIn') return Promise.resolve()
+  if (refreshing) return refreshing
+  const sb = supabase
+  refreshing = (async () => {
+    const { data, error } = await sb.rpc('my_state')
+    const current = account
+    if (current.status !== 'signedIn') return
+    if (error || !data) {
+      set({ ...current, error: error ? explain(error) : 'Profil bulunamadı.' })
+      return
+    }
+    const me = data as Me
+    set({ ...current, me, error: undefined })
+    setAuthor(me.name.trim() || undefined)
+    setActiveList(me.listId)
+    watch(me.id)
+  })().finally(() => {
+    refreshing = null
+  })
+  return refreshing
+}
+
+// Live updates: an invitation arrives, is answered or withdrawn, or the couple changes.
+let channel: RealtimeChannel | null = null
+let channelFor: string | null = null
+
+function watch(userId: string) {
+  if (!supabase || channelFor === userId) return
+  unwatch()
+  channelFor = userId
+  const again = () => void refreshMe()
+  channel = supabase
+    .channel(`me:${userId}`)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'invitations', filter: `to_user=eq.${userId}` }, again)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'invitations', filter: `from_user=eq.${userId}` }, again)
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${userId}` }, again)
+    .subscribe()
+}
+
+function unwatch() {
+  if (channel && supabase) void supabase.removeChannel(channel)
+  channel = null
+  channelFor = null
+}
+
+// Actions --------------------------------------------------------------------------------
+
+export async function signIn(email: string, password: string) {
+  const { error } = await need().auth.signInWithPassword({ email: email.trim(), password })
+  if (error) throw new Error(explain(error))
+}
+
+/** Returns false when the project asks new users to confirm their address first. */
+export async function signUp(name: string, email: string, password: string): Promise<boolean> {
+  const { data, error } = await need().auth.signUp({
+    email: email.trim(),
+    password,
+    options: { data: { name: name.trim().slice(0, 40) }, emailRedirectTo: siteUrl() },
+  })
+  if (error) throw new Error(explain(error))
+  // With confirmations on, an address that already has an account comes back without identities.
+  if (data.user && data.user.identities?.length === 0) throw new Error('Bu e-postayla bir hesap var. Giriş yapın.')
+  return Boolean(data.session)
+}
+
+export async function sendReset(email: string) {
+  const { error } = await need().auth.resetPasswordForEmail(email.trim(), { redirectTo: siteUrl() })
+  if (error) throw new Error(explain(error))
+}
+
+export async function setNewPassword(password: string) {
+  const sb = need()
+  const { data, error } = await sb.auth.updateUser({ password })
+  if (error) throw new Error(explain(error))
+  if (data.user) {
+    set({ status: 'signedIn', userId: data.user.id, email: data.user.email ?? '', me: null })
+    void refreshMe()
+  }
+}
+
+export async function signOut() {
+  await need().auth.signOut()
+}
+
+export async function rename(name: string) {
+  const me = currentMe()
+  if (!me) return
+  const clean = name.trim().slice(0, 40)
+  const { error } = await need().from('profiles').update({ name: clean }).eq('id', me.id)
+  if (error) throw new Error(explain(error))
+  if (account.status === 'signedIn' && account.me) set({ ...account, me: { ...account.me, name: clean } })
+  setAuthor(clean || undefined)
+}
+
+/** Invites by code and asks the server to e-mail them; the invitation stands even if the e-mail does not go. */
+export async function invite(code: string): Promise<{ emailed: boolean }> {
+  const sb = need()
+  const { data, error } = await sb.rpc('invite', { target_code: code })
+  if (error) throw new Error(explain(error))
+  void refreshMe()
+  try {
+    const res = await sb.functions.invoke('invite-email', { body: { invitation: data } })
+    return { emailed: Boolean((res.data as { sent?: boolean } | null)?.sent) }
+  } catch {
+    return { emailed: false }
+  }
+}
+
+export async function respond(invitationId: string, accept: boolean) {
+  const { error } = await need().rpc('respond_invitation', { invitation_id: invitationId, accept })
+  if (error) throw new Error(explain(error))
+  await refreshMe()
+}
+
+export async function cancelInvite(invitationId: string) {
+  const { error } = await need().rpc('cancel_invitation', { invitation_id: invitationId })
+  if (error) throw new Error(explain(error))
+  await refreshMe()
+}
+
+export async function leaveCouple() {
+  const { error } = await need().rpc('leave_couple')
+  if (error) throw new Error(explain(error))
+  await refreshMe()
+}
+
+function siteUrl() {
+  return window.location.origin + window.location.pathname
+}

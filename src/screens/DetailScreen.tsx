@@ -4,7 +4,8 @@ import { Cover } from '../components/Cover'
 import { ROUTES } from '../components/Dock'
 import { IconBack, IconHeart, IconOut } from '../components/Icons'
 import { eventWhen } from '../lib/format'
-import { liveItems, removeItem, saveTrending, useStore } from '../lib/store'
+import { currentMe } from '../lib/account'
+import { liveItems, patchItem, removeItem, saveTrending, useStore } from '../lib/store'
 import { findEntry, loadCatalog, trendToItem } from '../lib/trending'
 import { KIND_LABEL, type Catalog, type Item, type TrendEntry } from '../lib/types'
 import { planFor } from '../lib/venues'
@@ -112,6 +113,23 @@ export function DetailScreen({ id, trending }: { id: string; trending: TrendingS
                   <IconHeart /> Beğen
                 </button>
               ))}
+            {saved?.doneAt ? (
+              currentMe()?.couple ? (
+                <a className="btn btn--ghost" href={ROUTES.done}>Yapılanlarda gör</a>
+              ) : (
+                <button className="btn btn--ghost" onClick={() => patchItem(saved.id, { doneAt: undefined })}>Yapıldı · geri al</button>
+              )
+            ) : (
+              <button
+                className="btn btn--ghost"
+                onClick={() => {
+                  const target = saved ?? saveTrending(item as TrendEntry)
+                  patchItem(target.id, { doneAt: Date.now() })
+                }}
+              >
+                Yaptık
+              </button>
+            )}
             {map && (
               <a className="btn btn--ghost" href={map.url} target="_blank" rel="noreferrer">
                 {item.kind === 'movie' ? 'Yakındaki sinemalar' : item.kind === 'activity' ? 'Yakında ara' : 'Haritada aç'} <IconOut />

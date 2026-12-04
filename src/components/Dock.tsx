@@ -1,6 +1,7 @@
-import { IconHeart, IconHome, IconPen, IconSettings, IconToday } from './Icons'
+import { useAccount } from '../lib/account'
+import { IconHeart, IconHome, IconPen, IconPhotos, IconSettings, IconToday } from './Icons'
 
-export type Route = 'home' | 'added' | 'liked' | 'settings' | 'detail'
+export type Route = 'home' | 'added' | 'liked' | 'done' | 'settings' | 'detail'
 
 /** The detail page is opened from a card; its address carries the entry's id after this prefix. */
 export const DETAIL_PREFIX = '#/detay/'
@@ -11,6 +12,7 @@ export const ROUTES: Record<Exclude<Route, 'detail'>, string> = {
   home: '#/',
   added: '#/eklediklerim',
   liked: '#/kaydettiklerim',
+  done: '#/yapilanlar',
   settings: '#/ayarlar',
 }
 
@@ -20,11 +22,17 @@ export const ROUTES: Record<Exclude<Route, 'detail'>, string> = {
  */
 export function Dock({ route, onPlay }: { route: Route; onPlay: () => void }) {
   const home = route === 'home'
+  const account = useAccount()
+  const me = account.status === 'signedIn' ? account.me : null
+  const pair = me?.couple ? [me.name, me.couple.partner.name].filter(Boolean).join(' & ') : ''
   return (
-    <nav className={`dock dock--${home ? 'center' : 'top'}`} aria-label="Ne Yapsak">
+    <nav className={`dock dock--${home ? 'center' : 'top'}${me?.couple ? ' dock--four' : ''}`} aria-label="Ne Yapsak">
       <a className="dock__brand" href={ROUTES.home} aria-label={home ? undefined : 'Ne Yapsak, ana ekran'}>
         {home ? (
-          <h1>Ne Yapsak</h1>
+          <span className="dock__titles">
+            <h1>Ne Yapsak</h1>
+            {pair && <span className="dock__pair">{pair}</span>}
+          </span>
         ) : (
           <>
             <span className="dock__home"><IconHome /></span>
@@ -42,6 +50,12 @@ export function Dock({ route, onPlay }: { route: Route; onPlay: () => void }) {
           <span className="dock__tile"><IconHeart /></span>
           <span className="dock__label">Kaydettiklerim</span>
         </a>
+        {me?.couple && (
+          <a className="dock__item" href={ROUTES.done} aria-current={route === 'done' ? 'page' : undefined}>
+            <span className="dock__tile"><IconPhotos /></span>
+            <span className="dock__label">Yapılanlar</span>
+          </a>
+        )}
         <button className="dock__item dock__item--play" onClick={onPlay}>
           <span className="dock__tile"><IconToday /></span>
           <span className="dock__label">Ne Yapsak</span>

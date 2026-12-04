@@ -3,3 +3,6 @@ dist
 .DS_Store
 .taste-skill
 *.local
+supabase/.temp
+supabase/.branches
+.env

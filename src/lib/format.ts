@@ -1,5 +1,6 @@
 const dayTime = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 const dayOnly = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long' })
+const longDay = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 const timeOnly = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit' })
 
 export function eventWhen(iso?: string): string {
@@ -23,4 +24,10 @@ export function ago(at: number): string {
   if (days === 1) return 'Dün'
   if (days < 7) return `${days} gün önce`
   return dayOnly.format(new Date(at))
+}
+
+/** "4 Aralık 2026" */
+export function longDate(at: number | string): string {
+  const d = new Date(at)
+  return Number.isNaN(d.getTime()) ? '' : longDay.format(d)
 }

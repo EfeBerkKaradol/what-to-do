@@ -1,6 +1,6 @@
 # Ne Yapsak
 
-İki kişi için "bugün ne yapsak?" uygulaması. Yapmak istediğiniz aktiviteleri, gitmek istediğiniz mekanları, izleyeceğiniz film ve dizileri kaydedersiniz; karar günü geldiğinde uygulama desteyi önünüze koyar:
+İki kişi için "bugün ne yapsak?" uygulaması. Herkes kendi hesabıyla girer, eşini koduyla davet eder; kabul edilince ikisi tek bir ortak listeyi paylaşır. Yapmak istediğiniz aktiviteleri, gitmek istediğiniz mekanları, izleyeceğiniz film ve dizileri kaydedersiniz; karar günü geldiğinde uygulama desteyi önünüze koyar:
 
 Açılışta nokta nokta bir alan, üzerinde sol üstten sağ alta durmadan akan büyük piksel ikonlar ve ortada, macOS Dock'u gibi buzlu camdan bir gezinme çubuğu karşılar; bir sayfaya girildiğinde aynı çubuk üste çıkar.
 
@@ -53,18 +53,38 @@ Film ve dizilerde afiş (TMDB), etkinliklerde Biletix görseli, 10 parkta Wikipe
 
 TMDB kullanmak için (isteğe bağlı, ücretsiz): themoviedb.org'dan bir API anahtarı alın ve depoda **Settings → Secrets and variables → Actions** altına `TMDB_API_KEY` adıyla ekleyin.
 
-## Ortak liste
+## Hesaplar ve eşleşme
 
-Şimdilik kişiye özel liste yok: siteyi açan herkes aynı listeyi görür ve değiştirebilir. Liste, anahtar gerektirmeyen herkese açık bir JSON deposunda (extendsclass.com) tek dosya olarak durur; uygulama açılışta, sekmeye dönüldüğünde ve her değişiklikten hemen sonra okuyup birleştirir ve geri yazar.
+Site artık giriş ister. İlk açılışta giriş ekranı gelir; hesabı olmayan aynı ekrandan **Kaydol** ile ad, e-posta ve şifre yazıp doğrudan içeri girer.
 
-Bilinmesi gerekenler:
+- **Kullanıcı kodu.** Her hesabın altı haneli bir kodu var (ör. `K7M2QX`; O/0, I/1 gibi karışan harfler yok). Ayarlar → Hesabın'da görünür, tek dokunuşla kopyalanır.
+- **Davet.** Ayarlar → Eşleş'te karşı tarafın kodunu yazıp **Davet et**. Karşı tarafa e-posta gider ve siteye girdiğinde her sayfanın altında "… seni eşleşmeye davet etti · Kabul et / Reddet" bildirimi çıkar. Bildirim, sayfa açıkken de anında gelir.
+- **Çift.** Kabul edilince çift kurulur: ikisinin listesi tek bir ortak listede birleşir, ana ekranda iki isim görünür, biri bir şey eklediğinde diğerinin ekranına hemen düşer. Bir kişinin aynı anda tek eşleşmesi olur; kabul edilen davetle birlikte ikisinin diğer bekleyen davetleri düşer.
+- **Yapılanlar.** Eşleşince üstteki çubukta açılır. Eklediklerim'de, detay sayfasında ya da Ne Yapsak'ın kazanan ekranında **Yaptık** denen her şey burada, yapıldığı tarihe göre listelenir. Her birinin altına fotoğraf ve video eklenir; fotoğraflar yüklenmeden önce 2048 piksele küçültülür, videolar en çok 50 MB olabilir. Dosyalar Supabase Storage'da özel `memories` klasöründe durur ve yalnızca çiftin iki kişisi görebilir; açılışta bir saatlik imzalı bağlantı kullanılır. Ücretsiz katmanda toplam alan 1 GB.
+- **Eşleşmeyi bitirmek.** Ayarlar → Eşleşme → Eşleşmeyi bitir. Ortak listenin son hali ikisinin kendi listesine kopyalanır. Yapılanlar'a eklenen fotoğraf ve videolar silinir.
+- **Kurallar.** Kendini davet edemezsin, aynı kişiye ikinci davet gönderemezsin, eşleşmiş birini davet edemezsin, günde en çok 10 davet. Kimse kendi listesi (ya da çiftinin listesi) dışında bir listeyi, eşi dışında birinin profilini göremez. E-posta adresleri hiçbir zaman başka bir kullanıcıya gösterilmez.
 
-- Bağlantıyı bilen herkes listeye ekleyebilir ve silebilir. Kişisel bir şey yazmayın.
-- Depo üçüncü bir tarafa ait ve garanti vermiyor; yanıt vermezse kayıtlar o cihazda kalır ve bağlantı gelince eşitlenir.
-- Dosya yaklaşık 85 kB ile sınırlı (birkaç yüz kayıt).
-- İki kişi aynı saniyede yazarsa biri diğerinin üzerine yazar; kaybeden cihaz kayıtlarını bir sonraki eşitlemede geri koyar.
+Eski herkese açık listeyi kullanan bir cihazda ilk giriş yapıldığında, o cihazdaki kayıtlar giriş yapan hesabın listesine aktarılır.
 
-Kalıcı bir çözüme (hesaplı bir veritabanı, kişiye ya da çifte özel listeler) geçmek için değişecek tek yer `src/lib/sync.ts` içindeki `pull` ve `push`.
+### Kurulum (bir kerelik)
+
+Veritabanı ve giriş için [Supabase](https://supabase.com), davet e-postası için Gmail kullanılır; ikisi de ücretsiz.
+
+1. **Proje.** supabase.com'da yeni bir proje açın.
+2. **Tablolar.** SQL Editor'de `supabase/migrations/` içindeki iki dosyayı sırayla (`…000000_accounts_and_couples.sql`, sonra `…010000_done_media.sql`) çalıştırın (ya da Supabase CLI ile `supabase link` + `supabase db push`).
+3. **Giriş ayarları.** Authentication → Sign In / Providers → Email:
+   - Kaydolan doğrudan içeri girsin diye **Confirm email** kapalı olsun. Açık bırakırsanız uygulama "e-postanızdaki bağlantıya tıklayın" der; bu da çalışır.
+   - Authentication → URL Configuration → **Site URL**: `https://<kullanıcı>.github.io/what-to-do/`; **Redirect URLs**'e aynı adresi ve geliştirme için `http://localhost:5183/` ekleyin (şifre yenileme bağlantısı buraya döner).
+4. **Site.** Project Settings → API'den proje adresini ve `anon`/publishable anahtarı alın.
+   - Yerelde: `.env.example` dosyasını `.env.local` olarak kopyalayıp doldurun.
+   - GitHub'da: Settings → Secrets and variables → Actions → **Variables** altına `SUPABASE_URL` ve `SUPABASE_ANON_KEY`. (Bu anahtar tarayıcı için yapılmıştır; erişimi veritabanındaki kurallar sınırlar. `service_role` anahtarını asla buraya koymayın.)
+5. **Davet e-postası (ücretsiz, Gmail ile).** `supabase/functions/invite-email` fonksiyonu daveti sizin Gmail adresinizden gönderir (günde yaklaşık 500 e-posta sınırı).
+   - Google hesabında iki adımlı doğrulamayı açın, sonra myaccount.google.com/apppasswords adresinden bir **uygulama şifresi** oluşturun (16 harf).
+   - Supabase → Edge Functions → **Deploy a new function** → Via Editor; adı `invite-email`, içerik `supabase/functions/invite-email/index.ts`. (CLI ile: `supabase functions deploy invite-email`.)
+   - Supabase → Edge Functions → **Secrets**: `GMAIL_USER` (Gmail adresiniz), `GMAIL_APP_PASSWORD` (uygulama şifresi), `SITE_URL` (`https://<kullanıcı>.github.io/what-to-do/`).
+   Bu adım yapılmasa da davetler çalışır, yalnızca e-posta gitmez; karşı taraf daveti siteye girince görür.
+
+Supabase'in kendi e-postaları (şifre yenileme, açıksa kayıt onayı) yerleşik sunucusuyla saatte birkaç taneyle sınırlıdır; çok kullanılırsa Authentication → SMTP'den aynı Gmail adresini ve uygulama şifresini (`smtp.gmail.com`, port 465) bağlayabilirsiniz.
 
 ## Yakındaki mekanlar
 
@@ -76,9 +96,12 @@ Kazanan ekranındaki "Yakınımdaki mekanları adıyla göster" düğmesi konum 
 scripts/fetch-trending.mjs   haftalık revaçta listesi
 src/lib/tournament.ts        eleme (o mu, bu mu) mantığı
 src/lib/merge.ts             cihazdaki listeyle ortak listeyi birleştirme
-src/lib/sync.ts              ortak listeyle eşitleme
+src/lib/account.ts           giriş, kullanıcı kodu, davet ve eşleşme
+src/lib/sync.ts              listeyi veritabanıyla eşitleme (sürüm kontrollü, anlık)
+supabase/migrations/         tablolar, erişim kuralları, davet ve eşleşme fonksiyonları
+supabase/functions/          davet e-postası
 src/lib/venues.ts            mekan önerileri ve harita bağlantıları
 src/components/PixelField.tsx açılıştaki nokta alanı ve piksel ikonlar
 src/components/Dock.tsx      buzlu cam gezinme çubuğu
-src/screens/                 Eklediklerim, Kaydettiklerim, Ayarlar ve seçim akışı
+src/screens/                 Giriş, Eklediklerim, Kaydettiklerim, Ayarlar ve seçim akışı
 ```

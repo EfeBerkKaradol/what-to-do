@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { DETAIL_PREFIX, Dock, ROUTES, type Route } from './components/Dock'
+import { InviteBanner } from './components/InviteBanner'
 import { PixelField } from './components/PixelField'
+import { startAccount, useAccount } from './lib/account'
 import { getSyncStatus, startAutoSync, subscribeSync } from './lib/sync'
 import { liveItems, useStore } from './lib/store'
 import { loadTrending } from './lib/trending'
 import type { Item, Trending } from './lib/types'
 import { AddedScreen } from './screens/AddedScreen'
+import { AuthScreen, SetupNotice } from './screens/AuthScreen'
 import { DetailScreen } from './screens/DetailScreen'
+import { DoneScreen } from './screens/DoneScreen'
 import { LikedScreen } from './screens/LikedScreen'
 import { Session } from './screens/Session'
 import { SettingsScreen } from './screens/SettingsScreen'
@@ -37,6 +41,22 @@ export function useSyncStatus() {
 }
 
 export default function App() {
+  const account = useAccount()
+
+  useEffect(() => startAccount(), [])
+
+  if (account.status === 'signedIn') return <Site />
+  return (
+    <>
+      <PixelField active />
+      {account.status === 'unconfigured' && <SetupNotice />}
+      {account.status === 'signedOut' && <AuthScreen />}
+      {account.status === 'recovery' && <AuthScreen recovery />}
+    </>
+  )
+}
+
+function Site() {
   const { doc, settings } = useStore()
   const [place, setPlace] = useState<Place>(placeFromHash)
   const route = place.route
@@ -67,10 +87,12 @@ export default function App() {
     <>
       <PixelField active={route === 'home' && !playing} />
       <Dock route={route} onPlay={() => setPlaying(true)} />
+      {route !== 'settings' && !playing && <InviteBanner />}
       {route !== 'home' && (
         <main className="canvas" key={route + (place.id ?? '')}>
           {route === 'added' && <AddedScreen />}
           {route === 'liked' && <LikedScreen trending={trending} />}
+          {route === 'done' && <DoneScreen />}
           {route === 'settings' && <SettingsScreen trending={trending} />}
           {route === 'detail' && place.id && <DetailScreen id={place.id} trending={trending} />}
         </main>

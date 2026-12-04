@@ -1,13 +1,12 @@
-import { emptyDoc, fingerprint, mergeDocs, normalizeDoc } from './merge'
-import { getState, onLocalChange, replaceDoc, updateSettings } from './store'
+import type { RealtimeChannel } from '@supabase/supabase-js'
+import { fingerprint, mergeDocs, normalizeDoc } from './merge'
+import { getState, onListChange, onLocalChange, replaceDoc, updateSettings } from './store'
+import { supabase } from './supabase'
 import type { Doc } from './types'
 
-// One shared list for everyone who opens the site: a single JSON document in an
-// anonymous, keyless store. Anyone with the link reads and writes the same list.
-// The store is a stop-gap; swapping it means replacing pull() and push() below.
-const STORE = 'https://extendsclass.com/api/json-storage/bin'
-/** The store refuses documents a little under 95 kB. */
-const MAX_BYTES = 85_000
+// Each account works on one list in the database: its own, or the couple's once paired.
+// Row-level rules let a person read and write only that list.
+const MAX_BYTES = 900_000
 const TOMBSTONE_DAYS = 30
 
 export type SyncStatus =
@@ -35,31 +34,34 @@ function setStatus(next: SyncStatus) {
 
 class SyncError extends Error {}
 
-function endpoint(bin: string) {
-  return `${STORE}/${encodeURIComponent(bin)}`
+/** Someone else wrote between our read and our write; read again and merge. */
+class Conflict extends Error {}
+
+interface Remote {
+  doc: Doc
+  version: number
 }
 
-async function pull(bin: string): Promise<Doc> {
-  const res = await fetch(`${endpoint(bin)}?t=${Date.now()}`, { cache: 'no-store' })
-  if (res.status === 404) return emptyDoc()
-  if (!res.ok) throw new SyncError(`Ortak liste okunamadı (${res.status}).`)
-  // The store appends a page of its own markup after the JSON; keep only the document.
-  const text = await res.text()
-  const cut = text.search(/<!doctype|<html/i)
-  try {
-    return normalizeDoc(JSON.parse(cut >= 0 ? text.slice(0, cut) : text))
-  } catch {
-    throw new SyncError('Ortak liste dosyası okunamıyor.')
-  }
+async function pull(listId: string): Promise<Remote> {
+  const { data, error } = await supabase!.from('lists').select('doc, version').eq('id', listId).maybeSingle()
+  if (error) throw new SyncError('Liste okunamadı.')
+  if (!data) throw new SyncError('Liste bulunamadı.')
+  return { doc: normalizeDoc(data.doc), version: data.version as number }
 }
 
-async function push(bin: string, doc: Doc): Promise<void> {
-  const body = JSON.stringify(doc)
-  if (new Blob([body]).size > MAX_BYTES) {
-    throw new SyncError('Ortak liste doldu. Yapılanları ya da eski kayıtları silin.')
+async function push(listId: string, doc: Doc, version: number): Promise<void> {
+  if (new Blob([JSON.stringify(doc)]).size > MAX_BYTES) {
+    throw new SyncError('Liste doldu. Yapılanları ya da eski kayıtları silin.')
   }
-  const res = await fetch(endpoint(bin), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body })
-  if (!res.ok) throw new SyncError(`Ortak liste kaydedilemedi (${res.status}).`)
+  // Written only if nobody else wrote since we read it.
+  const { data, error } = await supabase!
+    .from('lists')
+    .update({ doc, version: version + 1 })
+    .eq('id', listId)
+    .eq('version', version)
+    .select('version')
+  if (error) throw new SyncError('Liste kaydedilemedi.')
+  if (!data?.length) throw new Conflict()
 }
 
 /** Deletes are kept as markers so they reach every device; after a month they are dropped. */
@@ -87,20 +89,27 @@ export function syncNow(): Promise<void> {
 }
 
 async function run(): Promise<void> {
-  const bin = getState().settings.shared.bin
-  if (!bin) {
+  const listId = getState().listId
+  if (!supabase || !listId) {
     setStatus({ state: 'off' })
     return
   }
   setStatus({ state: 'syncing' })
   try {
-    // Read, merge item by item, write back. The store has no version check, so if two
-    // people write in the same second one write wins; the loser still holds its items
-    // and puts them back on its next sync.
-    const remote = await pull(bin)
-    const merged = compact(mergeDocs(getState().doc, remote))
-    if (fingerprint(merged) !== fingerprint(getState().doc)) replaceDoc(merged)
-    if (fingerprint(merged) !== fingerprint(remote)) await push(bin, merged)
+    for (let attempt = 0; ; attempt++) {
+      const remote = await pull(listId)
+      // Signed out or switched lists while reading: the next run picks up the new one.
+      if (getState().listId !== listId) return
+      const merged = compact(mergeDocs(getState().doc, remote.doc))
+      if (fingerprint(merged) !== fingerprint(getState().doc)) replaceDoc(merged)
+      if (fingerprint(merged) === fingerprint(remote.doc)) break
+      try {
+        await push(listId, merged, remote.version)
+        break
+      } catch (err) {
+        if (!(err instanceof Conflict) || attempt >= 4) throw err
+      }
+    }
     const at = Date.now()
     updateSettings({ lastSync: at })
     setStatus({ state: 'idle', at })
@@ -112,12 +121,33 @@ async function run(): Promise<void> {
   }
 }
 
+// The partner's edits arrive as soon as they are saved.
+let channel: RealtimeChannel | null = null
+let channelFor: string | null = null
+
+function watchList() {
+  const listId = getState().listId
+  if (!supabase || channelFor === listId) return
+  if (channel) void supabase.removeChannel(channel)
+  channel = null
+  channelFor = listId
+  if (!listId) return
+  channel = supabase
+    .channel(`list:${listId}`)
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'lists', filter: `id=eq.${listId}` }, () => void syncNow())
+    .subscribe()
+}
+
 let started = false
 
 /** Sync on start, when the tab comes back, and shortly after each local edit. */
 export function startAutoSync() {
   if (started) return
   started = true
+  onListChange(() => {
+    watchList()
+    void syncNow()
+  })
   let timer: ReturnType<typeof setTimeout> | undefined
   onLocalChange(() => {
     clearTimeout(timer)
@@ -126,5 +156,6 @@ export function startAutoSync() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') void syncNow()
   })
+  watchList()
   void syncNow()
 }

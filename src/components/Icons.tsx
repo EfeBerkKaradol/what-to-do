@@ -51,3 +51,9 @@ export const IconHome = () => (
 export const IconBack = () => (
   <svg {...base}><path d="M14 6l-6 6 6 6" /></svg>
 )
+export const IconPlay = () => (
+  <svg {...base} width={20} height={20} fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5z" /></svg>
+)
+export const IconPhotos = () => (
+  <svg {...base}><rect x="3.5" y="5" width="17" height="14" rx="2.5" /><path d="M3.5 16l4.5-4.5 4 4 2.5-2.5 6 6" /><circle cx="15.5" cy="9.5" r="1.5" /></svg>
+)

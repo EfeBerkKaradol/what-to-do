@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Cover } from '../components/Cover'
+import { ROUTES } from '../components/Dock'
 import { IconClose, IconOut, IconUndo } from '../components/Icons'
 import { ItemRow } from '../components/ItemRow'
+import { currentMe } from '../lib/account'
 import { eventWhen } from '../lib/format'
 import { patchItem, recordWin, saveTrending, updateSettings, useStore } from '../lib/store'
 import { catalogPicks, loadCatalog, trendToItem, weeklyPool } from '../lib/trending'
@@ -483,7 +485,11 @@ function ResultStage({ winner, others, onRestart, onClose }: { winner: Item; oth
             {winner.source === 'trending' && !savedCopy && (
               <button className="btn btn--ghost" onClick={() => saveTrending(winner)}>Listeye kaydet</button>
             )}
-            <button className="btn btn--ghost" disabled={isDone} onClick={markDone}>{isDone ? 'Yapıldı olarak işaretlendi' : 'Yaptık'}</button>
+            {isDone && currentMe()?.couple ? (
+              <a className="btn btn--ghost" href={ROUTES.done} onClick={onClose}>Yapılanlara fotoğraf ekle</a>
+            ) : (
+              <button className="btn btn--ghost" disabled={isDone} onClick={markDone}>{isDone ? 'Yapıldı olarak işaretlendi' : 'Yaptık'}</button>
+            )}
           </div>
 
           {others.length > 0 && (

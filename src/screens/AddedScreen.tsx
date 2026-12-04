@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useSyncStatus } from '../App'
 import { AddSheet } from '../components/AddSheet'
+import { currentMe } from '../lib/account'
 import { Cover } from '../components/Cover'
+import { ROUTES } from '../components/Dock'
 import { IconChevron, IconOut, IconPlus } from '../components/Icons'
 import { subline } from '../components/ItemRow'
 import { ago, stamp } from '../lib/format'
@@ -15,8 +17,11 @@ export function syncLine(status: ReturnType<typeof useSyncStatus>): string {
   switch (status.state) {
     case 'syncing':
       return 'Eşitleniyor'
-    case 'idle':
-      return `Herkesle ortak liste · eşitlendi ${stamp(status.at)}`
+    case 'idle': {
+      const partner = currentMe()?.couple?.partner
+      const whose = partner ? (partner.name ? `${partner.name} ile ortak liste` : 'Eşinle ortak liste') : 'Yalnızca senin listen'
+      return `${whose} · eşitlendi ${stamp(status.at)}`
+    }
     case 'error':
       return status.message
     default:
@@ -102,7 +107,10 @@ function ListRow({ item, open, onToggle }: { item: Item; open: boolean; onToggle
           <p className="item__meta">{item.doneAt ? `Yapıldı: ${ago(item.doneAt)} · ` : ''}{added}</p>
           <div className="item__actions">
             {item.doneAt ? (
-              <button className="btn btn--ghost btn--small" onClick={() => patchItem(item.id, { doneAt: undefined })}>Listeye geri al</button>
+              <>
+                {currentMe()?.couple && <a className="btn btn--ghost btn--small" href={ROUTES.done}>Fotoğraf ekle</a>}
+                <button className="btn btn--ghost btn--small" onClick={() => patchItem(item.id, { doneAt: undefined })}>Listeye geri al</button>
+              </>
             ) : (
               <button className="btn btn--ghost btn--small" onClick={() => patchItem(item.id, { doneAt: Date.now() })}>Yaptık</button>
             )}
