@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { setActiveList, setAuthor } from './store'
+import { isNative, SITE_URL } from './platform'
 import { supabase } from './supabase'
 import type { Tastes } from './taste'
 import { applyTheme, getTheme, sameTheme, setPartnerTheme, type Theme } from './theme'
@@ -402,6 +403,8 @@ export async function leaveCouple() {
   await refreshMe()
 }
 
+/** Where e-mail links land: this page on the web, the published site from the app. */
 function siteUrl() {
+  if (isNative) return SITE_URL
   return window.location.origin + window.location.pathname
 }

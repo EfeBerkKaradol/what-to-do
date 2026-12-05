@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import type { TrendingState } from '../App'
 import { detailHref } from '../components/Dock'
+import { openSurprise } from '../components/Surprise'
 import { TasteQuiz } from '../components/TasteQuiz'
 import { useAccount } from '../lib/account'
 import { stamp } from '../lib/format'
@@ -65,6 +66,14 @@ export function ForYou({
           {profile && <SharedChips profile={profile} />}
         </section>
       )}
+
+      <button className="panel surprise-cta" onClick={openSurprise}>
+        <span className="surprise-cta__mark" aria-hidden>✦</span>
+        <span>
+          <b>Şaşırt beni</b>
+          <span>Günde bir kez, zevkinize göre sıra dışı tek bir etkinlik.</span>
+        </span>
+      </button>
 
       <IdeasPanel
         listId={me?.listId ?? null}

@@ -1,10 +1,11 @@
+import { fetchData } from './platform'
 import { shuffle } from './tournament'
 import type { Catalog, Item, Trending, TrendEntry } from './types'
 
 export const TRENDING_COUNT = 10
 
 export async function loadTrending(): Promise<Trending> {
-  const res = await fetch(`./trending.json?d=${new Date().toISOString().slice(0, 13)}`)
+  const res = await fetchData('trending.json')
   if (!res.ok) throw new Error(`trending ${res.status}`)
   return (await res.json()) as Trending
 }
@@ -13,7 +14,7 @@ let catalog: Promise<Catalog> | null = null
 
 /** The category catalogue is a few hundred entries, so it is fetched once and only when asked for. */
 export function loadCatalog(): Promise<Catalog> {
-  catalog ??= fetch(`./catalog.json?d=${new Date().toISOString().slice(0, 13)}`)
+  catalog ??= fetchData('catalog.json')
     .then((res) => {
       if (!res.ok) throw new Error(`catalog ${res.status}`)
       return res.json() as Promise<Catalog>

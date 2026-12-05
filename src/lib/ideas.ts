@@ -43,6 +43,7 @@ export function useIdeas(listId: string | null): [State, () => void] {
         .from('ideas')
         .select('*')
         .eq('list_id', listId)
+        .eq('mode', 'ideas')
         .order('created_at', { ascending: false })
         .limit(10)
       if (!alive) return
@@ -67,11 +68,27 @@ export function usedToday(sets: IdeaSet[], now = Date.now()): number {
   return sets.filter((s) => now - new Date(s.created_at).getTime() < 24 * 3600 * 1000).length
 }
 
-export async function askIdeas(input: { region: string; city: string; wish: string; events: TrendEntry[] }): Promise<IdeaSet> {
+interface AskInput {
+  region: string
+  city: string
+  wish: string
+  events: TrendEntry[]
+}
+
+export function askIdeas(input: AskInput): Promise<IdeaSet> {
+  return ask(input, 'ideas')
+}
+
+/** "Şaşırt beni": one unusual idea a day; a second press the same day returns that day's one. */
+export function askSurprise(input: Omit<AskInput, 'wish'>): Promise<IdeaSet> {
+  return ask({ ...input, wish: '' }, 'surprise')
+}
+
+async function ask(input: AskInput, mode: 'ideas' | 'surprise'): Promise<IdeaSet> {
   if (!supabase) throw new Error('Supabase ayarlanmadı.')
   const events = input.events.slice(0, 20).map((e) => ({ id: e.id, title: e.title, meta: e.meta, venue: e.venue, when: e.when }))
   const { data, error } = await supabase.functions.invoke('suggest', {
-    body: { region: input.region, city: input.city, wish: input.wish.trim().slice(0, 200), events },
+    body: { mode, region: input.region, city: input.city, wish: input.wish.trim().slice(0, 200), events },
   })
   if (error) {
     // A function that was never deployed answers 404.
@@ -82,4 +99,46 @@ export async function askIdeas(input: { region: string; city: string; wish: stri
   const body = data as { set?: IdeaSet; message?: string } | null
   if (!body?.set) throw new Error(body?.message ?? 'Öneriler alınamadı. Yeniden deneyin.')
   return body.set
+}
+
+/** Start of today in Istanbul, as an ISO time; the surprise allowance resets then. */
+export function istanbulDayStart(now = Date.now()): string {
+  const local = new Date(now + 3 * 3600 * 1000)
+  return new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - 3 * 3600 * 1000).toISOString()
+}
+
+type SurpriseState = { status: 'loading' | 'error' } | { status: 'ready'; today: IdeaSet | null }
+
+/** Today's surprise for the list, if someone already asked; live, so the partner's shows up too. */
+export function useTodaySurprise(listId: string | null): [SurpriseState, (set: IdeaSet) => void] {
+  const [state, setState] = useState<SurpriseState>({ status: 'loading' })
+
+  useEffect(() => {
+    if (!supabase || !listId) return
+    const sb = supabase
+    let alive = true
+    const load = async () => {
+      const { data, error } = await sb
+        .from('ideas')
+        .select('*')
+        .eq('list_id', listId)
+        .eq('mode', 'surprise')
+        .gte('created_at', istanbulDayStart())
+        .order('created_at', { ascending: false })
+        .limit(1)
+      if (!alive) return
+      setState(error ? { status: 'error' } : { status: 'ready', today: (data?.[0] as IdeaSet | undefined) ?? null })
+    }
+    void load()
+    const channel: RealtimeChannel = sb
+      .channel(`surprise:${listId}`)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'ideas', filter: `list_id=eq.${listId}` }, () => void load())
+      .subscribe()
+    return () => {
+      alive = false
+      void sb.removeChannel(channel)
+    }
+  }, [listId])
+
+  return [state, (set) => setState({ status: 'ready', today: set })]
 }

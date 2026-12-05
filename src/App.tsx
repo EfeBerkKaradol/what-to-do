@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { DETAIL_PREFIX, Dock, ROUTES, type Route } from './components/Dock'
 import { InviteBanner } from './components/InviteBanner'
 import { PixelField } from './components/PixelField'
+import { Surprise } from './components/Surprise'
 import { TasteQuiz } from './components/TasteQuiz'
 import { startAccount, useAccount } from './lib/account'
 import { getSyncStatus, startAutoSync, subscribeSync } from './lib/sync'
@@ -117,6 +118,7 @@ function Site() {
           onClose={() => setPlaying(false)}
         />
       )}
+      <Surprise trending={trending.status === 'ready' ? trending.data : null} region={settings.region} />
       {quizDue && !playing && <TasteQuiz partnerName={me?.couple?.partner.name} onClose={closeQuiz} />}
     </>
   )

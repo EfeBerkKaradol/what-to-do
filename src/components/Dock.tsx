@@ -1,5 +1,6 @@
 import { coupleTitle, useAccount } from '../lib/account'
 import { Avatar } from './Avatar'
+import { openSurprise } from './Surprise'
 import { IconHeart, IconHome, IconPen, IconPhotos, IconSettings, IconToday } from './Icons'
 
 export type Route = 'home' | 'added' | 'liked' | 'done' | 'settings' | 'detail'
@@ -77,6 +78,11 @@ export function Dock({ route, onPlay }: { route: Route; onPlay: () => void }) {
           <span className="dock__label">Ayarlar</span>
         </a>
       </div>
+      {home && (
+        <button className="dock__surprise" onClick={openSurprise}>
+          <span aria-hidden>✦</span> Şaşırt beni
+        </button>
+      )}
     </nav>
   )
 }

@@ -5,12 +5,16 @@
 //   ANTHROPIC_API_KEY   Claude Console'da (platform.claude.com) oluşturulan API anahtarı
 //
 // Yapay zekâya isim, e-posta ya da kod gitmez; yalnızca test cevapları, liste başlıkları,
-// şehir ve tarih gider. Her liste için 24 saatte en çok DAILY_LIMIT tur yapılır.
+// şehir ve tarih gider. Her liste için 24 saatte en çok DAILY_LIMIT öneri turu yapılır.
+//
+// mode: 'surprise' ("Şaşırt beni") tek, sıra dışı bir öneri ister; her liste İstanbul
+// saatiyle günde bir kez alabilir. O gün zaten alındıysa aynı sürpriz geri döner.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import Anthropic from 'npm:@anthropic-ai/sdk@1'
 
 const MODEL = 'claude-haiku-5-5'
 const DAILY_LIMIT = 5
+const SURPRISE_PER_DAY = 1
 const KINDS = ['activity', 'place', 'movie', 'series', 'event'] as const
 
 const cors = {
@@ -86,7 +90,7 @@ function season(month: number): string {
 const SYSTEM = `Sen "Ne Yapsak" uygulamasının öneri asistanısın. Bir çifte (bazen tek kişiye) birlikte yapabilecekleri yaratıcı, somut ve hemen uygulanabilir fikirler önerirsin. Bütün metinleri Türkçe yaz.
 
 Kurallar:
-- Tam 8 öneri ver. En az 5'i aktivite ya da mekan (kind: activity ya da place) olsun; film ve dizi toplamda en çok 2; etkinlik (kind: event) en çok 2.
+- Kaç öneri vereceğin ve ne tür olacakları kullanıcı mesajında yazar.
 - Etkinlik önerecek olursan yalnızca "Yaklaşan etkinlikler" listesinden seç ve ref alanına o etkinliğin id'sini aynen yaz. Diğer bütün önerilerde ref boş metin olsun. Etkinlik, tarih ya da fiyat uydurma.
 - Öncelik ikisinin de sevdiği şeylerde. Birinin sevip diğerinin hakkında bir şey söylemediği şeylerle küçük sürprizler yapabilirsin. "Uzak durmak istedikleri" arasındaki hiçbir şeyi önerme.
 - Bütçeye, macera seviyesine, şehre, mevsime ve haftanın gününe uy. Kış akşamı için açık havada piknik önerme gibi.
@@ -105,6 +109,15 @@ Alanlar:
 - note: tek cümle, en çok 120 karakter: neden ikinize uygun.
 - about: iki üç cümle, en çok 300 karakter: nasıl yapılır.
 - ref: yukarıdaki kurala göre.`
+
+const IDEAS_ASK = `Bu bilgilere göre tam 8 öneri hazırla. En az 5'i aktivite ya da mekan (kind: activity ya da place) olsun; film ve dizi toplamda en çok 2; etkinlik (kind: event) en çok 2.`
+
+const SURPRISE_ASK = `Bu bilgilere göre "Şaşırt beni" için TEK bir öneri hazırla (ideas dizisinde tam 1 öğe).
+- Sıra dışı olsun: muhtemelen daha önce hiç yapmadıkları, akla ilk gelmeyecek, anlatınca "bunu hiç düşünmemiştik" dedirtecek bir şey.
+- Yine de ikisinin zevkine bir yerden dokunsun ve bugün ya da bu hafta gerçekten yapılabilsin; bütçeye, mevsime ve şehre uysun.
+- Tehlikeli, yasa dışı ya da birini rahatsız edecek bir şey olmasın; "uzak durmak istedikleri"ni yine önerme.
+- Kind çoğunlukla activity ya da place olsun; film, dizi ya da listedeki gerçek bir etkinlik ancak gerçekten sürprizliyse.
+- about alanında nasıl yapılacağını adım adım ve heyecan verici anlat; en çok 400 karakter.`
 
 const SCHEMA = {
   type: 'object',
@@ -145,12 +158,13 @@ Deno.serve(async (req) => {
   const user = userData.user
   if (!user) return json({ error: 'auth' }, 401)
 
-  let body: { region?: unknown; city?: unknown; wish?: unknown; events?: unknown }
+  let body: { region?: unknown; city?: unknown; wish?: unknown; events?: unknown; mode?: unknown }
   try {
     body = await req.json()
   } catch {
     return json({ error: 'body' }, 400)
   }
+  const surprise = body.mode === 'surprise'
   const region = clip(body.region, 20)
   const city = clip(body.city, 40)
   const wish = clip(body.wish, 200)
@@ -172,10 +186,30 @@ Deno.serve(async (req) => {
   const { data: list } = await asUser.from('lists').select('doc').eq('id', listId).maybeSingle()
 
   const admin = createClient(url, service, { auth: { persistSession: false } })
-  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
-  const { count } = await admin.from('ideas').select('id', { count: 'exact', head: true }).eq('list_id', listId).gte('created_at', since)
-  if ((count ?? 0) >= DAILY_LIMIT) {
-    return fail('limit', `Bugünlük ${DAILY_LIMIT} öneri turunu kullandınız. Yarın yeniden deneyin.`)
+  if (surprise) {
+    // İstanbul'da bugünün başı (UTC+3, yaz saati yok).
+    const istanbulNow = new Date(Date.now() + 3 * 3600 * 1000)
+    const dayStart = new Date(Date.UTC(istanbulNow.getUTCFullYear(), istanbulNow.getUTCMonth(), istanbulNow.getUTCDate()) - 3 * 3600 * 1000)
+    const { data: today } = await admin
+      .from('ideas')
+      .select()
+      .eq('list_id', listId)
+      .eq('mode', 'surprise')
+      .gte('created_at', dayStart.toISOString())
+      .order('created_at', { ascending: false })
+      .limit(SURPRISE_PER_DAY)
+    if ((today?.length ?? 0) >= SURPRISE_PER_DAY) return json({ set: today![0], again: true })
+  } else {
+    const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
+    const { count } = await admin
+      .from('ideas')
+      .select('id', { count: 'exact', head: true })
+      .eq('list_id', listId)
+      .eq('mode', 'ideas')
+      .gte('created_at', since)
+    if ((count ?? 0) >= DAILY_LIMIT) {
+      return fail('limit', `Bugünlük ${DAILY_LIMIT} öneri turunu kullandınız. Yarın yeniden deneyin.`)
+    }
   }
 
   const people = [describeTastes(state.tastes), state.couple ? describeTastes(state.couple.partner?.tastes) : null].filter(Boolean)
@@ -208,7 +242,7 @@ Deno.serve(async (req) => {
       messages: [
         {
           role: 'user',
-          content: `Bu bilgilere göre 8 öneri hazırla.\n\n<bilgiler>\n${JSON.stringify(context, null, 1)}\n</bilgiler>`,
+          content: `${surprise ? SURPRISE_ASK : IDEAS_ASK}\n\n<bilgiler>\n${JSON.stringify(context, null, 1)}\n</bilgiler>`,
         },
       ],
     })
@@ -234,7 +268,7 @@ Deno.serve(async (req) => {
 
   const known = new Set(events.map((e) => e.id))
   const clean = ideas
-    .slice(0, 10)
+    .slice(0, surprise ? 1 : 10)
     .map((raw) => {
       const i = raw as Record<string, unknown>
       const kind = KINDS.includes(i.kind as (typeof KINDS)[number]) ? (i.kind as string) : 'activity'
@@ -244,7 +278,7 @@ Deno.serve(async (req) => {
         kind,
         meta: clip(i.meta, 70),
         note: clip(i.note, 200),
-        about: clip(i.about, 500),
+        about: clip(i.about, 600),
         ref: kind === 'event' && known.has(ref) ? ref : '',
       }
     })
@@ -253,7 +287,7 @@ Deno.serve(async (req) => {
 
   const { data: row, error: insertError } = await admin
     .from('ideas')
-    .insert({ list_id: listId, created_by: user.id, region: region || null, wish: wish || null, ideas: clean })
+    .insert({ list_id: listId, created_by: user.id, region: region || null, wish: wish || null, ideas: clean, mode: surprise ? 'surprise' : 'ideas' })
     .select()
     .single()
   if (insertError) {
