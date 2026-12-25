@@ -205,12 +205,15 @@ const AVOID_TAG: Record<string, Tag[]> = {
   'Kalabalık yerler': ['events:Fuar'],
   'Alkollü mekanlar': ['events:Parti', 'food:Kafe ve bar'],
   'Spor maçları': ['events:Spor maçı'],
+  'Pahalı yerler': ['budget:treat'],
+  'Uzun yolculuk': ['activities:Kısa kaçamak ve gezi'],
 }
 
 export function buildTagIndex(c: Catalog | null): TagIndex {
   const byId = new Map<string, Tag[]>()
   const add = (id: string, tags: Tag[]) => byId.set(id, [...(byId.get(id) ?? []), ...tags])
   if (!c) return { byId }
+  for (const g of c.activities ?? []) for (const e of g.items) add(e.id, (e.tags ?? []) as Tag[])
   for (const g of c.movies ?? []) for (const e of g.items) add(e.id, [`movies:${g.name}`])
   for (const g of c.series ?? []) for (const e of g.items) add(e.id, [`series:${g.name}`])
   for (const [section, byRegion] of Object.entries(c.places ?? {})) {

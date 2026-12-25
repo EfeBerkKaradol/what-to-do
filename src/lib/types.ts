@@ -24,6 +24,8 @@ export interface Item {
   createdAt: number
   updatedAt: number
   doneAt?: number
+  /** What to type into the map to find a place for it (activities). */
+  query?: string
   /** Tombstone so a delete survives a merge with the other phone. */
   deleted?: boolean
 }
@@ -66,6 +68,15 @@ export interface TrendEntry {
   note?: string
   /** The fuller description for the detail page; not copied into the shared list. */
   about?: string
+  /** What to type into the map to find a place for it (activities). */
+  query?: string
+  /** Taste tags, "question:option"; hand-picked activities carry their own. */
+  tags?: string[]
+  /** Months (1-12) it suits; left out when any time of year will do. */
+  months?: number[]
+  /** Why it is popular right now, in one sentence, and where that comes from. */
+  why?: string
+  whyUrl?: string
 }
 
 export interface Trending {
@@ -91,6 +102,8 @@ export interface Catalog {
   movies: Genre[]
   series: Genre[]
   events: Record<string, Genre[]>
+  /** Hand-picked things to do, the same for every city. */
+  activities?: Genre[]
   /** Hand-picked places: section ("walk", "food", "dessert") → region → groups. */
   places?: Record<string, Record<string, Genre[]>>
 }

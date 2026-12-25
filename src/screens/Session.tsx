@@ -6,7 +6,7 @@ import { ItemRow } from '../components/ItemRow'
 import { currentMe } from '../lib/account'
 import { eventWhen } from '../lib/format'
 import { patchItem, recordWin, saveTrending, updateSettings, useStore } from '../lib/store'
-import { catalogPicks, loadCatalog, trendToItem, weeklyPool } from '../lib/trending'
+import { activityPicks, catalogPicks, loadCatalog, mixKinds, notOver, trendToItem, weeklyPool } from '../lib/trending'
 import { favouredPicks, rank } from '../lib/taste'
 import { pick, remaining, shuffle, startBracket, type Bracket } from '../lib/tournament'
 import { useTaste } from '../lib/useTaste'
@@ -18,8 +18,9 @@ type Phase = 'ready' | 'swipe' | 'duel' | 'result' | 'none'
 const KINDS: Kind[] = ['activity', 'place', 'movie', 'series', 'event']
 
 /** The most options one session offers, and the steps offered below that. */
-const MAX_DECK = 50
-const DECK_STEPS = [5, 10, 20, 30, 40, 50]
+const MAX_DECK = 40
+const DECK_STEPS = [10, 20, 40]
+const DECK_NAME: Record<number, string> = { 10: 'Hızlı', 20: 'Normal', 40: 'Uzun' }
 const DEFAULT_DECK = 20
 /** Share of the deck kept for the couple's own entries when there are enough of them. */
 const OWN_SHARE = 0.6
@@ -39,9 +40,9 @@ function details(item: Item): string {
 }
 
 function origin(item: Item): string {
-  if (item.source === 'trending') return 'Revaçta ve popüler olanlardan'
-  if (item.ref) return 'Beğendiklerinizden'
-  return item.addedBy ? `Eklediklerinizden · ${item.addedBy} ekledi` : 'Eklediklerinizden'
+  if (item.source === 'trending') return 'Öneri'
+  if (item.ref) return 'Listenizden'
+  return item.addedBy ? `Listenizden · ${item.addedBy} ekledi` : 'Listenizden'
 }
 
 export function Session({
@@ -140,7 +141,7 @@ export function Session({
       </header>
       <div className="track" aria-hidden><span style={{ transform: `scaleX(${phase === 'ready' ? 0 : progress})` }} /></div>
 
-      {phase === 'ready' && <ReadyStage mine={mine} trending={trending} region={region} onBegin={begin} onClose={onClose} />}
+      {phase === 'ready' && <ReadyStage mine={mine} trending={trending} region={region} onBegin={begin} />}
 
       {phase === 'swipe' && index < deck.length && (
         <SwipeStage key={deck[index].id} item={deck[index]} next={deck[index + 1]} onDecide={decide} />
@@ -169,13 +170,11 @@ function ReadyStage({
   trending,
   region,
   onBegin,
-  onClose,
 }: {
   mine: Item[]
   trending: Trending | null
   region: string
   onBegin: (deck: Item[]) => void
-  onClose: () => void
 }) {
   const { settings } = useStore()
   const [off, setOff] = useState<Set<Kind>>(new Set())
@@ -192,18 +191,20 @@ function ReadyStage({
 
   const { profile, index } = useTaste(catalog)
 
-  // Candidates beyond the couple's own: today's ten, the rest of the week's trending pool,
+  // Candidates beyond the couple's own: things to do this season, today's ten, the rest of the week's trending pool,
   // the top of every category and, once the taste test is taken, more from the categories
   // they like. With answers, what suits both comes first and what someone avoids is left out.
   const extras = useMemo(() => {
     const taken = new Set(mine.map((i) => i.ref ?? i.id))
     const list = [
+      ...(catalog ? activityPicks(catalog) : []),
       ...(trending ? weeklyPool(trending, region) : []),
       ...(catalog ? catalogPicks(catalog, region) : []),
       ...(catalog && profile ? favouredPicks(catalog, region, profile) : []),
     ]
-    const fresh = list.filter((e) => (taken.has(e.id) ? false : (taken.add(e.id), true))).map(trendToItem)
-    return rank(fresh, profile, index)
+    const fresh = list.filter(notOver).filter((e) => (taken.has(e.id) ? false : (taken.add(e.id), true))).map(trendToItem)
+    // A turn for each kind, so a deck always has things to do, places, events and films in it.
+    return mixKinds(rank(fresh, profile, index))
   }, [mine, trending, catalog, region, profile, index])
 
   const own = mine.filter((i) => !off.has(i.kind))
@@ -231,23 +232,23 @@ function ReadyStage({
   return (
     <div className="session__body session__body--center ready">
       <div className="ready__text">
-        <h1 className="ready__title">Hazır mısınız?</h1>
+        <h1 className="ready__title">Bugün ne yapalım?</h1>
         <p className="ready__sub">
           {size === 0
             ? kinds.length === 0
               ? 'Destede henüz seçenek yok. Önce bir şeyler ekleyin ya da beğenin.'
               : 'Bütün türler kapalı. En az birini açın.'
-            : `${size} seçenek: ${ownCount} sizden, ${extraCount} ${profile ? (profile.people > 1 ? 'ortak zevkinize göre' : 'zevkine göre') : 'revaçta ve popüler olanlardan'}. Sağa olur, sola geç; kalanlar ikişer ikişer karşılaşır.`}
+            : 'Kartları kaydırın: sağa olur, sola geç. Kalanlar ikişer ikişer karşılaşır, geriye tek plan kalır.'}
         </p>
       </div>
 
       {sizes.length > 1 && (
         <div className="ready__group">
-          <span className="ready__label" id="deck-size">Kaç seçenek arasından?</span>
+          <span className="ready__label" id="deck-size">Ne kadar vaktiniz var?</span>
           <div className="chips chips--center" role="radiogroup" aria-labelledby="deck-size">
             {sizes.map((n) => (
               <button key={n} role="radio" aria-checked={n === size} className="chip chip--pick num" onClick={() => updateSettings({ deckSize: n })}>
-                {n}
+                {DECK_NAME[n] ? `${DECK_NAME[n]} · ${n}` : `${n} kart`}
               </button>
             ))}
           </div>
@@ -256,7 +257,7 @@ function ReadyStage({
 
       {kinds.length > 1 && (
         <div className="ready__group">
-          <span className="ready__label" id="deck-kinds">Neler olsun?</span>
+          <span className="ready__label" id="deck-kinds">Neler çıksın?</span>
           <div className="chips chips--center" role="group" aria-labelledby="deck-kinds">
             {kinds.map((kind) => (
               <button key={kind} className="chip" aria-pressed={!off.has(kind)} onClick={() => toggle(kind)}>
@@ -273,9 +274,9 @@ function ReadyStage({
           disabled={size === 0}
           onClick={() => onBegin([...shuffle(own).slice(0, ownCount), ...more.slice(0, extraCount)])}
         >
-          Hazırız
+          Başla
         </button>
-        <button className="btn btn--text" onClick={onClose}>Şimdi değil</button>
+        <p className="hint ready__mix">{ownCount > 0 ? `${ownCount} kart sizin listenizden, ${extraCount} kart önerilerden.` : 'Kartlar önerilerden gelecek.'}</p>
       </div>
     </div>
   )
@@ -285,7 +286,7 @@ function BigCard({ item }: { item: Item }) {
   const info = details(item)
   return (
     <>
-      <Cover src={item.image} title={item.title} kind={item.kind} className="card__img" />
+      <Cover src={item.image} title={item.title} kind={item.kind} className="card__img" eager />
       <div className="card__text">
         <span className="pill">{item.kind === 'event' ? item.meta?.split(' · ')[0] || KIND_LABEL.event : KIND_LABEL[item.kind]}</span>
         <h2 className="card__title">{item.title}</h2>
@@ -496,7 +497,7 @@ function ResultStage({ winner, others, onRestart, onClose }: { winner: Item; oth
               <button className="btn btn--ghost" onClick={() => saveTrending(winner)}>Listeye kaydet</button>
             )}
             {isDone && currentMe()?.couple ? (
-              <a className="btn btn--ghost" href={ROUTES.done} onClick={onClose}>Yapılanlara fotoğraf ekle</a>
+              <a className="btn btn--ghost" href={ROUTES.done}>Anılara fotoğraf ekle</a>
             ) : (
               <button className="btn btn--ghost" disabled={isDone} onClick={markDone}>{isDone ? 'Yapıldı olarak işaretlendi' : 'Yaptık'}</button>
             )}

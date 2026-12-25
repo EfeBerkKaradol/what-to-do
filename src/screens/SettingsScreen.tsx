@@ -3,6 +3,7 @@ import { useSyncStatus, type TrendingState } from '../App'
 import {
   cancelInvite,
   coupleTitle,
+  deleteAccount,
   invite,
   leaveCouple,
   rename,
@@ -21,11 +22,12 @@ import { Avatar } from '../components/Avatar'
 import { TasteQuiz } from '../components/TasteQuiz'
 import { birthdayLine, stamp } from '../lib/format'
 import { useSignedUrl } from '../lib/media'
+import { SITE_URL } from '../lib/platform'
 import { DEFAULT_GROUND, DEFAULT_ICON, GROUNDS, ICON_COLORS, colors, darkEnough, useScene, useTheme } from '../lib/theme'
 import { answered, QUESTIONS } from '../lib/taste'
 import { updateSettings, useStore } from '../lib/store'
 import { syncNow } from '../lib/sync'
-import { syncLine } from './AddedScreen'
+import { syncLine } from './ListScreen'
 
 export function SettingsScreen({ trending }: { trending: TrendingState }) {
   const { settings } = useStore()
@@ -84,7 +86,51 @@ export function SettingsScreen({ trending }: { trending: TrendingState }) {
           <span className={`form__status${status.state === 'error' ? ' form__status--bad' : ''}`} role="status">{syncLine(status)}</span>
         </div>
       </section>
+
+      {me && <LeaveSection me={me} />}
     </div>
+  )
+}
+
+/** Deleting the account for good; both app stores ask for this inside the app. */
+function LeaveSection({ me }: { me: Me }) {
+  const [asking, setAsking] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const run = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      await deleteAccount()
+    } catch (err) {
+      setError((err as Error).message)
+      setBusy(false)
+    }
+  }
+  return (
+    <section className="panel form">
+      <h2>Gizlilik ve hesap</h2>
+      <p className="form__lead">
+        Hangi bilgilerin tutulduğu <a className="link" href={`${SITE_URL}gizlilik.html`} target="_blank" rel="noreferrer">gizlilik sayfasında</a> yazar.
+      </p>
+      {asking ? (
+        <>
+          <p className="field__help">
+            Hesabın, profilin ve kişisel listen kalıcı olarak silinir.
+            {me.couple && ' Eşleşmeniz de biter: ortak listenin bir kopyası eşinde kalır, birlikte eklediğiniz fotoğraf ve videolar silinir.'} Bu geri alınamaz.
+          </p>
+          <div className="form__row">
+            <button className="btn btn--ghost btn--small btn--danger" disabled={busy} onClick={() => void run()}>{busy ? 'Siliniyor…' : 'Evet, hesabımı sil'}</button>
+            <button className="btn btn--text btn--small" disabled={busy} onClick={() => setAsking(false)}>Vazgeç</button>
+          </div>
+        </>
+      ) : (
+        <div className="form__row">
+          <button className="btn btn--text btn--small couple__leave" onClick={() => setAsking(true)}>Hesabımı sil</button>
+        </div>
+      )}
+      {error && <p className="form__status form__status--bad" role="alert">{error}</p>}
+    </section>
   )
 }
 
@@ -142,7 +188,7 @@ function CoupleSection({ me }: { me: Me }) {
         <span className="couple__since">Eşleştiniz: {stamp(me.couple.since)} · eşinin kodu <span className="code">{partner.code}</span></span>
         {confirming ? (
           <div className="form__row">
-            <p className="field__help">Eşleşme biter; ortak listenin bir kopyası ikinizde de kalır, Yapılanlar'a eklenen fotoğraf ve videolar silinir.</p>
+            <p className="field__help">Eşleşme biter; ortak listenin bir kopyası ikinizde de kalır, Anılar'a eklenen fotoğraf ve videolar silinir.</p>
             <button className="btn btn--ghost btn--small" disabled={busy} onClick={() => void act(async () => { await leaveCouple(); setConfirming(false) })}>
               Evet, bitir
             </button>

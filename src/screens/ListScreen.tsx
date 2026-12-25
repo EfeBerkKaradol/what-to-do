@@ -3,15 +3,17 @@ import { useSyncStatus } from '../App'
 import { AddSheet } from '../components/AddSheet'
 import { currentMe } from '../lib/account'
 import { Cover } from '../components/Cover'
-import { ROUTES } from '../components/Dock'
+import { detailHref, ROUTES } from '../components/Dock'
 import { IconChevron, IconOut, IconPlus } from '../components/Icons'
 import { subline } from '../components/ItemRow'
 import { ago, stamp } from '../lib/format'
 import { liveItems, patchItem, removeItem, useStore } from '../lib/store'
 import { planFor } from '../lib/venues'
-import { KIND_LABEL, SAVABLE_KINDS, type Item, type Kind } from '../lib/types'
+import { KIND_LABEL, type Item, type Kind } from '../lib/types'
 
 type Filter = 'all' | Kind | 'done'
+
+const KINDS: Kind[] = ['activity', 'place', 'event', 'movie', 'series']
 
 export function syncLine(status: ReturnType<typeof useSyncStatus>): string {
   switch (status.state) {
@@ -29,52 +31,54 @@ export function syncLine(status: ReturnType<typeof useSyncStatus>): string {
   }
 }
 
-/** Everything the couple typed in themselves. Liked trending entries live on the other page. */
-export function AddedScreen() {
+/** The one list: what they typed in themselves and what they picked from Keşfet. */
+export function ListScreen() {
   const { doc } = useStore()
   const status = useSyncStatus()
-  const [filter, setFilter] = useState<Filter>('all')
+  const [chosen, setFilter] = useState<Filter>('all')
   const [open, setOpen] = useState<string | null>(null)
   const [adding, setAdding] = useState(false)
 
-  const items = useMemo(() => liveItems(doc).filter((i) => !i.ref), [doc])
+  const items = useMemo(() => liveItems(doc), [doc])
   const active = items.filter((i) => !i.doneAt)
   const done = items.filter((i) => i.doneAt)
 
   const tabs: { id: Filter; label: string; n: number }[] = [
     { id: 'all', label: 'Tümü', n: active.length },
-    ...SAVABLE_KINDS.map((k) => ({ id: k as Filter, label: KIND_LABEL[k], n: active.filter((i) => i.kind === k).length })),
-    { id: 'done', label: 'Yapıldı', n: done.length },
+    ...KINDS.map((k) => ({ id: k as Filter, label: KIND_LABEL[k], n: active.filter((i) => i.kind === k).length })).filter((t) => t.n > 0),
+    ...(done.length > 0 ? [{ id: 'done' as Filter, label: 'Yapıldı', n: done.length }] : []),
   ]
+  // A tab goes away with its last item; the whole list takes over.
+  const filter = tabs.some((t) => t.id === chosen) ? chosen : 'all'
   const shown = filter === 'all' ? active : filter === 'done' ? done : active.filter((i) => i.kind === filter)
 
   return (
     <div className="page page--narrow">
       <header className="title">
         <div>
-          <h1>Eklediklerim</h1>
-          <p className={`title__sub${status.state === 'error' ? ' title__sub--bad' : ''}`}>{syncLine(status)}</p>
+          <h1>Listem</h1>
+          <p className={`title__sub${status.state === 'error' ? ' title__sub--bad' : ''}`}>{status.state === 'idle' ? syncLine(status).split(' · ')[0] : syncLine(status)}</p>
         </div>
-        <button className="fab" aria-label="Yeni fikir ekle" onClick={() => setAdding(true)}><IconPlus /></button>
+        <button className="btn btn--primary title__act" onClick={() => setAdding(true)}><IconPlus /> Ekle</button>
       </header>
 
-      <div className="tabs" role="tablist" aria-label="Tür">
+      {tabs.length > 1 && <div className="tabs" role="tablist" aria-label="Tür">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={filter === t.id} className="tab" onClick={() => setFilter(t.id)}>
             {t.label} <span className="num tab__n">{t.n}</span>
           </button>
         ))}
-      </div>
+      </div>}
 
       {shown.length === 0 ? (
-        <p className="empty">
-          {filter === 'done'
-            ? 'Yaptıklarınız burada birikir.'
-            : filter === 'all'
-              ? 'Henüz bir şey eklemediniz. Yapmak istediğiniz bir şeyi, gitmek istediğiniz bir yeri, izleyeceğiniz bir filmi ekleyin.'
-              : `Bu türde kayıt yok.`}{' '}
-          {filter !== 'done' && <button className="link" onClick={() => setAdding(true)}>Ekle</button>}
-        </p>
+        <div className="start">
+          <h2>{done.length > 0 ? 'Listeniz bitti, tebrikler' : 'Listeniz boş'}</h2>
+          <p>Keşfet’te hoşunuza gideni kalple işaretleyin ya da aklınızdakini kendiniz yazın. Karar verirken önce bu liste gelir.</p>
+          <div className="start__acts">
+            <a className="btn btn--primary btn--big" href={ROUTES.explore}>Keşfet’e git</a>
+            <button className="btn btn--ghost btn--big" onClick={() => setAdding(true)}>Kendim yazayım</button>
+          </div>
+        </div>
       ) : (
         <ul className="rows rows--list">
           {shown.map((item) => (
@@ -114,13 +118,14 @@ function ListRow({ item, open, onToggle }: { item: Item; open: boolean; onToggle
             ) : (
               <button className="btn btn--ghost btn--small" onClick={() => patchItem(item.id, { doneAt: Date.now() })}>Yaptık</button>
             )}
+            {item.ref && <a className="btn btn--ghost btn--small" href={detailHref(item.ref)}>Ayrıntı</a>}
             {map && item.kind !== 'series' && (
               <a className="btn btn--ghost btn--small" href={map.url} target="_blank" rel="noreferrer">Haritada aç <IconOut /></a>
             )}
-            {item.url && (
+            {item.url && !item.ref && (
               <a className="btn btn--ghost btn--small" href={item.url} target="_blank" rel="noreferrer">Ayrıntı <IconOut /></a>
             )}
-            <button className="btn btn--text btn--small btn--danger" onClick={() => removeItem(item.id)}>Sil</button>
+            <button className="btn btn--text btn--small btn--danger" onClick={() => removeItem(item.id)}>Çıkar</button>
           </div>
         </div>
       )}

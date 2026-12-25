@@ -8,7 +8,7 @@ import { stamp } from '../lib/format'
 import { askIdeas, DAILY_IDEAS, useIdeas, usedToday, type Idea, type IdeaSet } from '../lib/ideas'
 import { addItem, liveItems, saveTrending, useStore } from '../lib/store'
 import { rank, score, sharedLikes, tagsOf, type Profile, type TagIndex } from '../lib/taste'
-import { findEntry } from '../lib/trending'
+import { activityPicks, findEntry } from '../lib/trending'
 import { KIND_LABEL, type Catalog, type Trending, type TrendEntry } from '../lib/types'
 import { useTaste } from '../lib/useTaste'
 
@@ -91,7 +91,7 @@ export function ForYou({
             <h2>{pair && partner ? 'İkinize uygun' : 'Sana uygun'}</h2>
           </div>
           <div className="cards">{best.map((entry) => renderCard(entry))}</div>
-          <p className="foot">Test cevaplarına göre revaçtakiler ve kategoriler arasından seçildi. Kalbe bastıklarınız desteye girer.</p>
+          <p className="foot">Test cevaplarınıza göre seçildi. Kalbe bastıklarınız listenize eklenir.</p>
         </section>
       )}
 
@@ -120,6 +120,7 @@ function SharedChips({ profile }: { profile: Profile }) {
 /** The catalogue and trending entries with the best score, up to 20, liked ones included. */
 function suiting(t: Trending | null, catalog: Catalog | null, region: string, profile: Profile, index: TagIndex): TrendEntry[] {
   const all: TrendEntry[] = [
+    ...(catalog ? activityPicks(catalog) : []),
     ...(t?.movies ?? []),
     ...(t?.series ?? []),
     ...(t?.events[region] ?? []),

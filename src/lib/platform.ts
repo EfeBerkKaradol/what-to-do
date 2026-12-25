@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core'
 
-/** True inside the iPhone app, where the page is served from the app bundle, not the web. */
+/** True inside the iPhone and Android apps, where the page is served from the app bundle, not the web. */
 export const isNative = Capacitor.isNativePlatform()
 
 /** The published site: e-mail links point here, and the app reads the daily lists from it. */

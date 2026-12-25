@@ -94,9 +94,9 @@ export function planFor(item: Item): PlacePlan {
         ],
       }
     case 'activity': {
-      const text = `${item.title} ${item.venue ?? ''}`
+      const text = `${item.query ?? ''} ${item.title} ${item.venue ?? ''}`
       const hint = HINTS.find((h) => h.match.test(text))
-      const query = item.venue?.trim() || hint?.query || item.title
+      const query = item.venue?.trim() || item.query || hint?.query || item.title
       return {
         heading: 'Nereye gidilir',
         links: [{ label: `Yakında: ${query}`, detail: 'Google Haritalar', url: mapsSearch(query) }],

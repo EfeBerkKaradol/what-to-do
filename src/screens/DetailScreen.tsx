@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { TrendingState } from '../App'
 import { Cover } from '../components/Cover'
-import { ROUTES } from '../components/Dock'
+import { lastPage, ROUTES } from '../components/Dock'
 import { IconBack, IconHeart, IconOut } from '../components/Icons'
 import { eventWhen } from '../lib/format'
 import { currentMe } from '../lib/account'
@@ -54,17 +54,17 @@ export function DetailScreen({ id, trending }: { id: string; trending: TrendingS
   // an entry has dropped out of this week's lists.
   const item: Item | TrendEntry | undefined = entry ?? saved
   const own = Boolean(saved && !saved.ref)
-  const back = own ? ROUTES.added : ROUTES.liked
+  const back = lastPage()
   const loading = !item && (trending.status === 'loading' || !catalogDone)
 
   if (!item) {
     return (
       <div className="page page--narrow">
-        <a className="back" href={back}><IconBack /> Kaydettiklerim</a>
+        <a className="back" href={back.href}><IconBack /> {back.label}</a>
         {loading ? (
           <div className="detail detail--loading" aria-busy="true"><div className="detail__img" /><div className="detail__body"><span className="bar bar--w60" /><span className="bar bar--w40" /></div></div>
         ) : (
-          <p className="empty">Bu kayıt artık listelerde yok. <a className="link" href={ROUTES.liked}>Kaydettiklerim’e dönün</a></p>
+          <p className="empty">Bu kayıt artık listelerde yok. <a className="link" href={ROUTES.explore}>Keşfet’e dönün</a></p>
         )}
       </div>
     )
@@ -78,16 +78,19 @@ export function DetailScreen({ id, trending }: { id: string; trending: TrendingS
   const source = item.url ? SOURCES.find(([re]) => re.test(item.url as string))?.[1] : undefined
   const facts: [string, string][] = [
     ['Tür', KIND_LABEL[item.kind]],
-    ...(item.meta ? [['Kategori', item.meta] as [string, string]] : []),
+    ...(item.meta ? [[item.kind === 'activity' ? 'Süre ve bütçe' : 'Kategori', item.meta] as [string, string]] : []),
     ...(item.when ? [['Tarih', eventWhen(item.when)] as [string, string]] : []),
     ...(item.venue ? [[item.kind === 'event' ? 'Mekan' : 'Yer', item.venue] as [string, string]] : []),
     ...(item.city ? [['Şehir', item.city] as [string, string]] : []),
     ...('doneAt' in item && item.doneAt ? [['Durum', 'Yapıldı'] as [string, string]] : []),
   ]
 
+  const why = 'why' in item ? item.why : undefined
+  const whyUrl = 'whyUrl' in item ? item.whyUrl : undefined
+
   return (
     <div className="page page--narrow">
-      <a className="back" href={back}><IconBack /> {own ? 'Eklediklerim' : 'Kaydettiklerim'}</a>
+      <a className="back" href={back.href}><IconBack /> {back.label}</a>
 
       <article className="detail">
         <figure className="detail__figure">
@@ -106,16 +109,16 @@ export function DetailScreen({ id, trending }: { id: string; trending: TrendingS
             {!own &&
               (liked ? (
                 <button className="btn btn--ghost detail__like detail__like--on" aria-pressed onClick={() => saved && removeItem(saved.id)}>
-                  <IconHeart filled /> Beğenildi
+                  <IconHeart filled /> Listenizde
                 </button>
               ) : (
                 <button className="btn btn--primary detail__like" aria-pressed={false} onClick={() => saveTrending(item as TrendEntry)}>
-                  <IconHeart /> Beğen
+                  <IconHeart /> Listeye ekle
                 </button>
               ))}
             {saved?.doneAt ? (
               currentMe()?.couple ? (
-                <a className="btn btn--ghost" href={ROUTES.done}>Yapılanlarda gör</a>
+                <a className="btn btn--ghost" href={ROUTES.done}>Anılarda gör</a>
               ) : (
                 <button className="btn btn--ghost" onClick={() => patchItem(saved.id, { doneAt: undefined })}>Yapıldı · geri al</button>
               )
@@ -142,8 +145,16 @@ export function DetailScreen({ id, trending }: { id: string; trending: TrendingS
             )}
           </div>
 
+          {why && (
+            <section className="detail__section detail__why">
+              <h2>Neden seviliyor?</h2>
+              <p>{why}</p>
+              {whyUrl && <p className="foot"><a className="link" href={whyUrl} target="_blank" rel="noreferrer">Kaynağı gör</a></p>}
+            </section>
+          )}
+
           <section className="detail__section">
-            <h2>Açıklama</h2>
+            <h2>{item.kind === 'activity' ? 'Nasıl yapılır?' : 'Açıklama'}</h2>
             {lead && <p className="detail__lead">{lead}</p>}
             {about ? <p>{about}</p> : <p className="detail__none">Bu kayıt için yazılı bir açıklama yok.</p>}
             {item.about && source && <p className="foot">Kaynak: {source}.</p>}

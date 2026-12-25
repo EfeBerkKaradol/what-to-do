@@ -1,19 +1,18 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { DETAIL_PREFIX, Dock, ROUTES, type Route } from './components/Dock'
+import { DETAIL_PREFIX, Dock, OLD_ROUTES, rememberPage, ROUTES, type Route } from './components/Dock'
 import { InviteBanner } from './components/InviteBanner'
 import { PixelField } from './components/PixelField'
 import { Surprise } from './components/Surprise'
-import { TasteQuiz } from './components/TasteQuiz'
 import { startAccount, useAccount } from './lib/account'
 import { getSyncStatus, startAutoSync, subscribeSync } from './lib/sync'
 import { liveItems, useStore } from './lib/store'
-import { loadTrending } from './lib/trending'
+import { loadTrending, notOver } from './lib/trending'
 import type { Item, Trending } from './lib/types'
-import { AddedScreen } from './screens/AddedScreen'
 import { AuthScreen, SetupNotice } from './screens/AuthScreen'
 import { DetailScreen } from './screens/DetailScreen'
 import { DoneScreen } from './screens/DoneScreen'
-import { LikedScreen } from './screens/LikedScreen'
+import { ExploreScreen } from './screens/ExploreScreen'
+import { ListScreen } from './screens/ListScreen'
 import { Session } from './screens/Session'
 import { SettingsScreen } from './screens/SettingsScreen'
 
@@ -29,11 +28,11 @@ function placeFromHash(): Place {
     try {
       return { route: 'detail', id: decodeURIComponent(hash.slice(DETAIL_PREFIX.length)) }
     } catch {
-      return { route: 'liked' }
+      return { route: 'explore' }
     }
   }
   const hit = (Object.keys(ROUTES) as (keyof typeof ROUTES)[]).find((r) => ROUTES[r] === hash)
-  return { route: hit ?? 'home' }
+  return { route: hit ?? OLD_ROUTES[hash] ?? 'home' }
 }
 
 export type TrendingState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; data: Trending }
@@ -58,23 +57,14 @@ export default function App() {
   )
 }
 
-const QUIZ_LATER = 'wtd.quizLater.'
-
 function Site() {
   const { doc, settings } = useStore()
-  const account = useAccount()
-  const me = account.status === 'signedIn' ? account.me : null
-  // The taste test opens by itself once, for someone who has not taken it; "Sonra" is remembered.
-  const [quizClosed, setQuizClosed] = useState(false)
-  const quizDue = Boolean(me && !me.tastes && !quizClosed && !localStorage.getItem(QUIZ_LATER + me.id))
-  const closeQuiz = () => {
-    if (me) localStorage.setItem(QUIZ_LATER + me.id, '1')
-    setQuizClosed(true)
-  }
   const [place, setPlace] = useState<Place>(placeFromHash)
   const route = place.route
+  // The deciding game has its own address, so the phone's back gesture leaves it.
+  const playing = route === 'play'
+  rememberPage(route)
   const [trending, setTrending] = useState<TrendingState>({ status: 'loading' })
-  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     const onHash = () => setPlace(placeFromHash())
@@ -94,17 +84,17 @@ function Site() {
   }, [])
 
   // What the couple added or liked and has not done yet; the deck is built from these first.
-  const mine: Item[] = useMemo(() => liveItems(doc).filter((i) => !i.doneAt), [doc])
+  const mine: Item[] = useMemo(() => liveItems(doc).filter((i) => !i.doneAt && notOver(i)), [doc])
 
   return (
     <>
-      <PixelField active={route === 'home' && !playing} />
-      <Dock route={route} onPlay={() => setPlaying(true)} />
+      <PixelField active={route === 'home'} />
+      {!playing && <Dock route={route} />}
       {route !== 'settings' && !playing && <InviteBanner />}
-      {route !== 'home' && (
+      {route !== 'home' && !playing && (
         <main className="canvas" key={route + (place.id ?? '')}>
-          {route === 'added' && <AddedScreen />}
-          {route === 'liked' && <LikedScreen trending={trending} />}
+          {route === 'list' && <ListScreen />}
+          {route === 'explore' && <ExploreScreen trending={trending} />}
           {route === 'done' && <DoneScreen />}
           {route === 'settings' && <SettingsScreen trending={trending} />}
           {route === 'detail' && place.id && <DetailScreen id={place.id} trending={trending} />}
@@ -115,11 +105,10 @@ function Site() {
           mine={mine}
           trending={trending.status === 'ready' ? trending.data : null}
           region={settings.region}
-          onClose={() => setPlaying(false)}
+          onClose={() => window.location.replace(ROUTES.home)}
         />
       )}
       <Surprise trending={trending.status === 'ready' ? trending.data : null} region={settings.region} />
-      {quizDue && !playing && <TasteQuiz partnerName={me?.couple?.partner.name} onClose={closeQuiz} />}
     </>
   )
 }

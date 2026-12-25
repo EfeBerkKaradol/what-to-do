@@ -403,6 +403,40 @@ export async function leaveCouple() {
   await refreshMe()
 }
 
+/**
+ * Deletes the account and everything that is only this person's. Files go through the
+ * storage API first, while this account may still reach them; the rest goes in the database.
+ */
+export async function deleteAccount() {
+  const sb = need()
+  const me = currentMe()
+  if (!me) return
+  // Asked first, so that nothing is removed when the database cannot finish the job.
+  const ready = await sb.rpc('can_delete_account')
+  if (ready.error) throw new Error('Hesap silme şu an kullanılamıyor. Daha sonra yeniden deneyin.')
+  if (me.couple) await removeFolder('memories', me.couple.id)
+  await removeFolder('avatars', me.id)
+  const { error } = await sb.rpc('delete_my_account')
+  if (error) throw new Error(explain(error))
+  await sb.auth.signOut({ scope: 'local' })
+}
+
+/** Empties a folder in a private bucket, sub-folders included. */
+async function removeFolder(bucket: string, folder: string): Promise<void> {
+  const store = need().storage.from(bucket)
+  for (;;) {
+    const { data, error } = await store.list(folder, { limit: 100 })
+    if (error) throw new Error(explain(error))
+    if (!data?.length) return
+    // Folders come back without an id.
+    for (const sub of data.filter((f) => !f.id)) await removeFolder(bucket, `${folder}/${sub.name}`)
+    const files = data.filter((f) => f.id).map((f) => `${folder}/${f.name}`)
+    if (files.length === 0) return
+    const gone = await store.remove(files)
+    if (gone.error || !gone.data?.length) throw new Error('Fotoğraflar silinemedi. Yeniden deneyin.')
+  }
+}
+
 /** Where e-mail links land: this page on the web, the published site from the app. */
 function siteUrl() {
   if (isNative) return SITE_URL

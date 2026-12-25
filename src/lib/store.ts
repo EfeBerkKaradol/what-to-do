@@ -178,6 +178,7 @@ export interface NewItem {
   meta?: string
   when?: string
   ref?: string
+  query?: string
 }
 
 export function addItem(input: NewItem): Item {
@@ -199,7 +200,7 @@ export function saveTrending(entry: TrendEntry): Item {
   const existing = state.doc.items.find((i) => i.ref === entry.id && !i.deleted)
   if (existing) return existing
   // The long description stays in the catalogue; the shared list has little room.
-  const { id, about: _about, ...rest } = entry
+  const { id, about: _about, why: _why, whyUrl: _whyUrl, tags: _tags, months: _months, ...rest } = entry
   return addItem({ ...rest, ref: id })
 }
 

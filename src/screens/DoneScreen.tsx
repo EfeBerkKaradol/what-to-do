@@ -31,7 +31,7 @@ export function DoneScreen() {
   if (!me?.couple) {
     return (
       <div className="page page--narrow">
-        <header className="title"><div><h1>Yapılanlar</h1></div></header>
+        <header className="title"><div><h1>Anılar</h1></div></header>
         <p className="empty">Eşleştiğinizde birlikte yaptıklarınız burada, fotoğraf ve videolarıyla birikir. <a className="link" href={ROUTES.settings}>Eşleş</a></p>
       </div>
     )
@@ -42,7 +42,7 @@ export function DoneScreen() {
     <div className="page page--narrow">
       <header className="title">
         <div>
-          <h1>Yapılanlar</h1>
+          <h1>Anılar</h1>
           <p className="title__sub">
             {done.length} anı{count ? ` · ${count} fotoğraf ve video` : ''} · yalnızca ikiniz görebilirsiniz
           </p>
@@ -53,7 +53,7 @@ export function DoneScreen() {
 
       {done.length === 0 ? (
         <p className="empty">
-          Henüz yapılan bir şey yok. Eklediklerim'de bir kaydı açıp <b>Yaptık</b> deyin ya da Ne Yapsak'ta kazananı yapınca işaretleyin; burada birikir.
+          Henüz yapılan bir şey yok. Listem'de bir kaydı açıp <b>Yaptık</b> deyin ya da karar verdiğiniz planı yapınca işaretleyin; burada birikir.
         </p>
       ) : (
         <div className="memories">

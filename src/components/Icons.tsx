@@ -57,3 +57,6 @@ export const IconPlay = () => (
 export const IconPhotos = () => (
   <svg {...base}><rect x="3.5" y="5" width="17" height="14" rx="2.5" /><path d="M3.5 16l4.5-4.5 4 4 2.5-2.5 6 6" /><circle cx="15.5" cy="9.5" r="1.5" /></svg>
 )
+export const IconCompass = () => (
+  <svg {...base}><circle cx="12" cy="12" r="8.5" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></svg>
+)

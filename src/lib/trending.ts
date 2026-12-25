@@ -71,6 +71,33 @@ export function weeklyPool(t: Trending, region: string, now = new Date()): Trend
   return [...ten, ...interleave([upcoming, t.movies ?? [], t.series ?? []]).filter((e) => !seen.has(e.id))]
 }
 
+/** Still to come (or began within the hour); things without a date always are. */
+export function notOver(e: { when?: string }, now = Date.now()): boolean {
+  return !e.when || new Date(e.when).getTime() > now - 3600000
+}
+
+/** Suits the month we are in. */
+export function inSeason(e: TrendEntry, now = new Date()): boolean {
+  return !e.months || e.months.includes(now.getMonth() + 1)
+}
+
+/** What suits the time of year first; nothing is dropped. */
+export function seasonFirst(items: TrendEntry[], now = new Date()): TrendEntry[] {
+  return [...items.filter((e) => inSeason(e, now)), ...items.filter((e) => !inSeason(e, now))]
+}
+
+/** Every hand-picked activity that suits the time of year, a bit of each group in turn. */
+export function activityPicks(c: Catalog, now = new Date()): TrendEntry[] {
+  return interleave((c.activities ?? []).map((g) => g.items.filter((e) => inSeason(e, now))))
+}
+
+/** One of each kind in turn, keeping the order within a kind, so no single kind fills a deck. */
+export function mixKinds<T extends { kind: string }>(items: T[]): T[] {
+  const byKind = new Map<string, T[]>()
+  for (const i of items) byKind.set(i.kind, [...(byKind.get(i.kind) ?? []), i])
+  return interleave([...byKind.values()])
+}
+
 /** The top couple of every category on every shelf, mixed, to fill a large deck. */
 export function catalogPicks(c: Catalog, region: string, perGenre = 2): TrendEntry[] {
   const shelves = [c.movies ?? [], c.series ?? [], c.events?.[region] ?? [], ...Object.values(c.places ?? {}).map((byRegion) => byRegion[region] ?? [])]
@@ -82,7 +109,7 @@ export function findEntry(id: string, t: Trending | null, c: Catalog | null): Tr
   const lists: TrendEntry[][] = []
   if (t) lists.push(t.movies ?? [], t.series ?? [], ...Object.values(t.events ?? {}))
   if (c) {
-    const genres = [...(c.movies ?? []), ...(c.series ?? []), ...Object.values(c.events ?? {}).flat(), ...Object.values(c.places ?? {}).flatMap((byRegion) => Object.values(byRegion).flat())]
+    const genres = [...(c.activities ?? []), ...(c.movies ?? []), ...(c.series ?? []), ...Object.values(c.events ?? {}).flat(), ...Object.values(c.places ?? {}).flatMap((byRegion) => Object.values(byRegion).flat())]
     lists.push(...genres.map((g) => g.items))
   }
   let found: TrendEntry | undefined
