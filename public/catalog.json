@@ -10036,5 +10036,721 @@
     }
    ]
   }
- }
+ },
+ "activities": [
+  {
+   "id": "atolye",
+   "name": "Atölyeler",
+   "items": [
+    {
+     "id": "activity:seramik",
+     "kind": "activity",
+     "title": "Seramik boyama",
+     "image": "./act/seramik.jpg",
+     "meta": "2 saat · Orta bütçe",
+     "note": "Bir kupa seçin, birbirinize boyayın.",
+     "about": "Hazır bir kupa ya da tabak seçip boyuyorsunuz, atölye fırınlıyor, birkaç gün sonra alıyorsunuz. Yetenek gerekmiyor. Kupaları birbiriniz için boyayıp bitene kadar göstermemek işi eğlenceli yapıyor.",
+     "query": "seramik boyama atölyesi",
+     "tags": [
+      "activities:Sanat ve el işi",
+      "evening:calm",
+      "pace:calm",
+      "budget:mid"
+     ],
+     "why": "TikTok’ta Ankara, İstanbul ve İzmir’de seramik boyama için ayrı ayrı konu sayfaları var.",
+     "whyUrl": "https://www.tiktok.com/discover/ankara-bahcelievler-seramik-boyama"
+    },
+    {
+     "id": "activity:comlek",
+     "kind": "activity",
+     "title": "Çömlek çarkında ilk deneme",
+     "image": "./act/comlek.jpg",
+     "meta": "2 saat · Orta bütçe",
+     "note": "Eller çamur, sonuç sürpriz.",
+     "about": "Tek seferlik deneme derslerinde eğitmen eşliğinde çarkın başına geçiyorsunuz. Üstünüze eski bir şey giyin; çıkan kase yamuk olursa daha iyi hatıra oluyor.",
+     "query": "çömlek atölyesi",
+     "tags": [
+      "activities:Sanat ve el işi",
+      "activities:Yeni bir şey öğrenmek",
+      "pace:some",
+      "budget:mid"
+     ],
+     "why": "Eventbrite’ta çömlek ve el işi buluşmalarına katılım yüzde 116 arttı.",
+     "whyUrl": "https://www.datingnews.com/industry-trends/eventbrite-says-meet-cute-events-are-booming-especially-with-gen-z-singles/"
+    },
+    {
+     "id": "activity:resim",
+     "kind": "activity",
+     "title": "Birlikte resim gecesi",
+     "image": "./act/resim.jpg",
+     "meta": "2-3 saat · Orta bütçe",
+     "note": "Aynı resmi yapın, sonuçları yan yana koyun.",
+     "about": "Tuval, boya ve önlük hazır; eğitmen adım adım gösteriyor. Aynı manzarayı yapıp ikinizin nasıl bambaşka gördüğüne bakmak en keyifli kısmı.",
+     "query": "resim atölyesi",
+     "tags": [
+      "activities:Sanat ve el işi",
+      "evening:lively",
+      "pace:calm",
+      "budget:mid"
+     ],
+     "why": "“Sevgili ile resim boyama” TikTok’ta kendi konu sayfası olan bir arama.",
+     "whyUrl": "https://www.tiktok.com/discover/sevgili-ile-resim-boyama"
+    },
+    {
+     "id": "activity:teraryum",
+     "kind": "activity",
+     "title": "Teraryum yapmak",
+     "image": "./act/teraryum.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "Kavanozun içine küçük bir orman.",
+     "about": "Cam bir kavanoza taş, toprak, yosun ve küçük bitkiler diziyorsunuz. Eve götürüp birlikte büyütülecek bir şeyiniz oluyor; ayda bir su yeter.",
+     "query": "teraryum atölyesi",
+     "tags": [
+      "activities:Sanat ve el işi",
+      "activities:Yeni bir şey öğrenmek",
+      "evening:calm",
+      "pace:calm",
+      "budget:mid"
+     ],
+     "why": "Eventbrite’ta bitki takası ve teraryum atölyeleri yüzde 117 arttı.",
+     "whyUrl": "https://www.datingnews.com/industry-trends/eventbrite-says-meet-cute-events-are-booming-especially-with-gen-z-singles/"
+    },
+    {
+     "id": "activity:cicek",
+     "kind": "activity",
+     "title": "Çiçek aranjmanı atölyesi",
+     "image": "./act/cicek.jpg",
+     "meta": "2 saat · Özel gün bütçesi",
+     "note": "Buketi almak yerine birlikte yapın.",
+     "about": "Mevsim çiçeklerinden kendi buketinizi hazırlamayı öğreniyorsunuz. Yıl dönümü ya da doğum günü için hediyenin kendisi plan oluyor.",
+     "query": "çiçek atölyesi",
+     "tags": [
+      "activities:Sanat ve el işi",
+      "activities:Yeni bir şey öğrenmek",
+      "evening:calm",
+      "pace:calm",
+      "budget:treat"
+     ],
+     "why": "Eventbrite Birleşik Krallık’ta çiçek düzenleme etkinliklerine katılım yüzde 282 arttı.",
+     "whyUrl": "https://eventbrite.com/blog/social-study-event-trends-soft-socializing/"
+    },
+    {
+     "id": "activity:mum",
+     "kind": "activity",
+     "title": "Mum yapımı",
+     "image": "./act/mum.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "Kokusunu siz seçin, akşam yakın.",
+     "about": "Koku karıştırıp kendi mumunuzu döküyorsunuz. Atölye bulamazsanız soya mumu ve fitille evde de yapılıyor.",
+     "query": "mum atölyesi",
+     "tags": [
+      "activities:Sanat ve el işi",
+      "evening:calm",
+      "pace:calm",
+      "budget:mid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oyun",
+   "name": "Oyun ve eğlence",
+   "items": [
+    {
+     "id": "activity:kutu-oyunu",
+     "kind": "activity",
+     "title": "Kutu oyunu kafesi",
+     "image": "./act/kutu-oyunu.jpg",
+     "meta": "2-3 saat · Orta bütçe",
+     "note": "Kural anlatan var, siz seçip oynayın.",
+     "about": "Yüzlerce oyundan birini seçiyorsunuz, çoğu kafede çalışanlar kuralı anlatıyor. İki kişilik oyun isteyin. Kaybeden tatlıyı ısmarlasın.",
+     "query": "kutu oyunu kafe",
+     "tags": [
+      "activities:Kutu oyunu ve oyun gecesi",
+      "evening:lively",
+      "pace:calm",
+      "budget:mid"
+     ],
+     "why": "Türkiye’de ilk Kutu Oyunu Festivali yapıldı; UrbanSurf’teki buluşma sayısı 2023’ten beri artıyor.",
+     "whyUrl": "https://www.hurriyet.com.tr/gundem/yeni-sosyallesme-trendi-kutu-oyunu-bulusmalari-ofis-sohbetlerinin-yerini-aldi-burada-tanisip-evlenen-bile-var-43398634"
+    },
+    {
+     "id": "activity:padel",
+     "kind": "activity",
+     "title": "Padel oynamak",
+     "image": "./act/padel.jpg",
+     "meta": "1 saat · Özel gün bütçesi",
+     "note": "Tenisten kolay, ilk günden oynanıyor.",
+     "about": "Cam duvarlı küçük kortta, dörder kişiyle oynanan raket sporu. Bir çift arkadaş çağırın; raketleri çoğu kulüp kiralıyor. Kort için birkaç gün önceden yer ayırtın.",
+     "query": "padel kortu",
+     "tags": [
+      "activities:Spor yapmak",
+      "activities:Yeni bir şey öğrenmek",
+      "evening:lively",
+      "pace:some",
+      "budget:treat"
+     ],
+     "why": "İstanbul’daki belediye kortlarında yer bulmak için günler önceden rezervasyon gerekiyor.",
+     "whyUrl": "https://www.hurriyet.com.tr/yazarlar/fulya-soybas/nereden-cikti-bu-padel-cilginligi-bos-kort-bulmak-imkansiz-43257396"
+    },
+    {
+     "id": "activity:kacis",
+     "kind": "activity",
+     "title": "Kaçış oyunu",
+     "image": "./act/kacis.jpg",
+     "meta": "1 saat · Orta bütçe",
+     "note": "60 dakikada odadan çıkın.",
+     "about": "Şifreleri birlikte çözüp süre bitmeden çıkmaya çalışıyorsunuz. İlk seferde korkusuz ve orta zorlukta bir oda seçin; rezervasyon şart.",
+     "query": "kaçış oyunu",
+     "tags": [
+      "activities:Kutu oyunu ve oyun gecesi",
+      "evening:lively",
+      "pace:some",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:bowling",
+     "kind": "activity",
+     "title": "Bowling",
+     "image": "./act/bowling.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "İki oyun, bir iddia.",
+     "about": "Hava nasıl olursa olsun açık. Kaybedenin ne yapacağını baştan konuşun. Hafta içi akşamları daha sakin.",
+     "query": "bowling salonu",
+     "tags": [
+      "activities:Spor yapmak",
+      "evening:lively",
+      "pace:some",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:oyun-salonu",
+     "kind": "activity",
+     "title": "Oyun salonu gecesi",
+     "image": "./act/oyun-salonu.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "Çocukken oynadıklarınıza geri dönün.",
+     "about": "Motor yarışı, basket atma, dans makinesi. Baştan bir bütçe belirleyin; biriken biletlerle en saçma hediyeyi alın.",
+     "query": "oyun salonu atari",
+     "tags": [
+      "activities:Kutu oyunu ve oyun gecesi",
+      "evening:lively",
+      "pace:some",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:karaoke",
+     "kind": "activity",
+     "title": "Karaoke",
+     "image": "./act/karaoke.jpg",
+     "meta": "2 saat · Orta bütçe",
+     "note": "Özel oda tutun, utanmak yok.",
+     "about": "Küçük gruplar için özel odası olan yerler var; kimse duymuyor. Üçer şarkı seçin, biri mutlaka düet olsun.",
+     "query": "karaoke",
+     "tags": [
+      "evening:lively",
+      "pace:some",
+      "events:Parti",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:bilardo",
+     "kind": "activity",
+     "title": "Bilardo",
+     "image": "./act/bilardo.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "Sohbet ederken oynanan oyun.",
+     "about": "Saatlik masa kiralanıyor, kural bilmek gerekmiyor. İlk kez oynuyorsanız Amerikan bilardosuyla başlayın.",
+     "query": "bilardo salonu",
+     "tags": [
+      "activities:Spor yapmak",
+      "evening:calm",
+      "pace:calm",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:karting",
+     "kind": "activity",
+     "title": "Karting",
+     "image": "./act/karting.jpg",
+     "meta": "1 saat · Özel gün bütçesi",
+     "note": "On dakikalık gerçek yarış.",
+     "about": "Kask ve kısa bir anlatımdan sonra pisttesiniz. Tur süreleri yazılı veriliyor, tartışma çıkmıyor. Kapalı ayakkabı giyin.",
+     "query": "karting pisti",
+     "tags": [
+      "activities:Spor yapmak",
+      "evening:lively",
+      "pace:wild",
+      "budget:treat"
+     ]
+    },
+    {
+     "id": "activity:tirmanis",
+     "kind": "activity",
+     "title": "Tırmanış duvarı",
+     "image": "./act/tirmanis.jpg",
+     "meta": "2 saat · Orta bütçe",
+     "note": "Yeni başlayana da uygun duvarlar.",
+     "about": "Kapalı salonlarda alçak duvarlarda, minder üstünde ipsiz tırmanılıyor. Ayakkabı kiralanıyor. Rahat giyinin, birbirinize yol tarif edin.",
+     "query": "tırmanış salonu",
+     "tags": [
+      "activities:Spor yapmak",
+      "activities:Yeni bir şey öğrenmek",
+      "evening:lively",
+      "pace:wild",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:buz-pateni",
+     "kind": "activity",
+     "title": "Buz pateni",
+     "image": "./act/buz-pateni.jpg",
+     "meta": "1 saat · Orta bütçe",
+     "note": "Düşmemek için el ele tutuşmak serbest.",
+     "about": "Paten kiralanıyor; kalın çorap ve eldiven getirin. Çıkışta sıcak bir şey için.",
+     "query": "buz pateni pisti",
+     "tags": [
+      "activities:Spor yapmak",
+      "evening:lively",
+      "pace:some",
+      "budget:mid"
+     ],
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acik",
+   "name": "Açık hava",
+   "items": [
+    {
+     "id": "activity:gun-batimi",
+     "kind": "activity",
+     "title": "Gün batımı izlemek",
+     "image": "./act/gun-batimi.jpg",
+     "meta": "1 saat · Ucuz ya da bedava",
+     "note": "Termosa çay, en yüksek tepeye.",
+     "about": "Batıya bakan bir tepe ya da kıyı seçin, güneş batmadan 40 dakika önce orada olun. Asıl renkler güneş battıktan sonraki on dakikada çıkıyor.",
+     "query": "seyir tepesi",
+     "tags": [
+      "evening:nature",
+      "evening:calm",
+      "pace:calm",
+      "activities:Fotoğraf çekmek",
+      "budget:free"
+     ]
+    },
+    {
+     "id": "activity:yuruyus",
+     "kind": "activity",
+     "title": "Doğa yürüyüşü",
+     "image": "./act/yuruyus.jpg",
+     "meta": "Yarım gün · Ucuz ya da bedava",
+     "note": "Şehirden çıkın, telefonu cebe koyun.",
+     "about": "İlk sefer için 5-8 kilometrelik, gidiş dönüşü aynı yoldan olan bir rota seçin. Su, atıştırmalık ve yedek çorap yeter.",
+     "query": "doğa yürüyüşü parkuru",
+     "tags": [
+      "activities:Doğa yürüyüşü",
+      "evening:nature",
+      "pace:some",
+      "budget:free"
+     ],
+     "why": "Gençlerin yüzde 45’i açık havada spor yapıyor (Habitat Derneği, 2025, 1.403 kişi).",
+     "whyUrl": "https://habitatdernegi.org/wp-content/uploads/2026/03/Turkiyede-Genclerin-Iyi-Olma-Hali-Arastirma-Raporu-6-Kisa-Rapor.pdf"
+    },
+    {
+     "id": "activity:piknik",
+     "kind": "activity",
+     "title": "Piknik",
+     "image": "./act/piknik.jpg",
+     "meta": "2-3 saat · Ucuz ya da bedava",
+     "note": "Üç şey siz, üç şey eşiniz getirsin.",
+     "about": "Kimin ne getireceğini söylemeyin, örtüyü açınca görün. Bir kitap ve bir iskambil destesi günü uzatır.",
+     "query": "piknik alanı",
+     "tags": [
+      "activities:Piknik",
+      "evening:nature",
+      "pace:calm",
+      "budget:free"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "activity:bisiklet",
+     "kind": "activity",
+     "title": "Bisiklet turu",
+     "image": "./act/bisiklet.jpg",
+     "meta": "1-2 saat · Ucuz ya da bedava",
+     "note": "Göl ya da sahil boyunca, acele yok.",
+     "about": "Bisikletiniz yoksa kiralayın. Düz bir rota seçin ve ortasına bir çay molası koyun.",
+     "query": "bisiklet kiralama",
+     "tags": [
+      "activities:Bisiklet",
+      "activities:Spor yapmak",
+      "evening:nature",
+      "pace:some",
+      "budget:free"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "activity:kosu",
+     "kind": "activity",
+     "title": "Koşu kulübüne katılmak",
+     "image": "./act/kosu.jpg",
+     "meta": "1 saat · Ucuz ya da bedava",
+     "note": "Sabah koşusu, sonra kahve.",
+     "about": "Birçok kulüp ücretsiz ve her tempoya grup var. En yavaş gruptan başlayın. Koşudan sonraki kahve işin yarısı.",
+     "query": "koşu kulübü",
+     "tags": [
+      "activities:Spor yapmak",
+      "activities:Yeni bir şey öğrenmek",
+      "evening:lively",
+      "pace:some",
+      "budget:free"
+     ],
+     "why": "Koşu kulüplerinin Türkiye’de 2026’da büyümesi bekleniyor (OGGUSTO spor trendleri).",
+     "whyUrl": "https://www.oggusto.com/trendler/2026-spor-trendleri"
+    },
+    {
+     "id": "activity:kus",
+     "kind": "activity",
+     "title": "Kuş gözlemi",
+     "image": "./act/kus.jpg",
+     "meta": "2 saat · Ucuz ya da bedava",
+     "note": "Sessizce durun, neler çıkacak görün.",
+     "about": "Sulak alanlar ve büyük parklar uygun. Bir dürbün ve kuş sesini tanıyan ücretsiz bir telefon uygulaması yeter. Erken saat daha iyi.",
+     "query": "kuş gözlem alanı",
+     "tags": [
+      "activities:Doğa yürüyüşü",
+      "evening:nature",
+      "activities:Yeni bir şey öğrenmek",
+      "activities:Fotoğraf çekmek",
+      "pace:calm",
+      "budget:free"
+     ],
+     "why": "Eventbrite’ta kuş gözlemi buluşmaları yüzde 131 arttı.",
+     "whyUrl": "https://www.datingnews.com/industry-trends/eventbrite-says-meet-cute-events-are-booming-especially-with-gen-z-singles/"
+    },
+    {
+     "id": "activity:yildiz",
+     "kind": "activity",
+     "title": "Yıldız izlemek",
+     "image": "./act/yildiz.jpg",
+     "meta": "2 saat · Ucuz ya da bedava",
+     "note": "Şehir ışığından bir saat uzaklaşın.",
+     "about": "Aysız bir gece seçin, telefon ekranını kısın ve gözünüzün karanlığa alışması için 20 dakika bekleyin. Battaniye ve sıcak içecek şart.",
+     "query": "yıldız gözlem alanı",
+     "tags": [
+      "evening:nature",
+      "pace:calm",
+      "activities:Kısa kaçamak ve gezi",
+      "evening:calm",
+      "budget:free"
+     ]
+    },
+    {
+     "id": "activity:kano",
+     "kind": "activity",
+     "title": "Kano ya da kürek",
+     "image": "./act/kano.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "Aynı yöne kürek çekebilecek misiniz?",
+     "about": "Durgun göl ve nehirlerde saatlik kiralanıyor, can yeleği veriliyor. Yedek kıyafet alın.",
+     "query": "kano kiralama",
+     "tags": [
+      "activities:Spor yapmak",
+      "evening:nature",
+      "pace:some",
+      "budget:mid"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "activity:kamp",
+     "kind": "activity",
+     "title": "Bir gecelik kamp",
+     "image": "./act/kamp.jpg",
+     "meta": "1 gece · Orta bütçe",
+     "note": "Çadır, ateş, başka bir şey yok.",
+     "about": "İlk sefer için tuvaleti ve suyu olan bir kamp alanı seçin. Ateşi yalnızca izin verilen yerde yakın.",
+     "query": "kamp alanı",
+     "tags": [
+      "activities:Kısa kaçamak ve gezi",
+      "evening:nature",
+      "pace:some",
+      "budget:mid"
+     ],
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "activity:kizak",
+     "kind": "activity",
+     "title": "Karda kızak kaymak",
+     "image": "./act/kizak.jpg",
+     "meta": "Yarım gün · Orta bütçe",
+     "note": "İlk kar yağınca plan hazır olsun.",
+     "about": "Kayak bilmek gerekmiyor, yakındaki bir kayak merkezinin kızak alanı yeter. Yanınıza kuru eldiven alın.",
+     "query": "kızak kayak merkezi",
+     "tags": [
+      "activities:Kısa kaçamak ve gezi",
+      "evening:nature",
+      "pace:some",
+      "budget:mid"
+     ],
+     "months": [
+      12,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sehir",
+   "name": "Şehirde",
+   "items": [
+    {
+     "id": "activity:muze",
+     "kind": "activity",
+     "title": "Müze ya da sergi",
+     "image": "./act/muze.jpg",
+     "meta": "2 saat · Ucuz ya da bedava",
+     "note": "Herkes en sevdiği üç eseri seçsin.",
+     "about": "Hepsini gezmeye çalışmayın. Ayrı gezip üç eser seçin, sonra birbirinize gösterin. Müzekart varsa devlet müzelerine giriş ücretsiz.",
+     "query": "müze",
+     "tags": [
+      "activities:Müze ve sergi gezmek",
+      "evening:calm",
+      "pace:calm",
+      "budget:free"
+     ]
+    },
+    {
+     "id": "activity:kitapci",
+     "kind": "activity",
+     "title": "Kitapçı buluşması",
+     "image": "./act/kitapci.jpg",
+     "meta": "1-2 saat · Ucuz ya da bedava",
+     "note": "Birbirinize birer kitap seçin.",
+     "about": "Yarım saat ayrı dolaşın, diğerine uygun bir kitap bulun, neden onu seçtiğinizi kahve içerken anlatın.",
+     "query": "kitap kafe",
+     "tags": [
+      "activities:Kitapçı ve kafe turu",
+      "evening:calm",
+      "pace:calm",
+      "budget:free"
+     ]
+    },
+    {
+     "id": "activity:plak",
+     "kind": "activity",
+     "title": "Plakçı ve antikacı turu",
+     "image": "./act/plak.jpg",
+     "meta": "2 saat · Ucuz ya da bedava",
+     "note": "Hiçbir şey almasanız da güzel.",
+     "about": "İkinci el dükkanlarını ve antika pazarını gezin. Belirlediğiniz küçük bütçeyle birbirinize en tuhaf hediyeyi bulun.",
+     "query": "plakçı antikacı",
+     "tags": [
+      "activities:Kitapçı ve kafe turu",
+      "activities:Sanat ve el işi",
+      "activities:Fotoğraf çekmek",
+      "evening:calm",
+      "pace:calm",
+      "budget:free"
+     ]
+    },
+    {
+     "id": "activity:gece-yuruyusu",
+     "kind": "activity",
+     "title": "Gece yürüyüşü",
+     "image": "./act/gece-yuruyusu.jpg",
+     "meta": "1 saat · Ucuz ya da bedava",
+     "note": "Işıklı sokaklar, uzun sohbet.",
+     "about": "Bilmediğiniz bir semtte inin, haritaya bakmadan yürüyün. Yolda ilk gördüğünüz çorbacıda ya da dondurmacıda durun.",
+     "query": "yürüyüş yolu",
+     "tags": [
+      "evening:calm",
+      "pace:calm",
+      "activities:Fotoğraf çekmek",
+      "budget:free"
+     ]
+    },
+    {
+     "id": "activity:standup",
+     "kind": "activity",
+     "title": "Stand-up gecesi",
+     "image": "./act/standup.jpg",
+     "meta": "2 saat · Orta bütçe",
+     "note": "Birlikte gülmek en kolayı.",
+     "about": "Açık mikrofon geceleri büyük gösterilerden ucuz ve daha samimi. Ön sıraya oturursanız size laf atılabilir. Biletli gösteriler Keşfet’in Etkinlikler bölümünde.",
+     "query": "stand up gösteri",
+     "tags": [
+      "evening:lively",
+      "pace:calm",
+      "events:Stand-up",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:barinak",
+     "kind": "activity",
+     "title": "Barınakta gönüllü olmak",
+     "image": "./act/barinak.jpg",
+     "meta": "2-3 saat · Ucuz ya da bedava",
+     "note": "Köpek gezdirin, mama götürün.",
+     "about": "Gitmeden önce arayıp neye ihtiyaç olduğunu ve ziyaret saatlerini sorun. Bazı barınaklar köpek gezdirmeye izin veriyor.",
+     "query": "hayvan barınağı",
+     "tags": [
+      "activities:Yeni bir şey öğrenmek",
+      "evening:calm",
+      "pace:calm",
+      "budget:free"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lezzet",
+   "name": "Lezzet",
+   "items": [
+    {
+     "id": "activity:kahvalti",
+     "kind": "activity",
+     "title": "Uzun kahvaltı",
+     "image": "./act/kahvalti.jpg",
+     "meta": "2 saat · Orta bütçe",
+     "note": "Saat 10’da oturun, öğlene kalkın.",
+     "about": "Serpme kahvaltı iki kişiye çoğu yerde fazla geliyor; önce bir kişilik sorun. Hafta sonu yer ayırtın.",
+     "query": "kahvaltı mekanı",
+     "tags": [
+      "activities:Kitapçı ve kafe turu",
+      "evening:calm",
+      "pace:calm",
+      "budget:mid"
+     ],
+     "why": "Gençlerin yüzde 59’u arkadaşlarıyla kafede, kahvede buluşuyor (Habitat Derneği, 2025).",
+     "whyUrl": "https://habitatdernegi.org/wp-content/uploads/2026/03/Turkiyede-Genclerin-Iyi-Olma-Hali-Arastirma-Raporu-6-Kisa-Rapor.pdf"
+    },
+    {
+     "id": "activity:matcha",
+     "kind": "activity",
+     "title": "Matcha ve kahve tadımı",
+     "image": "./act/matcha.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "Üç kafe, üç bardak, bir kazanan.",
+     "about": "Aynı semtte üç yere gidin, her birinde tek içeceği paylaşın ve puan verin. Sonunda kendi listeniz olur.",
+     "query": "matcha kahve dükkanı",
+     "tags": [
+      "activities:Kitapçı ve kafe turu",
+      "evening:calm",
+      "activities:Yeni bir şey öğrenmek",
+      "pace:calm",
+      "budget:mid"
+     ],
+     "why": "Eventbrite Birleşik Krallık’ta çay, matcha ve kahve tadımlarına katılım yüzde 49 arttı.",
+     "whyUrl": "https://eventbrite.com/blog/social-study-event-trends-soft-socializing/"
+    },
+    {
+     "id": "activity:sicak-cikolata",
+     "kind": "activity",
+     "title": "Sıcak çikolata, salep, boza",
+     "image": "./act/sicak-cikolata.jpg",
+     "meta": "1 saat · Ucuz ya da bedava",
+     "note": "Soğuk havanın en güzel bahanesi.",
+     "about": "Üçünü de söyleyip paylaşın. Üstüne kısa bir yürüyüş iyi gider.",
+     "query": "salep sıcak çikolata",
+     "tags": [
+      "evening:calm",
+      "pace:calm",
+      "food:Tatlıcılar",
+      "budget:free"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "activity:sokak-lezzeti",
+     "kind": "activity",
+     "title": "Sokak lezzetleri turu",
+     "image": "./act/sokak-lezzeti.jpg",
+     "meta": "2-3 saat · Orta bütçe",
+     "note": "Beş durak, her durakta bir porsiyon.",
+     "about": "Doymadan ilerlemenin yolu her durakta tek porsiyonu bölüşmek: midye, kokoreç, döner, kestane, tatlı.",
+     "query": "sokak lezzetleri",
+     "tags": [
+      "evening:lively",
+      "pace:calm",
+      "activities:Fotoğraf çekmek",
+      "food:Kebap ve et",
+      "budget:mid"
+     ]
+    },
+    {
+     "id": "activity:tatli",
+     "kind": "activity",
+     "title": "Tatlı turu",
+     "image": "./art/baklava.jpg",
+     "meta": "1-2 saat · Orta bütçe",
+     "note": "Şehrin en iyisini siz seçin.",
+     "about": "Aynı tatlıyı üç ayrı yerde deneyin: üç künefe, üç sütlaç ya da üç cheesecake. Puanları yazın.",
+     "query": "tatlıcı",
+     "tags": [
+      "food:Tatlıcılar",
+      "evening:calm",
+      "pace:calm",
+      "budget:mid"
+     ],
+     "illustrated": true
+    }
+   ]
+  }
+ ]
 }

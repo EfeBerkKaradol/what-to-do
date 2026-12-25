@@ -5,7 +5,7 @@ import type { Kind } from '../lib/types'
  * A poster, photograph or event picture. Without one (or when it fails to load) the
  * generated illustration for the item's kind stands in; the title's initial is the last resort.
  */
-export function Cover({ src, title, kind, className = '' }: { src?: string; title: string; kind?: Kind; className?: string }) {
+export function Cover({ src, title, kind, className = '', eager = false }: { src?: string; title: string; kind?: Kind; className?: string; eager?: boolean }) {
   // 0: the item's own picture, 1: the illustration for its kind, 2: the initial
   const [stage, setStage] = useState(0)
   useEffect(() => setStage(0), [src])
@@ -18,7 +18,7 @@ export function Cover({ src, title, kind, className = '' }: { src?: string; titl
         className={`cover ${className}`}
         src={url}
         alt=""
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         referrerPolicy="no-referrer"
         draggable={false}

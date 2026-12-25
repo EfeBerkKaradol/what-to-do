@@ -22,6 +22,8 @@ const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../public/trending
 const CATALOG_OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../public/catalog.json')
 // Hand-picked places by city and category (walking parks and the like); copied into the catalogue as they are.
 const PLACES = resolve(dirname(fileURLToPath(import.meta.url)), '../data/places.json')
+// Hand-picked things to do, with the reason each one is popular; also copied as they are.
+const ACTIVITIES = resolve(dirname(fileURLToPath(import.meta.url)), '../data/activities.json')
 const PER_GROUP = 12
 const PER_GENRE = 10
 const UA = 'Mozilla/5.0 (compatible; what-to-do-trending/1.0)'
@@ -395,6 +397,11 @@ async function readJson(path) {
   }
 }
 
+/** A hand-kept list; a missing or broken file is an error, not an empty shelf. */
+async function readList(path) {
+  return JSON.parse(await readFile(path, 'utf8'))
+}
+
 /** Writes the document; the timestamp only moves when the content did, so a quiet day makes no commit. */
 async function writeDoc(path, prev, next) {
   const { updatedAt: _ignored, ...prevBody } = prev
@@ -459,6 +466,7 @@ async function main() {
     series: seriesGenres,
     events: ev?.genres ?? prevCatalog.events ?? {},
     places: await readJson(PLACES),
+    activities: await readList(ACTIVITIES),
   })
   const evGenres = Object.entries(ev?.genres ?? prevCatalog.events ?? {}).map(([k, v]) => `${k}:${v.length}`).join(' ')
   console.log(`catalog.json ${catChanged ? 'updated' : 'unchanged'} — film genres ${movieGenres.length} · series genres ${seriesGenres.length} · event genres ${evGenres}`)
