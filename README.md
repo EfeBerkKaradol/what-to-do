@@ -113,7 +113,7 @@ npm run ios      && npm run ios:open       # Xcode
 npm run android  && npm run android:open   # Android Studio
 ```
 
-GitHub → Actions altında **Android uygulaması** telefona doğrudan kurulabilen bir APK üretir, **iPhone uygulaması** iPhone projesinin derlendiğini sınar (Run workflow). Mağaza metinleri `magaza/` klasöründe, kalan adımlar `TODO.md` dosyasında.
+GitHub → Actions altında **Android uygulaması** telefona doğrudan kurulabilen bir APK üretir, **iPhone uygulaması** uygulamayı TestFlight'a gönderir (Run workflow). Mağaza metinleri `magaza/` klasöründe, kalan adımlar `TODO.md` dosyasında.
 
 ## Yapı
 
