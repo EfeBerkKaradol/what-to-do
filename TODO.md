@@ -15,11 +15,15 @@
 
 ## iPhone
 
-- [ ] **Apple Developer Program ödemesi.** Kayıt formu dolduruldu, kimlik doğrulandı. Ödeme kart hesap kesim tarihinden sonra yapılacak. Son ekranda yıllık 98,99 USD yazıyor; kayıt sayfasında 650 TL görünmüştü. Ödemeden önce iki tutarın neden farklı olduğunu kontrol et (uygulama içi ödeme mi, web mi).
-- [ ] **iOS 26.5 platform paketi.** Xcode → Settings → Components → iOS 26.5 → Get (ya da `xcodebuild -downloadPlatform iOS`). Bu olmadan uygulama Mac'te derlenmiyor.
-- [ ] Paket kurulunca uygulamayı simülatörde derle ve dene (`npm run ios`, sonra `npm run ios:open`).
-- [ ] Hesap onaylanınca: Apple Developer'da `com.efeberkkaradol.neyapsak` kimliğini kaydet, Xcode'da Signing & Capabilities → Team seç, telefonda dene.
-- [ ] App Store Connect: uygulama kaydı, metinler ve ekran görüntüleri (`magaza/`), gizlilik bilgileri, TestFlight.
+- [x] Apple Developer Program ödemesi (25 Aralık 2026).
+- [ ] developer.apple.com → Identifiers: `com.efeberkkaradol.neyapsak` kimliğini kaydet.
+- [ ] App Store Connect → Apps → + → New App: ad "Ne Yapsak", Türkçe, bu kimlik, SKU `neyapsak`.
+- [ ] App Store Connect → Users and Access → Integrations → Team Keys: Admin rolüyle bir anahtar oluştur, `.p8` dosyasını sakla.
+- [ ] GitHub → Settings → Secrets and variables → Actions:
+      - **Secrets:** `ASC_KEY_P8` (`.p8` dosyasının tüm içeriği)
+      - **Variables:** `ASC_KEY_ID`, `ASC_ISSUER_ID` (ikisi de anahtar sayfasında), `APPLE_TEAM_ID` (developer.apple.com → Membership)
+- [ ] GitHub → Actions → **iPhone uygulaması** → Run workflow (main). Uygulama TestFlight'a gider; telefonda TestFlight ile dene.
+- [ ] App Store Connect: metinler ve ekran görüntüleri (`magaza/`), gizlilik bilgileri, incelemeci için deneme hesabı, sonra incelemeye gönder.
 
 ## Diğer
 
