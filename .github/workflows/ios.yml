@@ -1,0 +1,26 @@
+name: iPhone uygulaması
+
+# A simulator build, which proves that the project compiles; the App Store needs a signed build from Xcode.
+# Kept apart from Android because GitHub has few Macs: a job that finds none is cancelled after 15 minutes.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['ios/**', 'capacitor.config.ts', 'package-lock.json', '.github/workflows/ios.yml']
+
+permissions:
+  contents: read
+
+env:
+  VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+  VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run ios
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
