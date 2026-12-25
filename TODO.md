@@ -6,7 +6,7 @@
 
 ## Android
 
-- [ ] GitHub → Actions → **Telefon uygulaması** → Run workflow. Çıkan `ne-yapsak-android-apk` dosyasını telefona kurup dene.
+- [ ] GitHub → Actions → **Android uygulaması** → Run workflow. Çıkan `ne-yapsak-android-apk` dosyasını telefona kurup dene.
 - [ ] Google Play Console hesabı aç (tek seferlik ücret). Yeni kişisel hesaplarda yayından önce 12 kişiyle 14 günlük kapalı test gerekiyor.
 - [ ] Yükleme anahtarı oluştur ve güvenli bir yerde sakla (depoya koyma):
       `keytool -genkeypair -v -keystore yukleme.jks -alias neyapsak -keyalg RSA -keysize 2048 -validity 10000`

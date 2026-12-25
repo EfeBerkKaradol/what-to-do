@@ -1,12 +1,10 @@
-name: Telefon uygulaması
+name: Android uygulaması
 
-# Builds the phone apps without a computer of your own:
-#  - Android: an APK to install directly and, once the upload key is set, the signed AAB for Google Play
-#  - iPhone:  a simulator build, which proves that the project compiles (the App Store needs a signed build from Xcode)
+# An APK to install directly and, once the upload key is set, the signed AAB for Google Play.
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['android/**', 'ios/**', 'capacitor.config.ts', 'package-lock.json', '.github/workflows/mobile.yml']
+    paths: ['android/**', 'capacitor.config.ts', 'package-lock.json', '.github/workflows/android.yml']
 
 permissions:
   contents: read
@@ -52,13 +50,3 @@ jobs:
           name: ne-yapsak-google-play-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: ignore
-
-  ios:
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
-      - run: npm ci
-      - run: npm run ios
-      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
