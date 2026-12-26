@@ -31,7 +31,7 @@ jobs:
         run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: ne-yapsak-android-apk
+          name: etkinlik-fikrim-android-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
       - name: Google Play için imzalı AAB
         # Runs only once the three secrets in TODO.md exist.
@@ -47,6 +47,6 @@ jobs:
           rm "$RUNNER_TEMP/upload.jks"
       - uses: actions/upload-artifact@v4
         with:
-          name: ne-yapsak-google-play-aab
+          name: etkinlik-fikrim-google-play-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: ignore

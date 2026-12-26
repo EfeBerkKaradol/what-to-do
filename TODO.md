@@ -6,18 +6,18 @@
 
 ## Android
 
-- [ ] GitHub → Actions → **Android uygulaması** → Run workflow. Çıkan `ne-yapsak-android-apk` dosyasını telefona kurup dene.
+- [ ] GitHub → Actions → **Android uygulaması** → Run workflow. Çıkan `etkinlik-fikrim-android-apk` dosyasını telefona kurup dene.
 - [ ] Google Play Console hesabı aç (tek seferlik ücret). Yeni kişisel hesaplarda yayından önce 12 kişiyle 14 günlük kapalı test gerekiyor.
 - [ ] Yükleme anahtarı oluştur ve güvenli bir yerde sakla (depoya koyma):
-      `keytool -genkeypair -v -keystore yukleme.jks -alias neyapsak -keyalg RSA -keysize 2048 -validity 10000`
+      `keytool -genkeypair -v -keystore yukleme.jks -alias etkinlikfikrim -keyalg RSA -keysize 2048 -validity 10000`
 - [ ] GitHub → Settings → Secrets → Actions: `ANDROID_KEYSTORE_BASE64` (`base64 -i yukleme.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`. Sonraki çalıştırma Play'e yüklenecek AAB dosyasını da üretir.
 - [ ] Play Console: metinler, ekran görüntüleri (`magaza/`), veri güvenliği formu, gizlilik adresi.
 
 ## iPhone
 
 - [x] Apple Developer Program ödemesi (25 Aralık 2026).
-- [ ] developer.apple.com → Identifiers: `com.efeberkkaradol.neyapsak` kimliğini kaydet.
-- [ ] App Store Connect → Apps → + → New App: ad "Ne Yapsak", Türkçe, bu kimlik, SKU `neyapsak`.
+- [ ] developer.apple.com → Identifiers: `com.efeberkkaradol.etkinlikfikrim` kimliğini kaydet.
+- [ ] App Store Connect → Apps → + → New App: ad "Etkinlik Fikrim", Türkçe, bu kimlik, SKU `etkinlikfikrim`.
 - [ ] App Store Connect → Users and Access → Integrations → Team Keys: Admin rolüyle bir anahtar oluştur, `.p8` dosyasını sakla.
 - [ ] GitHub → Settings → Secrets and variables → Actions:
       - **Secrets:** `ASC_KEY_P8` (`.p8` dosyasının tüm içeriği)

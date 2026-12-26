@@ -1,13 +1,14 @@
 // Lets the site be installed and opened without a connection. Always asks the network first,
 // so a new version is never held back; the copy is only for when there is no answer.
-const CACHE = 'neyapsak-1'
+// 'neyapsak-' is the app's earlier name; its copies are cleared too.
+const CACHE = 'etkinlikfikrim-1'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('neyapsak-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => /^(neyapsak|etkinlikfikrim)-/.test(k) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   )
 })

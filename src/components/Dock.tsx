@@ -48,7 +48,7 @@ export function Dock({ route }: { route: Route }) {
       <nav className="dock dock--center" aria-label="Ana menü">
         <a className="dock__gear" href={ROUTES.settings} aria-label="Ayarlar"><IconSettings /></a>
         <span className="dock__titles">
-          <h1>Ne Yapsak</h1>
+          <h1>Etkinlik Fikrim</h1>
           {pair && (
             <span className="dock__pair">
               {me?.couple?.photo && <Avatar path={me.couple.photo} bucket="memories" name={pair} size={22} />}
