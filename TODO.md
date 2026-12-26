@@ -4,6 +4,8 @@
 
 - [ ] Supabase → SQL Editor'de `supabase/migrations/20261225000000_delete_account.sql` dosyasını çalıştır. Bu yapılmadan "Hesabımı sil" çalışmaz; iki mağaza da hesap silmeyi ister.
 
+- [ ] Supabase → Authentication → Emails: SMTP ve "Reset password" metni (README, Kurulum 7. adım). Bu yapılmadan kullanıcılar şifresini yenileyemez.
+
 ## Android
 
 - [ ] GitHub → Actions → **Android uygulaması** → Run workflow. Çıkan `etkinlik-fikrim-android-apk` dosyasını telefona kurup dene.
