@@ -59,7 +59,7 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
     <main className="door">
       <form className="door__card" onSubmit={submit} noValidate>
         <header className="door__head">
-          <h1>Ne Yapsak</h1>
+          <h1>Etkinlik Fikrim</h1>
           <p>İkiniz için, bugün ne yapacağınıza birlikte karar verin.</p>
         </header>
 
@@ -135,7 +135,7 @@ export function SetupNotice() {
     <main className="door">
       <div className="door__card">
         <header className="door__head">
-          <h1>Ne Yapsak</h1>
+          <h1>Etkinlik Fikrim</h1>
           <p>Giriş için veritabanı bağlantısı ayarlanmamış.</p>
         </header>
         <p className="door__msg">

@@ -76,12 +76,12 @@ Deno.serve(async (req) => {
   const link = site ? `${site.replace(/#.*$/, '')}#/ayarlar` : ''
   const html = `
     <div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111">
-      <p><b>${who}</b> (kod: ${code}) seni Ne Yapsak'ta eşleşmeye davet etti.</p>
+      <p><b>${who}</b> (kod: ${code}) seni Etkinlik Fikrim'de eşleşmeye davet etti.</p>
       <p>Kabul edersen listeleriniz birleşir; ne yapacağınıza birlikte karar verirsiniz.</p>
-      ${link ? `<p><a href="${escape(link)}">Daveti Ne Yapsak'ta gör</a></p>` : ''}
+      ${link ? `<p><a href="${escape(link)}">Daveti Etkinlik Fikrim'de gör</a></p>` : ''}
       <p style="color:#777;font-size:13px">Bu daveti beklemiyorsan e-postayı yok sayabilirsin; sen kabul etmedikçe bir şey değişmez.</p>
     </div>`
-  const text = `${plainName} (kod: ${sender?.code ?? ''}) seni Ne Yapsak'ta eşleşmeye davet etti.\n` +
+  const text = `${plainName} (kod: ${sender?.code ?? ''}) seni Etkinlik Fikrim'de eşleşmeye davet etti.\n` +
     `Kabul edersen listeleriniz birleşir.${link ? `\n\nDaveti gör: ${link}` : ''}`
 
   try {
@@ -92,9 +92,9 @@ Deno.serve(async (req) => {
       auth: { user: gmailUser, pass: gmailPass },
     })
     await transport.sendMail({
-      from: `Ne Yapsak <${gmailUser}>`,
+      from: `Etkinlik Fikrim <${gmailUser}>`,
       to,
-      subject: `${plainName} seni Ne Yapsak'a davet etti`,
+      subject: `${plainName} seni Etkinlik Fikrim'e davet etti`,
       text,
       html,
     })

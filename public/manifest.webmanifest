@@ -1,6 +1,6 @@
 {
-  "name": "Ne Yapsak",
-  "short_name": "Ne Yapsak",
+  "name": "Etkinlik Fikrim",
+  "short_name": "Etkinlik Fikrim",
   "description": "İkiniz için bugünün planı.",
   "start_url": "./",
   "display": "standalone",

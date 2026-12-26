@@ -1,6 +1,6 @@
 # Mağaza metinleri
 
-**Ad:** Ne Yapsak
+**Ad:** Etkinlik Fikrim
 **Alt başlık (App Store, en çok 30 karakter):** Birlikte ne yapacağınızı seçin
 **Kısa açıklama (Play, en çok 80 karakter):** Aktivite, mekan, film ve etkinlikler arasından bugün ne yapacağınızı seçin.
 **Kategori:** Yaşam Tarzı

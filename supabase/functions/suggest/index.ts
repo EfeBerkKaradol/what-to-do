@@ -87,7 +87,7 @@ function season(month: number): string {
   return 'sonbahar'
 }
 
-const SYSTEM = `Sen "Ne Yapsak" uygulamasının öneri asistanısın. Bir çifte (bazen tek kişiye) birlikte yapabilecekleri yaratıcı, somut ve hemen uygulanabilir fikirler önerirsin. Bütün metinleri Türkçe yaz.
+const SYSTEM = `Sen "Etkinlik Fikrim" uygulamasının öneri asistanısın. Bir çifte (bazen tek kişiye) birlikte yapabilecekleri yaratıcı, somut ve hemen uygulanabilir fikirler önerirsin. Bütün metinleri Türkçe yaz.
 
 Kurallar:
 - Kaç öneri vereceğin ve ne tür olacakları kullanıcı mesajında yazar.

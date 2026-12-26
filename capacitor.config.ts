@@ -3,8 +3,8 @@ import type { CapacitorConfig } from '@capacitor/cli'
 // The iPhone and Android apps are the same site, bundled inside each app (dist/), not loaded from the web.
 const config: CapacitorConfig = {
   // Change this to the identifier registered on the Apple Developer account if it differs.
-  appId: 'com.efeberkkaradol.neyapsak',
-  appName: 'Ne Yapsak',
+  appId: 'com.efeberkkaradol.etkinlikfikrim',
+  appName: 'Etkinlik Fikrim',
   webDir: 'dist',
   backgroundColor: '#000000',
   ios: {
