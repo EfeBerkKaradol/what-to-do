@@ -86,6 +86,7 @@ export function explain(err: unknown): string {
     [/password should be at least|password.*(short|length)/i, 'Şifre en az 6 karakter olmalı.'],
     [/email not confirmed/i, 'E-posta adresiniz henüz onaylanmadı. Gelen kutunuzdaki bağlantıya tıklayın.'],
     [/unable to validate email|invalid email|email address .* is invalid/i, 'Geçerli bir e-posta adresi yazın.'],
+    [/token has expired|otp.*(expired|invalid)|invalid.*otp/i, 'Kod yanlış ya da süresi dolmuş. Maildeki son kodu yazın ya da yeni kod isteyin.'],
     [/rate limit|too many|security purposes/i, 'Çok fazla deneme oldu. Biraz bekleyip yeniden deneyin.'],
     [/should be different from the old/i, 'Yeni şifre eskisinden farklı olmalı.'],
     [/failed to fetch|network/i, 'Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin.'],
@@ -222,6 +223,15 @@ export async function signUp(name: string, email: string, password: string): Pro
 
 export async function sendReset(email: string) {
   const { error } = await need().auth.resetPasswordForEmail(email.trim(), { redirectTo: siteUrl() })
+  if (error) throw new Error(explain(error))
+}
+
+/**
+ * Checks the code from the reset e-mail; a right one opens the "new password" screen. A code
+ * works wherever it is typed, while a link only works in the browser that asked for it.
+ */
+export async function checkResetCode(email: string, code: string) {
+  const { error } = await need().auth.verifyOtp({ email: email.trim(), token: code.replace(/\D/g, ''), type: 'recovery' })
   if (error) throw new Error(explain(error))
 }
 

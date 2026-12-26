@@ -83,7 +83,7 @@ Veritabanı ve giriş için [Supabase](https://supabase.com), davet e-postası i
 2. **Tablolar.** SQL Editor'de `supabase/migrations/` içindeki dosyaları ad sırasıyla (`…000000_accounts_and_couples.sql`, `…010000_done_media.sql`, `…020000_media_limit.sql`, `…030000_tastes_and_ideas.sql`, `…040000_profiles_photos_theme.sql`, `…050000_partner_theme.sql`, `20261205000000_surprise.sql`, `20261225000000_delete_account.sql`) çalıştırın (ya da Supabase CLI ile `supabase link` + `supabase db push`).
 3. **Giriş ayarları.** Authentication → Sign In / Providers → Email:
    - Kaydolan doğrudan içeri girsin diye **Confirm email** kapalı olsun. Açık bırakırsanız uygulama "e-postanızdaki bağlantıya tıklayın" der; bu da çalışır.
-   - Authentication → URL Configuration → **Site URL**: `https://<kullanıcı>.github.io/what-to-do/`; **Redirect URLs**'e aynı adresi ve geliştirme için `http://localhost:5183/` ekleyin (şifre yenileme bağlantısı buraya döner).
+   - Authentication → URL Configuration → **Site URL**: `https://<kullanıcı>.github.io/what-to-do/`; **Redirect URLs**'e aynı adresi ve geliştirme için `http://localhost:5183/` ekleyin (e-postalardaki bağlantılar buraya döner; boş kalırsa `localhost`'a gider ve telefonda açılmaz).
 4. **Site.** Project Settings → API'den proje adresini ve `anon`/publishable anahtarı alın.
    - Yerelde: `.env.example` dosyasını `.env.local` olarak kopyalayıp doldurun.
    - GitHub'da: Settings → Secrets and variables → Actions → **Variables** altına `SUPABASE_URL` ve `SUPABASE_ANON_KEY`. (Bu anahtar tarayıcı için yapılmıştır; erişimi veritabanındaki kurallar sınırlar. `service_role` anahtarını asla buraya koymayın.)
@@ -98,7 +98,9 @@ Veritabanı ve giriş için [Supabase](https://supabase.com), davet e-postası i
    - Supabase → Edge Functions → **Secrets**: `ANTHROPIC_API_KEY`. Anahtar yalnızca burada durur; siteye ya da GitHub'a konmaz.
    Bu adım yapılmasa da zevk testi ve ortak zevk eşleştirmesi çalışır; "Öner" düğmesi "henüz kurulmadı" der.
 
-Supabase'in kendi e-postaları (şifre yenileme, açıksa kayıt onayı) yerleşik sunucusuyla saatte birkaç taneyle sınırlıdır; çok kullanılırsa Authentication → SMTP'den aynı Gmail adresini ve uygulama şifresini (`smtp.gmail.com`, port 465) bağlayabilirsiniz.
+7. **Şifre yenileme e-postası.** Supabase'in yerleşik sunucusu yalnızca proje ekibine, saatte 2 e-posta gönderir ve gönderen adı değişmez; başkaları şifresini yenileyemez. Bu yüzden gerekli:
+   - Authentication → Emails → **SMTP Settings**: Enable custom SMTP; Sender name `Etkinlik Fikrim`, Sender email ve Username Gmail adresi, Host `smtp.gmail.com`, Port `465`, Password uygulama şifresi. Gönderen adresini her kullanıcı görür; bu iş için ayrı bir Gmail açmak daha iyidir.
+   - Authentication → Emails → Templates → **Reset password**: konu `Etkinlik Fikrim şifre kodun`, içerik `supabase/templates/reset-password.html`. Uygulama bağlantı değil, bu koddaki sayıyı ister.
 
 ## Yakındaki mekanlar
 
@@ -124,6 +126,7 @@ src/lib/merge.ts             cihazdaki listeyle ortak listeyi birleştirme
 src/lib/account.ts           giriş, kullanıcı kodu, davet ve eşleşme
 src/lib/sync.ts              listeyi veritabanıyla eşitleme (sürüm kontrollü, anlık)
 supabase/migrations/         tablolar, erişim kuralları, davet ve eşleşme fonksiyonları
+supabase/templates/          Supabase'e yapıştırılan e-posta metinleri
 supabase/functions/          davet e-postası ve yapay zekâ önerileri
 src/lib/taste.ts             zevk testi soruları ve ortak zevk eşleştirmesi
 src/lib/ideas.ts             "Bize özel öner" istekleri

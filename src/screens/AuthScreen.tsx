@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
-import { sendReset, setNewPassword, signIn, signUp } from '../lib/account'
+import { checkResetCode, sendReset, setNewPassword, signIn, signUp } from '../lib/account'
 import { legacyName } from '../lib/store'
 
-type Mode = 'signin' | 'signup' | 'forgot' | 'recovery'
+type Mode = 'signin' | 'signup' | 'forgot' | 'code' | 'recovery'
 
 /**
  * The door. Sign in, or sign up if there is no account yet; either way the site opens
@@ -13,6 +13,7 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
   const [name, setName] = useState(legacyName)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -37,7 +38,10 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
         if (!inside) setNotice('Hesabınız açıldı. E-postanıza gelen bağlantıya tıklayınca içeri girersiniz.')
       } else if (mode === 'forgot') {
         await sendReset(email)
-        setNotice('Şifre yenileme bağlantısı e-postanıza gönderildi.')
+        setCode('')
+        go('code')
+      } else if (mode === 'code') {
+        await checkResetCode(email, code)
       } else {
         await setNewPassword(password)
       }
@@ -52,6 +56,7 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
     signin: 'Giriş yap',
     signup: 'Hesap aç',
     forgot: 'Şifreni yenile',
+    code: 'Kodu yaz',
     recovery: 'Yeni şifre',
   }
 
@@ -73,7 +78,8 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
             </button>
           </div>
         )}
-        {(mode === 'forgot' || mode === 'recovery') && <h2 className="door__title">{titles[mode]}</h2>}
+        {(mode === 'forgot' || mode === 'code' || mode === 'recovery') && <h2 className="door__title">{titles[mode]}</h2>}
+        {mode === 'code' && <p className="door__msg">{email.trim()} adresine bir kod gönderdik. Gelmediyse istenmeyen postalara da bakın.</p>}
 
         {mode === 'signup' && (
           <label className="field">
@@ -81,13 +87,19 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
             <input className="input" value={name} maxLength={40} autoComplete="given-name" placeholder="Eşin seni bu adla görür" onChange={(e) => setName(e.target.value)} />
           </label>
         )}
-        {mode !== 'recovery' && (
+        {mode !== 'recovery' && mode !== 'code' && (
           <label className="field">
             <span className="field__label">E-posta</span>
             <input className="input" type="email" inputMode="email" value={email} autoComplete="email" autoCapitalize="off" spellCheck={false} onChange={(e) => setEmail(e.target.value)} required />
           </label>
         )}
-        {mode !== 'forgot' && (
+        {mode === 'code' && (
+          <label className="field">
+            <span className="field__label">E-postadaki kod</span>
+            <input className="input" value={code} inputMode="numeric" autoComplete="one-time-code" maxLength={12} autoFocus onChange={(e) => setCode(e.target.value)} required />
+          </label>
+        )}
+        {mode !== 'forgot' && mode !== 'code' && (
           <label className="field">
             <span className="field__label">{mode === 'recovery' ? 'Yeni şifre' : 'Şifre'}</span>
             <input
@@ -106,8 +118,8 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
         {error && <p className="door__msg door__msg--bad" role="alert">{error}</p>}
         {notice && <p className="door__msg" role="status">{notice}</p>}
 
-        <button className="btn btn--primary btn--big door__go" type="submit" disabled={busy}>
-          {busy ? 'Bekleyin' : mode === 'signin' ? 'Giriş yap' : mode === 'signup' ? 'Kaydol ve gir' : mode === 'forgot' ? 'Bağlantı gönder' : 'Şifreyi kaydet'}
+        <button className="btn btn--primary btn--big door__go" type="submit" disabled={busy || (mode === 'code' && !/\d{6}/.test(code.replace(/\D/g, '')))}>
+          {busy ? 'Bekleyin' : mode === 'signin' ? 'Giriş yap' : mode === 'signup' ? 'Kaydol ve gir' : mode === 'forgot' ? 'Kod gönder' : mode === 'code' ? 'Devam et' : 'Şifreyi kaydet'}
         </button>
 
         <div className="door__foot">
@@ -120,7 +132,10 @@ export function AuthScreen({ recovery = false }: { recovery?: boolean }) {
           {mode === 'signup' && (
             <button type="button" className="btn btn--text btn--small" onClick={() => go('signin')}>Hesabın var mı? Giriş yap</button>
           )}
-          {mode === 'forgot' && (
+          {mode === 'code' && (
+            <button type="button" className="btn btn--text btn--small" onClick={() => go('forgot')}>Yeni kod iste</button>
+          )}
+          {(mode === 'forgot' || mode === 'code') && (
             <button type="button" className="btn btn--text btn--small" onClick={() => go('signin')}>Girişe dön</button>
           )}
         </div>
